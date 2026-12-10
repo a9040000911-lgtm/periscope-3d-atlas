@@ -1,0 +1,627 @@
+{
+  "crop_id": "sunflower",
+  "name": "Подсолнечник",
+  "latin": "Helianthus annuus",
+  "archetype": "broadleaf_oilseed",
+  "self_contained_pbr": true,
+  "model_url": "../assets/sunflower.p3d?v=p3d-b0c5db2532",
+  "fps": 24,
+  "total_frames": 150,
+  "duration_sec": 6.25,
+  "metric_defs": [
+    {
+      "key": "height_cm",
+      "label": "Высота стебля",
+      "unit": " см",
+      "decimals": 0
+    },
+    {
+      "key": "head_diameter_cm",
+      "label": "Диаметр корзинки",
+      "unit": " см",
+      "decimals": 0
+    },
+    {
+      "key": "oil_content_pct",
+      "label": "Масличность семян",
+      "unit": "%",
+      "decimals": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase_0",
+      "index": 0,
+      "bbch": "BBCH 00",
+      "title": "Семянка (покой и набухание)",
+      "short_label": "Семянка",
+      "frame": 0,
+      "time_sec": 0.0,
+      "metrics": {
+        "height_cm": 1,
+        "head_diameter_cm": 0,
+        "oil_content_pct": 0,
+        "maturity_label": "Набухание семянки в почве"
+      },
+      "summary": "Чёрная масличная семянка подсолнечника поглощает почвенную влагу через околоплодник и активизирует зародыш перед наклёвыванием стержневого корешка.",
+      "threats": [
+        {
+          "id": "sunflower_downy_mildew_seed",
+          "icon_type": "fungus",
+          "name": "Ложная мучнистая роса (первичная инфекция)",
+          "latin": "Plasmopara halstedii",
+          "severity": "critical",
+          "target_zone": "Семянка и наклёвывающийся зародыш",
+          "description": "Почвенные ооспоры заражают зародыш на этапе набухания и прорастания, вызывая системную карликовость растения и хлороз листьев.",
+          "protection_tip": "Инкрустация семян системным фунгицидным протравителем (металаксил-М) и соблюдение 5–7-летнего севооборота.",
+          "anchor": [
+            0.0,
+            -0.008,
+            0.004
+          ],
+          "symptom": {
+            "mode": "rhizoctonia_rot",
+            "target": "root",
+            "radius": 0.012
+          }
+        },
+        {
+          "id": "sunflower_wireworm_seed",
+          "icon_type": "worm",
+          "name": "Проволочник (личинки щелкунов)",
+          "latin": "Agriotes spp.",
+          "severity": "high",
+          "target_zone": "Набухшая семянка и зародышевый корешок",
+          "description": "Личинки выедают содержимое набухших семянок до появления всходов, резко снижая полевую всхожесть и равномерность стояния.",
+          "protection_tip": "Предпосевная обработка семян системным инсектицидным протравителем на полях после зерновых и многолетних трав.",
+          "anchor": [
+            0.004,
+            -0.014,
+            -0.003
+          ],
+          "symptom": {
+            "mode": "pest_damage",
+            "target": "root",
+            "radius": 0.012
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/sunflower_phase_0.webp"
+    },
+    {
+      "id": "phase_1",
+      "index": 1,
+      "bbch": "BBCH 09",
+      "title": "Прорастание и выход всходов",
+      "short_label": "Росток",
+      "frame": 18,
+      "time_sec": 0.75,
+      "metrics": {
+        "height_cm": 5,
+        "head_diameter_cm": 0,
+        "oil_content_pct": 0,
+        "maturity_label": "Вынос семядолей и рост стержневого корня"
+      },
+      "summary": "Стержневой корень углубляется в почву, а гипокотиль выносит семядоли на поверхность, сбрасывая расщеплённую оболочку семянки.",
+      "threats": [
+        {
+          "id": "sunflower_root_rot_sprout",
+          "icon_type": "fungus",
+          "name": "Корневая гниль всходов",
+          "latin": "Rhizoctonia solani / Fusarium spp.",
+          "severity": "critical",
+          "target_zone": "Стержневой корень и корневая шейка",
+          "description": "Побурение и перетяжка гипокотиля у поверхности почвы приводят к полеганию и выпадению молодых всходов.",
+          "protection_tip": "Сев в прогретую почву (+8..+10 °C) на оптимальную глубину 4–6 см качественно протравленными семенами.",
+          "anchor": [
+            0.0,
+            -0.045,
+            0.005
+          ],
+          "symptom": {
+            "mode": "rhizoctonia_rot",
+            "target": "root",
+            "radius": 0.045
+          }
+        },
+        {
+          "id": "sunflower_beetle_sprout",
+          "icon_type": "beetle",
+          "name": "Песчаный медляк",
+          "latin": "Opatrum sabulosum",
+          "severity": "high",
+          "target_zone": "Семядольные листочки и гипокотиль",
+          "description": "Жуки перегрызают молодые всходы на уровне корневой шейки и объедают выходящие семядоли.",
+          "protection_tip": "Краевое и сплошное инсектицидное опрыскивание всходов при превышении ЭПВ 2 жука/м².",
+          "anchor": [
+            0.012,
+            0.032,
+            -0.006
+          ],
+          "symptom": {
+            "mode": "pest_damage",
+            "target": "leaf",
+            "radius": 0.035
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/sunflower_phase_1.webp"
+    },
+    {
+      "id": "phase_2",
+      "index": 2,
+      "bbch": "BBCH 12",
+      "title": "Семядоли и первая пара листьев",
+      "short_label": "Семядоли",
+      "frame": 36,
+      "time_sec": 1.5,
+      "metrics": {
+        "height_cm": 16,
+        "head_diameter_cm": 0,
+        "oil_content_pct": 0,
+        "maturity_label": "Развёртывание первой пары настоящих листьев"
+      },
+      "summary": "Семядоли полностью развёрнуты в горизонтальной плоскости, формируется первая супротивная пара настоящих листьев и боковые корни.",
+      "threats": [
+        {
+          "id": "sunflower_downy_mildew_cotyl",
+          "icon_type": "fungus",
+          "name": "Пероноспороз (вторичный налёт)",
+          "latin": "Plasmopara halstedii",
+          "severity": "critical",
+          "target_zone": "Семядоли и нижняя сторона первых листьев",
+          "description": "Беловатый спороносный налёт с нижней стороны листьев и светло-зелёная мозаика вдоль жилок верхней стороны.",
+          "protection_tip": "Использование устойчивых гибридов (расы M9) и превентивная фунгицидная защита в раннюю вегетацию.",
+          "anchor": [
+            -0.035,
+            0.085,
+            0.025
+          ],
+          "symptom": {
+            "mode": "powdery_mildew",
+            "target": "leaf",
+            "radius": 0.08
+          }
+        },
+        {
+          "id": "sunflower_weevil_early",
+          "icon_type": "beetle",
+          "name": "Серый свекловичный долгоносик",
+          "latin": "Tanymecus palliatus",
+          "severity": "high",
+          "target_zone": "Края семядолей и первая пара листьев",
+          "description": "Многоядный жук объедает края пластинок настоящих листьев и может уничтожать точку роста.",
+          "protection_tip": "Инсектицидная обработка очагов контактно-кишечными пиретроидами или неоникотиноидами.",
+          "anchor": [
+            0.045,
+            0.125,
+            -0.02
+          ],
+          "symptom": {
+            "mode": "pest_damage",
+            "target": "leaf",
+            "radius": 0.08
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/sunflower_phase_2.webp"
+    },
+    {
+      "id": "phase_3",
+      "index": 3,
+      "bbch": "BBCH 32",
+      "title": "Интенсивный рост стебля",
+      "short_label": "Рост стебля",
+      "frame": 60,
+      "time_sec": 2.5,
+      "metrics": {
+        "height_cm": 58,
+        "head_diameter_cm": 2,
+        "oil_content_pct": 0,
+        "maturity_label": "Вытягивание междоузлий и ярусной кроны"
+      },
+      "summary": "Междоузлия удлиняются, формируется спиральная крона широких сердцевидных листьев (филлотаксис 137.5°), закладывается зачаток соцветия.",
+      "threats": [
+        {
+          "id": "sunflower_phoma_stem",
+          "icon_type": "fungus",
+          "name": "Фомоз (чёрная пятнистость стебля)",
+          "latin": "Plenodomus lindquistii",
+          "severity": "high",
+          "target_zone": "Основания черешков и нижние междоузлия",
+          "description": "Тёмно-бурые блестящие некротические пятна в пазухах листьев с переходом на стебель, нарушающие проводящую систему.",
+          "protection_tip": "Обработка в фазе 6–10 листьев фунгицидами на основе боскалида, азоксистробина и триазолов.",
+          "anchor": [
+            -0.065,
+            0.24,
+            0.045
+          ],
+          "symptom": {
+            "mode": "phoma_rings",
+            "target": "leaf",
+            "radius": 0.14
+          }
+        },
+        {
+          "id": "sunflower_aphid",
+          "icon_type": "beetle",
+          "name": "Гелихризовая тля",
+          "latin": "Brachycaudus helichrysi",
+          "severity": "medium",
+          "target_zone": "Нижняя сторона молодых листьев верхушки",
+          "description": "Колонии тли вызывают скручивание и гофрирование верхних листьев, задерживая выдвижение бутона и перенося вирусы.",
+          "protection_tip": "Мониторинг верхнего яруса кроны и применение системных афицидов при заселении >15% растений.",
+          "anchor": [
+            0.075,
+            0.39,
+            -0.04
+          ],
+          "symptom": {
+            "mode": "pest_damage",
+            "target": "leaf",
+            "radius": 0.12
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/sunflower_phase_3.webp"
+    },
+    {
+      "id": "phase_4",
+      "index": 4,
+      "bbch": "BBCH 51",
+      "title": "Бутонизация («звёздочка»)",
+      "short_label": "Бутон",
+      "frame": 84,
+      "time_sec": 3.5,
+      "metrics": {
+        "height_cm": 115,
+        "head_diameter_cm": 7,
+        "oil_content_pct": 0,
+        "maturity_label": "Смыкание обёртки бутона и гелиотропизм"
+      },
+      "summary": "На верхушке стебля формируется сомкнутый конический бутон с 3 ярусами реснитчатых прицветников; молодые побеги отслеживают движение солнца.",
+      "threats": [
+        {
+          "id": "sunflower_phomopsis",
+          "icon_type": "fungus",
+          "name": "Фомопсис (бурая пятнистость)",
+          "latin": "Diaporthe helianthi",
+          "severity": "critical",
+          "target_zone": "Края средних листьев и узел черешка",
+          "description": "Клиновидные серо-бурые некрозы от края листа по главной жилке в стебель, вызывающие размочаливание и перелом ствола.",
+          "protection_tip": "Обязательная профилактическая фунгицидная обработка в фазе звёздочки (BBCH 51–55).",
+          "anchor": [
+            -0.11,
+            0.46,
+            0.065
+          ],
+          "symptom": {
+            "mode": "cercospora_spots",
+            "target": "leaf",
+            "radius": 0.1
+          }
+        },
+        {
+          "id": "sunflower_rust_bud",
+          "icon_type": "fungus",
+          "name": "Ржавчина подсолнечника",
+          "latin": "Puccinia helianthi",
+          "severity": "medium",
+          "target_zone": "Нижний и средний ярус листвы",
+          "description": "Ржаво-коричневые порошащие пустулы на обеих сторонах листовых пластинок снижают фотосинтез на этапе формирования корзинки.",
+          "protection_tip": "Оптимальные сроки сева и внесение стробилурин-содержащих фунгицидов при первых пустулах.",
+          "anchor": [
+            0.095,
+            0.31,
+            -0.075
+          ],
+          "symptom": {
+            "mode": "phoma_rings",
+            "target": "leaf",
+            "radius": 0.09
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/sunflower_phase_4.webp"
+    },
+    {
+      "id": "phase_5",
+      "index": 5,
+      "bbch": "BBCH 65",
+      "title": "Полное цветение",
+      "short_label": "Цветение",
+      "frame": 108,
+      "time_sec": 4.5,
+      "metrics": {
+        "height_cm": 156,
+        "head_diameter_cm": 21,
+        "oil_content_pct": 12,
+        "maturity_label": "Раскрытие лучевых и трубчатых цветков"
+      },
+      "summary": "Корзинка раскрыта на восток, золотистые язычковые цветки привлекают опылителей, а трубчатые цветки зацветают концентрическими кольцами к центру.",
+      "threats": [
+        {
+          "id": "sunflower_moth_bloom",
+          "icon_type": "worm",
+          "name": "Подсолнечниковая огнёвка",
+          "latin": "Homoeosoma nebulellum",
+          "severity": "high",
+          "target_zone": "Трубчатые цветки и обёртка диска",
+          "description": "Гусеницы питаются пыльцой, трубчатыми цветками и выгрызают молодые завязи семянок, загрязняя корзинку паутиной.",
+          "protection_tip": "Посев панцирных гибридов; при высокой численности — инсектициды безопасные для пчёл в вечерние часы.",
+          "anchor": [
+            -0.06,
+            0.69,
+            -0.055
+          ],
+          "symptom": {
+            "mode": "pest_damage",
+            "target": "leaf",
+            "radius": 0.08
+          }
+        },
+        {
+          "id": "sunflower_sclerotinia_bloom",
+          "icon_type": "fungus",
+          "name": "Белая гниль корзинки",
+          "latin": "Sclerotinia sclerotiorum",
+          "severity": "critical",
+          "target_zone": "Тыльная сторона чаши цветоложа",
+          "description": "При влажной погоде мицелий проникает в цветки и чашу корзинки, превращая ткань в мягкую светлую мокрую гниль.",
+          "protection_tip": "Фунгицидная защита в начале-середине цветения и сбалансированное азотное питание.",
+          "anchor": [
+            0.06,
+            0.78,
+            0.035
+          ],
+          "symptom": {
+            "mode": "powdery_mildew",
+            "target": "leaf",
+            "radius": 0.09
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/sunflower_phase_5.webp"
+    },
+    {
+      "id": "phase_6",
+      "index": 6,
+      "bbch": "BBCH 79",
+      "title": "Налив семянок и наклон цветоноса",
+      "short_label": "Налив",
+      "frame": 129,
+      "time_sec": 5.375,
+      "metrics": {
+        "height_cm": 164,
+        "head_diameter_cm": 23,
+        "oil_content_pct": 38,
+        "maturity_label": "Накопление масла и тяжеление корзинки"
+      },
+      "summary": "Семянки активно накапливают липиды и белок, центральный диск темнеет от периферии к центру, а цветонос плавно изгибается под весом урожая.",
+      "threats": [
+        {
+          "id": "sunflower_botrytis_fill",
+          "icon_type": "fungus",
+          "name": "Серая гниль корзинки",
+          "latin": "Botrytis cinerea",
+          "severity": "critical",
+          "target_zone": "Тыльная ткань чаши и семянки",
+          "description": "Бурые расплывающиеся пятна с серым пылящим налётом спороношения на сочной тыльной части поникающей корзинки.",
+          "protection_tip": "Предупреждение повреждений градом/вредителями, своевременная десикация при затяжных осадках.",
+          "anchor": [
+            0.085,
+            0.8,
+            0.055
+          ],
+          "symptom": {
+            "mode": "rhizoctonia_rot",
+            "target": "leaf",
+            "radius": 0.1
+          }
+        },
+        {
+          "id": "sunflower_alternaria_fill",
+          "icon_type": "fungus",
+          "name": "Альтернариоз",
+          "latin": "Alternaria helianthi",
+          "severity": "high",
+          "target_zone": "Верхние и средние листья",
+          "description": "Округлые и угловатые тёмно-коричневые пятна с хлоротичным ореолом ускоряют усыхание ассимиляционного аппарата.",
+          "protection_tip": "Защита среднего и верхнего ярусов листвы в период налива семянок.",
+          "anchor": [
+            -0.095,
+            0.52,
+            -0.045
+          ],
+          "symptom": {
+            "mode": "cercospora_spots",
+            "target": "leaf",
+            "radius": 0.1
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/sunflower_phase_6.webp"
+    },
+    {
+      "id": "phase_7",
+      "index": 7,
+      "bbch": "BBCH 89",
+      "title": "Физиологическая и уборочная спелость",
+      "short_label": "Спелость",
+      "frame": 150,
+      "time_sec": 6.25,
+      "metrics": {
+        "height_cm": 165,
+        "head_diameter_cm": 24,
+        "oil_content_pct": 51,
+        "maturity_label": "Уборочная спелость (поникание 124°)"
+      },
+      "summary": "Стебель и все ярусы листьев до самой верхушки пожелтели, подсохли и поникли; тяжёлая корзинка наклонилась крутой дугой на 124°, язычковые лепестки усохли и скрутились, открывая сухие бурые прицветники обёртки и плотный выпуклый диск зрелых тёмно-антрацитовых маслосемянок, готовых к обмолоту.",
+      "threats": [
+        {
+          "id": "sunflower_stem_rot_ripe",
+          "icon_type": "fungus",
+          "name": "Пепельная (угольная) гниль стебля",
+          "latin": "Macrophomina phaseolina",
+          "severity": "high",
+          "target_zone": "Корневая шейка и прикорневая часть стебля",
+          "description": "Серебристо-серое обесцвечивание прикорневой зоны с микросклероциями в сердцевине вызывает ломкость и полегание стеблестоя.",
+          "protection_tip": "Влагосбережение, подбор засухоустойчивых гибридов и оптимизация густоты стояния.",
+          "anchor": [
+            -0.015,
+            -0.065,
+            0.025
+          ],
+          "symptom": {
+            "mode": "rhizoctonia_rot",
+            "target": "root",
+            "radius": 0.1
+          }
+        },
+        {
+          "id": "sunflower_white_rot_ripe",
+          "icon_type": "fungus",
+          "name": "Поздняя склеротиниозная гниль",
+          "latin": "Sclerotinia sclerotiorum",
+          "severity": "critical",
+          "target_zone": "Корзинка и верхний изгиб цветоноса",
+          "description": "Образование чёрных склероциев внутри поникшей корзинки приводит к осыпанию семянок и загрязнению маслосемян.",
+          "protection_tip": "Проведение предуборочной десикации при влажности семян 25–30% и ранняя раздельная уборка.",
+          "anchor": [
+            0.095,
+            0.76,
+            0.065
+          ],
+          "symptom": {
+            "mode": "powdery_mildew",
+            "target": "leaf",
+            "radius": 0.09
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/sunflower_phase_7.webp"
+    }
+  ],
+  "extent_profile": [
+    {
+      "t": 0,
+      "halfW": 0.00745,
+      "midY": -0.01075
+    },
+    {
+      "t": 0.3125,
+      "halfW": 0.00744,
+      "midY": -0.01074
+    },
+    {
+      "t": 0.625,
+      "halfW": 0.02809,
+      "midY": -0.00942
+    },
+    {
+      "t": 0.9375,
+      "halfW": 0.05311,
+      "midY": -0.02422
+    },
+    {
+      "t": 1.25,
+      "halfW": 0.06512,
+      "midY": -0.01131
+    },
+    {
+      "t": 1.5625,
+      "halfW": 0.0569,
+      "midY": 0.00235
+    },
+    {
+      "t": 1.875,
+      "halfW": 0.11427,
+      "midY": -0.00424
+    },
+    {
+      "t": 2.1875,
+      "halfW": 0.16786,
+      "midY": 0.00402
+    },
+    {
+      "t": 2.5,
+      "halfW": 0.23873,
+      "midY": 0.01619
+    },
+    {
+      "t": 2.8125,
+      "halfW": 0.28126,
+      "midY": 0.00629
+    },
+    {
+      "t": 3.125,
+      "halfW": 0.30176,
+      "midY": 0.02808
+    },
+    {
+      "t": 3.4375,
+      "halfW": 0.30533,
+      "midY": 0.081
+    },
+    {
+      "t": 3.75,
+      "halfW": 0.31158,
+      "midY": 0.10944
+    },
+    {
+      "t": 4.0625,
+      "halfW": 0.31786,
+      "midY": 0.14363
+    },
+    {
+      "t": 4.375,
+      "halfW": 0.32267,
+      "midY": 0.19351
+    },
+    {
+      "t": 4.6875,
+      "halfW": 0.32692,
+      "midY": 0.22639
+    },
+    {
+      "t": 5,
+      "halfW": 0.33066,
+      "midY": 0.23892
+    },
+    {
+      "t": 5.3125,
+      "halfW": 0.33061,
+      "midY": 0.222
+    },
+    {
+      "t": 5.625,
+      "halfW": 0.40009,
+      "midY": 0.19456
+    },
+    {
+      "t": 5.9375,
+      "halfW": 0.40923,
+      "midY": 0.17268
+    },
+    {
+      "t": 6.25,
+      "halfW": 0.39108,
+      "midY": 0.16184
+    }
+  ],
+  "fallback_atlas": {
+    "aspect": 1.0,
+    "fov_deg": 36,
+    "resolution": 900,
+    "frames": [
+      "../assets/fallback/sunflower_phase_0.webp",
+      "../assets/fallback/sunflower_phase_1.webp",
+      "../assets/fallback/sunflower_phase_2.webp",
+      "../assets/fallback/sunflower_phase_3.webp",
+      "../assets/fallback/sunflower_phase_4.webp",
+      "../assets/fallback/sunflower_phase_5.webp",
+      "../assets/fallback/sunflower_phase_6.webp",
+      "../assets/fallback/sunflower_phase_7.webp"
+    ]
+  }
+}

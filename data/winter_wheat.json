@@ -1,0 +1,627 @@
+{
+  "crop_id": "winter_wheat",
+  "name": "Озимая пшеница",
+  "latin": "Triticum aestivum",
+  "archetype": "cereal_grass",
+  "self_contained_pbr": true,
+  "model_url": "../assets/winter_wheat.p3d?v=p3d-b0c5db2532",
+  "fps": 24,
+  "total_frames": 150,
+  "duration_sec": 6.25,
+  "metric_defs": [
+    {
+      "key": "height_cm",
+      "label": "Высота растения",
+      "unit": " см",
+      "decimals": 0
+    },
+    {
+      "key": "tillers_count",
+      "label": "Продуктивных стеблей",
+      "unit": " шт",
+      "decimals": 0
+    },
+    {
+      "key": "grain_moisture_pct",
+      "label": "Влажность / спелость",
+      "unit": "%",
+      "decimals": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase_0",
+      "index": 0,
+      "bbch": "BBCH 00",
+      "title": "Семя (зерновка)",
+      "short_label": "Семя",
+      "frame": 0,
+      "time_sec": 0.0,
+      "metrics": {
+        "height_cm": 1,
+        "tillers_count": 0,
+        "grain_moisture_pct": 14,
+        "maturity_label": "Покой и набухание зерновки"
+      },
+      "summary": "Сухая бороздчатая зерновка пшеницы с хохолком и зоной зародыша поглощает почвенную влагу, активизируя ферменты эндосперма перед началом прорастания.",
+      "threats": [
+        {
+          "id": "wheat_bunt_seed",
+          "icon_type": "fungus",
+          "name": "Твёрдая головня",
+          "latin": "Tilletia caries",
+          "severity": "critical",
+          "target_zone": "Оболочка зерновки и бороздка",
+          "description": "Телиоспоры сохраняются на поверхности семян и проникают в проросток сразу после прорастания, полностью разрушая будущий колос.",
+          "protection_tip": "Обязательное предпосевное протравливание семян системным фунгицидом с равномерным покрытием бороздки.",
+          "anchor": [
+            0.0,
+            -0.008,
+            0.004
+          ],
+          "symptom": {
+            "mode": "rhizoctonia_rot",
+            "target": "root",
+            "radius": 0.008
+          }
+        },
+        {
+          "id": "wheat_wireworm_seed",
+          "icon_type": "worm",
+          "name": "Проволочник",
+          "latin": "Elateridae spp.",
+          "severity": "high",
+          "target_zone": "Набухающий зародыш и эндосперм",
+          "description": "Личинки жуков-щелкунов выедают набухшее семя до появления шильца, вызывая изреженные очаги в рядках.",
+          "protection_tip": "Добавление инсектицидного протравителя семян на полях с повышенной численностью почвенных вредителей.",
+          "anchor": [
+            0.003,
+            -0.011,
+            0.002
+          ],
+          "symptom": {
+            "mode": "pest_damage",
+            "target": "root",
+            "radius": 0.008
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/winter_wheat_phase_0.webp"
+    },
+    {
+      "id": "phase_1",
+      "index": 1,
+      "bbch": "BBCH 09",
+      "title": "Всходы (колеоптиль и корешки)",
+      "short_label": "Всходы",
+      "frame": 21,
+      "time_sec": 0.875,
+      "metrics": {
+        "height_cm": 9,
+        "tillers_count": 1,
+        "grain_moisture_pct": 84,
+        "maturity_label": "Выход шильца и первый лист"
+      },
+      "summary": "Из зерновки развиваются первичные зародышевые корешки и защитный колеоптиль, из которого разворачивается первый зелёный линейный лист с параллельным жилкованием.",
+      "threats": [
+        {
+          "id": "fusarium_root_rot",
+          "icon_type": "fungus",
+          "name": "Фузариозная корневая гниль",
+          "latin": "Fusarium spp.",
+          "severity": "critical",
+          "target_zone": "Первичные корешки и основание колеоптиля",
+          "description": "Побурение и перетяжка корневой шейки и зародышевых корней тормозит рост проростка и снижает зимостойкость.",
+          "protection_tip": "Глубина заделки строго 3–4 см по уплотнённому ложу, протравливание семян триазолами или стробилуринами.",
+          "anchor": [
+            0.0,
+            -0.04,
+            0.01
+          ],
+          "symptom": {
+            "mode": "rhizoctonia_rot",
+            "target": "root",
+            "radius": 0.04
+          }
+        },
+        {
+          "id": "cereal_ground_beetle",
+          "icon_type": "beetle",
+          "name": "Хлебная жужелица",
+          "latin": "Zabrus tenebrioides",
+          "severity": "high",
+          "target_zone": "Молодые всходы и первый лист",
+          "description": "Личинки в ночные часы затягивают молодые листья в норки и обмочаливают листовую пластинку до волокон.",
+          "protection_tip": "Мониторинг краевых полос после зерновых предшественников и своевременная инсектицидная защита всходов.",
+          "anchor": [
+            0.01,
+            0.035,
+            0.01
+          ],
+          "symptom": {
+            "mode": "pest_damage",
+            "target": "leaf",
+            "radius": 0.04
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/winter_wheat_phase_1.webp"
+    },
+    {
+      "id": "phase_2",
+      "index": 2,
+      "bbch": "BBCH 21–25",
+      "title": "Кущение",
+      "short_label": "Кущение",
+      "frame": 42,
+      "time_sec": 1.75,
+      "metrics": {
+        "height_cm": 19,
+        "tillers_count": 4,
+        "grain_moisture_pct": 82,
+        "maturity_label": "Формирование узла кущения"
+      },
+      "summary": "У основания стебля закладывается узел кущения, формируются боковые продуктивные побеги и мочковатая вторичная корневая система. Закладывается потенциал будущего густого стеблестоя.",
+      "threats": [
+        {
+          "id": "snow_mold_wheat",
+          "icon_type": "fungus",
+          "name": "Снежная плесень",
+          "latin": "Microdochium nivale",
+          "severity": "critical",
+          "target_zone": "Основание листьев и узел кущения",
+          "description": "Поражает перезимовавшие листья при затяжном таянии снега, образуя водянистые пятна и беловато-розовый налёт у узла кущения.",
+          "protection_tip": "Ранневесенняя азотная подкормка по мерзлоталой почве и фунгицидная обработка при возобновлении вегетации.",
+          "anchor": [
+            0.02,
+            0.06,
+            0.02
+          ],
+          "symptom": {
+            "mode": "powdery_mildew",
+            "target": "leaf",
+            "radius": 0.08
+          }
+        },
+        {
+          "id": "frit_fly_wheat",
+          "icon_type": "aphid",
+          "name": "Шведская злаковая муха",
+          "latin": "Oscinella frit",
+          "severity": "medium",
+          "target_zone": "Центральный лист молодых побегов",
+          "description": "Личинка выедает конус нарастания внутри побега кущения — центральный лист желтеет и засыхает.",
+          "protection_tip": "Оптимальные сроки осеннего сева без раннего перерастания и инсектицидный контроль при превышении ЭПВ.",
+          "anchor": [
+            -0.02,
+            0.05,
+            0.02
+          ],
+          "symptom": {
+            "mode": "pest_damage",
+            "target": "leaf",
+            "radius": 0.08
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/winter_wheat_phase_2.webp"
+    },
+    {
+      "id": "phase_3",
+      "index": 3,
+      "bbch": "BBCH 31–37",
+      "title": "Выход в трубку (стеблевание)",
+      "short_label": "Трубкование",
+      "frame": 63,
+      "time_sec": 2.625,
+      "metrics": {
+        "height_cm": 44,
+        "tillers_count": 4,
+        "grain_moisture_pct": 80,
+        "maturity_label": "Удлинение междоузлий и флаг-лист"
+      },
+      "summary": "Первый стеблевой узел поднимается над поверхностью, соломина быстро вытягивается, формируются плотно охватывающие влагалища, язычки, ушки и ярус фотосинтезирующих листьев.",
+      "threats": [
+        {
+          "id": "powdery_mildew_wheat",
+          "icon_type": "fungus",
+          "name": "Мучнистая роса",
+          "latin": "Blumeria graminis",
+          "severity": "high",
+          "target_zone": "Листовые влагалища и нижние ярусы листьев",
+          "description": "В загущённом стеблестое на влагалищах и пластинках образуется ватообразный белый мицелиальный налёт, позднее с чёрными клейстотециями.",
+          "protection_tip": "Профилактический фунгицид в фазу BBCH 31–32 (Т1) с морфолинам или триазолами для сохранения нижних ярусов.",
+          "anchor": [
+            0.03,
+            0.19,
+            0.02
+          ],
+          "symptom": {
+            "mode": "powdery_mildew",
+            "target": "leaf",
+            "radius": 0.12
+          }
+        },
+        {
+          "id": "septoria_leaf_blotch",
+          "icon_type": "fungus",
+          "name": "Септориоз листьев",
+          "latin": "Zymoseptoria tritici",
+          "severity": "critical",
+          "target_zone": "Светло-бурые пятна с пикнидами на листьях",
+          "description": "Вытянутые хлоротичные и некротические пятна с мелкими чёрными точками пикнид снижают ассимиляцию подфлагового и флагового листьев.",
+          "protection_tip": "Фунгицидная защита флагового листа (Т1/Т2) в период выхода в трубку — появления флагового листа.",
+          "anchor": [
+            -0.04,
+            0.24,
+            0.02
+          ],
+          "symptom": {
+            "mode": "cercospora_spots",
+            "target": "leaf",
+            "radius": 0.12
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/winter_wheat_phase_3.webp"
+    },
+    {
+      "id": "phase_4",
+      "index": 4,
+      "bbch": "BBCH 51–59",
+      "title": "Колошение",
+      "short_label": "Колошение",
+      "frame": 86,
+      "time_sec": 3.5625,
+      "metrics": {
+        "height_cm": 68,
+        "tillers_count": 4,
+        "grain_moisture_pct": 76,
+        "maturity_label": "Выход зелёных остистых колосьев"
+      },
+      "summary": "Из влагалища флагового листа полностью выдвигается зелёный двурядный колос с зигзагообразным стержнем, чешуями с просвечивающими краями и упругими расходящимися остями.",
+      "threats": [
+        {
+          "id": "leaf_rust_wheat",
+          "icon_type": "fungus",
+          "name": "Бурая ржавчина",
+          "latin": "Puccinia triticina",
+          "severity": "critical",
+          "target_zone": "Верхняя сторона флагового и подфлагового листа",
+          "description": "Округлые ржаво-бурые пустулы урединий стремительно покрывают верхние листья, вызывая преждевременное усыхание флагового листа.",
+          "protection_tip": "Своевременная фунгицидная обработка Т2 по флаговому листу и началу колошения комбинированными препаратами.",
+          "anchor": [
+            0.04,
+            0.36,
+            0.02
+          ],
+          "symptom": {
+            "mode": "cercospora_spots",
+            "target": "leaf",
+            "radius": 0.14
+          }
+        },
+        {
+          "id": "wheat_thrips",
+          "icon_type": "aphid",
+          "name": "Пшеничный трипс",
+          "latin": "Haplothrips tritici",
+          "severity": "medium",
+          "target_zone": "Влагалище флагового листа и колосковые чешуи",
+          "description": "Взрослые трипсы высасывают сок из обёртки колоса и колосков, вызывая белоколосость и щуплость отдельных зёрен.",
+          "protection_tip": "Совместная инсектицидно-фунгицидная обработка в фазу выхода колоса при массовом лёте имаго.",
+          "anchor": [
+            0.01,
+            0.56,
+            0.02
+          ],
+          "symptom": {
+            "mode": "pest_damage",
+            "target": "leaf",
+            "radius": 0.12
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/winter_wheat_phase_4.webp"
+    },
+    {
+      "id": "phase_5",
+      "index": 5,
+      "bbch": "BBCH 61–69",
+      "title": "Цветение",
+      "short_label": "Цветение",
+      "frame": 107,
+      "time_sec": 4.4375,
+      "metrics": {
+        "height_cm": 76,
+        "tillers_count": 4,
+        "grain_moisture_pct": 72,
+        "maturity_label": "Выдвижение пыльников в колосе"
+      },
+      "summary": "Из средней трети зелёного колоса наружу на тонких нитях выдвигаются кремово-жёлтые пыльники, проходит самоопыление и оплодотворение цветков в колосках.",
+      "threats": [
+        {
+          "id": "fusarium_head_blight",
+          "icon_type": "fungus",
+          "name": "Фузариоз колоса",
+          "latin": "Fusarium graminearum",
+          "severity": "critical",
+          "target_zone": "Пыльники и цветковые чешуи колоса",
+          "description": "При тёплой влажной погоде во время цветения споры заражают открытые пыльники; колоски обесцвечиваются, а зерно накапливает микотоксины (ДОН).",
+          "protection_tip": "Специализированная фунгицидная обработка Т3 (протиоконазол / метконазол / тебуконазол) строго в начале–середине цветения.",
+          "anchor": [
+            0.0,
+            0.66,
+            0.02
+          ],
+          "symptom": {
+            "mode": "phoma_rings",
+            "target": "leaf",
+            "radius": 0.085
+          }
+        },
+        {
+          "id": "english_grain_aphid",
+          "icon_type": "aphid",
+          "name": "Большая злаковая тля",
+          "latin": "Sitobion avenae",
+          "severity": "high",
+          "target_zone": "Стержень и основания колосков",
+          "description": "Колонии тлей заселяют колос от цветения до молочной спелости, снижая массу 1000 зёрен и качество клейковины.",
+          "protection_tip": "Контроль численности по порогу вредоносности (10–15 особей на колос) инсектицидами с быстрым нокдаун-эффектом.",
+          "anchor": [
+            0.03,
+            0.62,
+            0.02
+          ],
+          "symptom": {
+            "mode": "pest_damage",
+            "target": "both",
+            "radius": 0.14
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/winter_wheat_phase_5.webp"
+    },
+    {
+      "id": "phase_6",
+      "index": 6,
+      "bbch": "BBCH 75–85",
+      "title": "Налив зерна (молочно-восковая)",
+      "short_label": "Налив",
+      "frame": 128,
+      "time_sec": 5.3125,
+      "metrics": {
+        "height_cm": 78,
+        "tillers_count": 4,
+        "grain_moisture_pct": 42,
+        "maturity_label": "Восковое созревание и наклон колоса"
+      },
+      "summary": "Зёрна в колосе интенсивно наливаются пластическими веществами из верхних листьев; стебли и листья приобретают тёплый оливково-восковой оттенок, а потяжелевшие колосья плавно наклоняются.",
+      "threats": [
+        {
+          "id": "sunn_pest_wheat",
+          "icon_type": "beetle",
+          "name": "Клоп вредная черепашка",
+          "latin": "Eurygaster integriceps",
+          "severity": "critical",
+          "target_zone": "Наливающееся зерно в колосках",
+          "description": "Личинки прокалывают формирующееся зерно и вводят протеолитические ферменты, разрушающие клейковину и резко снижающие хлебопекарное качество.",
+          "protection_tip": "Обработка инсектицидами против личинок 1–3 возрастов с учётом срока ожидания до уборки урожая.",
+          "anchor": [
+            0.01,
+            0.69,
+            0.02
+          ],
+          "symptom": {
+            "mode": "pest_damage",
+            "target": "both",
+            "radius": 0.15
+          }
+        },
+        {
+          "id": "glume_blotch_wheat",
+          "icon_type": "fungus",
+          "name": "Септориоз колоса",
+          "latin": "Parastagonospora nodorum",
+          "severity": "high",
+          "target_zone": "Колосковые чешуи и верхняя часть стебля",
+          "description": "Тёмно-бурые расплывчатые пятна на колосковых чешуях ухудшают налив, вызывают щуплость зерна и семенную инфекцию.",
+          "protection_tip": "Соблюдение пространственной изоляции семенных участков и недопущение потерь защиты на Т2/Т3.",
+          "anchor": [
+            -0.03,
+            0.65,
+            0.02
+          ],
+          "symptom": {
+            "mode": "phoma_rings",
+            "target": "both",
+            "radius": 0.15
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/winter_wheat_phase_6.webp"
+    },
+    {
+      "id": "phase_7",
+      "index": 7,
+      "bbch": "BBCH 89–92",
+      "title": "Полная спелость и увядание",
+      "short_label": "Увядание",
+      "frame": 150,
+      "time_sec": 6.25,
+      "metrics": {
+        "height_cm": 78,
+        "tillers_count": 4,
+        "grain_moisture_pct": 14,
+        "maturity_label": "Увядание листвы и поникание спелого колоса"
+      },
+      "summary": "Финальная стадия созревания и физиологического увядания: хлорофилл полностью разрушается, флаговые и стеблевые листья теряют тургор, продольно скручиваются в сухие пергаментно-бурые ленты и поникают вдоль золотистой соломины с тёмными узлами, а тяжёлые остистые колосья с твёрдым зерном (~14% влажности) дугообразно склоняются вниз.",
+      "threats": [
+        {
+          "id": "sooty_ear_mold",
+          "icon_type": "fungus",
+          "name": "Чернь колоса",
+          "latin": "Alternaria / Cladosporium",
+          "severity": "high",
+          "target_zone": "Зрелые колосковые чешуи и ости",
+          "description": "При затяжных дождях на перестое сапротрофные грибы покрывают зрелый колос тёмным сажистым налётом, ухудшая товарность зерна.",
+          "protection_tip": "Прямое комбайнирование в сжатые агротехнические сроки при достижении уборочной влажности 14–16%.",
+          "anchor": [
+            0.0,
+            0.7,
+            0.02
+          ],
+          "symptom": {
+            "mode": "rhizoctonia_rot",
+            "target": "both",
+            "radius": 0.16
+          }
+        },
+        {
+          "id": "wheat_stem_sawfly",
+          "icon_type": "worm",
+          "name": "Хлебный пилильщик",
+          "latin": "Cephus pygmeus",
+          "severity": "medium",
+          "target_zone": "Нижние междоузлия соломины",
+          "description": "Личинка перед окукливанием подпиливает соломину изнутри у самой поверхности почвы, вызывая ветровальное полегание спелого стеблестоя.",
+          "protection_tip": "Уборка поражённых участков в первую очередь на пониженном срезе с последующей глубокой заделкой стерни.",
+          "anchor": [
+            0.01,
+            0.14,
+            0.02
+          ],
+          "symptom": {
+            "mode": "pest_damage",
+            "target": "leaf",
+            "radius": 0.14
+          }
+        }
+      ],
+      "poster_url": "../assets/fallback/winter_wheat_phase_7.webp"
+    }
+  ],
+  "extent_profile": [
+    {
+      "t": 0,
+      "halfW": 0.00685,
+      "midY": 0.00254
+    },
+    {
+      "t": 0.3125,
+      "halfW": 0.00693,
+      "midY": 0.00252
+    },
+    {
+      "t": 0.625,
+      "halfW": 0.00731,
+      "midY": 0.0001
+    },
+    {
+      "t": 0.9375,
+      "halfW": 0.0143,
+      "midY": 0.00168
+    },
+    {
+      "t": 1.25,
+      "halfW": 0.08726,
+      "midY": 0.00647
+    },
+    {
+      "t": 1.5625,
+      "halfW": 0.15971,
+      "midY": 0.00873
+    },
+    {
+      "t": 1.875,
+      "halfW": 0.1849,
+      "midY": 0.00381
+    },
+    {
+      "t": 2.1875,
+      "halfW": 0.1861,
+      "midY": -0.01148
+    },
+    {
+      "t": 2.5,
+      "halfW": 0.18643,
+      "midY": 0.01799
+    },
+    {
+      "t": 2.8125,
+      "halfW": 0.20143,
+      "midY": 0.06993
+    },
+    {
+      "t": 3.125,
+      "halfW": 0.25609,
+      "midY": 0.12962
+    },
+    {
+      "t": 3.4375,
+      "halfW": 0.30196,
+      "midY": 0.1584
+    },
+    {
+      "t": 3.75,
+      "halfW": 0.30196,
+      "midY": 0.23912
+    },
+    {
+      "t": 4.0625,
+      "halfW": 0.30196,
+      "midY": 0.28318
+    },
+    {
+      "t": 4.375,
+      "halfW": 0.30176,
+      "midY": 0.28429
+    },
+    {
+      "t": 4.6875,
+      "halfW": 0.30031,
+      "midY": 0.28297
+    },
+    {
+      "t": 5,
+      "halfW": 0.29842,
+      "midY": 0.28109
+    },
+    {
+      "t": 5.3125,
+      "halfW": 0.29458,
+      "midY": 0.27878
+    },
+    {
+      "t": 5.625,
+      "halfW": 0.27839,
+      "midY": 0.27393
+    },
+    {
+      "t": 5.9375,
+      "halfW": 0.2829,
+      "midY": 0.26451
+    },
+    {
+      "t": 6.25,
+      "halfW": 0.28428,
+      "midY": 0.25847
+    }
+  ],
+  "fallback_atlas": {
+    "aspect": 1.0,
+    "fov_deg": 36,
+    "resolution": 900,
+    "frames": [
+      "../assets/fallback/winter_wheat_phase_0.webp",
+      "../assets/fallback/winter_wheat_phase_1.webp",
+      "../assets/fallback/winter_wheat_phase_2.webp",
+      "../assets/fallback/winter_wheat_phase_3.webp",
+      "../assets/fallback/winter_wheat_phase_4.webp",
+      "../assets/fallback/winter_wheat_phase_5.webp",
+      "../assets/fallback/winter_wheat_phase_6.webp",
+      "../assets/fallback/winter_wheat_phase_7.webp"
+    ]
+  }
+}

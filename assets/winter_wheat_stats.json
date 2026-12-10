@@ -1,0 +1,33 @@
+{
+  "crop_id": "winter_wheat",
+  "blender_version": "5.2.2 LTS",
+  "object_count": 4,
+  "triangle_count": 57449,
+  "vertex_count": 32310,
+  "bone_count": 89,
+  "material_count": 2,
+  "glb_path": "assets/winter_wheat.p3d",
+  "glb_bytes": 6360284,
+  "fps": 24,
+  "frame_range": [
+    0,
+    150
+  ],
+  "total_frames": 150,
+  "duration_sec": 6.25,
+  "animations": [
+    "Growth",
+    "Wind_Loop"
+  ],
+  "audit_mode": "multiframe_bvh_and_vlm",
+  "leaf_overlap_pairs": [],
+  "leaf_blade_root_clipping": [],
+  "floating_leaf_bases": [],
+  "floating_rootlet_bases": [],
+  "qa_scores": {
+    "technical_qa": 9.36,
+    "forensic_reference": 9.36,
+    "bvh_overlaps": 0,
+    "monotonic_violations": 0
+  }
+}

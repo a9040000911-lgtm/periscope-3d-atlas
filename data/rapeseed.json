@@ -1,0 +1,304 @@
+{
+  "crop_id": "rapeseed",
+  "name": "Рапс",
+  "latin": "Brassica napus",
+  "archetype": "broadleaf_oilseed",
+  "self_contained_pbr": true,
+  "model_url": "../assets/rapeseed.p3d?v=p3d-b0c5db2532",
+  "fps": 24,
+  "total_frames": 150,
+  "duration_sec": 6.25,
+  "camera_preset_labels": {
+    "overview": "Общий план",
+    "canopy": "Кисти и листья",
+    "root": "Стержневой корень"
+  },
+  "metric_defs": [
+    {
+      "key": "height_cm",
+      "label": "Высота растения",
+      "unit": " см",
+      "decimals": 0
+    },
+    {
+      "key": "pods_count",
+      "label": "Цветков / стручков",
+      "unit": " шт",
+      "decimals": 0
+    },
+    {
+      "key": "oil_content_pct",
+      "label": "Масличность семян",
+      "unit": "%",
+      "decimals": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase_0",
+      "index": 0,
+      "bbch": "BBCH 00",
+      "title": "Сухое семя и набухание",
+      "short_label": "Семя",
+      "frame": 0,
+      "time_sec": 0.0,
+      "metrics": {
+        "height_cm": 1,
+        "pods_count": 0,
+        "oil_content_pct": 0,
+        "maturity_label": "Покой и набухание семени"
+      },
+      "summary": "Округлое чёрно-бурое семя рапса с мелкоячеистой сетчатой оболочкой впитывает почвенную влагу и запускает пробуждение зародышевого корешка.",
+      "threats": [],
+      "poster_url": "../assets/fallback/rapeseed_phase_0.webp"
+    },
+    {
+      "id": "phase_1",
+      "index": 1,
+      "bbch": "BBCH 09",
+      "title": "Прорастание и выход петельки",
+      "short_label": "Всходы",
+      "frame": 18,
+      "time_sec": 0.75,
+      "metrics": {
+        "height_cm": 4,
+        "pods_count": 0,
+        "oil_content_pct": 0,
+        "maturity_label": "Выход эпигеальной петельки"
+      },
+      "summary": "Семенная кожура растрескивается: первичный стержневой корешок уходит вертикально вниз, а упругая дуга гипокотиля выносит сложенные семядоли к поверхности.",
+      "threats": [],
+      "poster_url": "../assets/fallback/rapeseed_phase_1.webp"
+    },
+    {
+      "id": "phase_2",
+      "index": 2,
+      "bbch": "BBCH 10–12",
+      "title": "Двулопастные семядоли и первые листья",
+      "short_label": "Семядоли",
+      "frame": 36,
+      "time_sec": 1.5,
+      "metrics": {
+        "height_cm": 9,
+        "pods_count": 0,
+        "oil_content_pct": 0,
+        "maturity_label": "Раскрытие выемчатых семядолей"
+      },
+      "summary": "Гипокотиль выпрямляется и разворачивает две характерные сердцевидно-двулопастные семядоли с глубокой верхушечной выемкой, над которыми появляется первая пара настоящих листьев.",
+      "threats": [],
+      "poster_url": "../assets/fallback/rapeseed_phase_2.webp"
+    },
+    {
+      "id": "phase_3",
+      "index": 3,
+      "bbch": "BBCH 16–19",
+      "title": "Прикорневая лировидная розетка",
+      "short_label": "Розетка",
+      "frame": 60,
+      "time_sec": 2.5,
+      "metrics": {
+        "height_cm": 24,
+        "pods_count": 0,
+        "oil_content_pct": 0,
+        "maturity_label": "Закладка розетки и корневой шейки"
+      },
+      "summary": "Формируется плотная приземистая розетка из сизо-зелёных восковых лировидно-перистонадрезанных листьев с крупной округлой верхушечной долей и мощным веретеновидным стержневым корнем.",
+      "threats": [],
+      "poster_url": "../assets/fallback/rapeseed_phase_3.webp"
+    },
+    {
+      "id": "phase_4",
+      "index": 4,
+      "bbch": "BBCH 31–51",
+      "title": "Стеблевание и фаза зелёного бутона",
+      "short_label": "Бутон",
+      "frame": 84,
+      "time_sec": 3.5,
+      "metrics": {
+        "height_cm": 78,
+        "pods_count": 24,
+        "oil_content_pct": 0,
+        "maturity_label": "Вытягивание стебля и бутонизация"
+      },
+      "summary": "Главный цветоносный стебель стремительно вытягивается вверх, формируя сидячие полустеблеобъемлющие листья с ушками, боковые побеги в их пазухах и компактный щиток зелёных бутонов.",
+      "threats": [],
+      "poster_url": "../assets/fallback/rapeseed_phase_4.webp"
+    },
+    {
+      "id": "phase_5",
+      "index": 5,
+      "bbch": "BBCH 61–65",
+      "title": "Полное цветение кистей",
+      "short_label": "Цветение",
+      "frame": 108,
+      "time_sec": 4.5,
+      "metrics": {
+        "height_cm": 122,
+        "pods_count": 76,
+        "oil_content_pct": 8,
+        "maturity_label": "Массовое цветение главной и боковых кистей"
+      },
+      "summary": "На главной и боковых кистях снизу вверх распускаются ярко-жёлтые четырёхлепестковые крестоцветные цветки: у основания кисти уже видны первые завязи стручков, а на макушке сохраняются бутоны.",
+      "threats": [],
+      "poster_url": "../assets/fallback/rapeseed_phase_5.webp"
+    },
+    {
+      "id": "phase_6",
+      "index": 6,
+      "bbch": "BBCH 75–79",
+      "title": "Образование и налив стручков",
+      "short_label": "Стручки",
+      "frame": 129,
+      "time_sec": 5.375,
+      "metrics": {
+        "height_cm": 137,
+        "pods_count": 96,
+        "oil_content_pct": 34,
+        "maturity_label": "Налив семян в зелёных стручках"
+      },
+      "summary": "Лепестки отцвели и опали; вдоль кистей на косо восходящих плодоножках наливаются цилиндрические чётковидные зелёные стручки с центральным швом и коническим носиком, а нижние листья розетки начинают желтеть.",
+      "threats": [],
+      "poster_url": "../assets/fallback/rapeseed_phase_6.webp"
+    },
+    {
+      "id": "phase_7",
+      "index": 7,
+      "bbch": "BBCH 89",
+      "title": "Полная спелость и усыхание",
+      "short_label": "Спелость",
+      "frame": 150,
+      "time_sec": 6.25,
+      "metrics": {
+        "height_cm": 138,
+        "pods_count": 96,
+        "oil_content_pct": 46,
+        "maturity_label": "Уборочная спелость стручков"
+      },
+      "summary": "Все ярусы листьев вплоть до самых верхних полностью пожелтели, усохли и скрутились, а стебель, ветви и все чётковидные стручки приобрели сухой соломенно-песочный цвет полной уборочной спелости.",
+      "threats": [],
+      "poster_url": "../assets/fallback/rapeseed_phase_7.webp"
+    }
+  ],
+  "extent_profile": [
+    {
+      "t": 0,
+      "halfW": 0.0073,
+      "midY": -0.0085
+    },
+    {
+      "t": 0.3125,
+      "halfW": 0.00678,
+      "midY": -0.0034
+    },
+    {
+      "t": 0.625,
+      "halfW": 0.02926,
+      "midY": -0.01134
+    },
+    {
+      "t": 0.9375,
+      "halfW": 0.05188,
+      "midY": -0.03092
+    },
+    {
+      "t": 1.25,
+      "halfW": 0.04204,
+      "midY": -0.01318
+    },
+    {
+      "t": 1.5625,
+      "halfW": 0.06008,
+      "midY": -0.01682
+    },
+    {
+      "t": 1.875,
+      "halfW": 0.10945,
+      "midY": -0.00502
+    },
+    {
+      "t": 2.1875,
+      "halfW": 0.16122,
+      "midY": -0.01329
+    },
+    {
+      "t": 2.5,
+      "halfW": 0.20723,
+      "midY": -0.04047
+    },
+    {
+      "t": 2.8125,
+      "halfW": 0.23915,
+      "midY": -0.05529
+    },
+    {
+      "t": 3.125,
+      "halfW": 0.24935,
+      "midY": -0.04315
+    },
+    {
+      "t": 3.4375,
+      "halfW": 0.24938,
+      "midY": -0.03724
+    },
+    {
+      "t": 3.75,
+      "halfW": 0.24938,
+      "midY": -0.00106
+    },
+    {
+      "t": 4.0625,
+      "halfW": 0.24938,
+      "midY": 0.0616
+    },
+    {
+      "t": 4.375,
+      "halfW": 0.24938,
+      "midY": 0.11699
+    },
+    {
+      "t": 4.6875,
+      "halfW": 0.24938,
+      "midY": 0.15442
+    },
+    {
+      "t": 5,
+      "halfW": 0.24938,
+      "midY": 0.20629
+    },
+    {
+      "t": 5.3125,
+      "halfW": 0.26541,
+      "midY": 0.248
+    },
+    {
+      "t": 5.625,
+      "halfW": 0.26747,
+      "midY": 0.24935
+    },
+    {
+      "t": 5.9375,
+      "halfW": 0.26747,
+      "midY": 0.24935
+    },
+    {
+      "t": 6.25,
+      "halfW": 0.26747,
+      "midY": 0.24935
+    }
+  ],
+  "fallback_atlas": {
+    "aspect": 1.0,
+    "fov_deg": 36,
+    "resolution": 900,
+    "frames": [
+      "../assets/fallback/rapeseed_phase_0.webp",
+      "../assets/fallback/rapeseed_phase_1.webp",
+      "../assets/fallback/rapeseed_phase_2.webp",
+      "../assets/fallback/rapeseed_phase_3.webp",
+      "../assets/fallback/rapeseed_phase_4.webp",
+      "../assets/fallback/rapeseed_phase_5.webp",
+      "../assets/fallback/rapeseed_phase_6.webp",
+      "../assets/fallback/rapeseed_phase_7.webp"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "crop_id": "sugar_beet",
+  "blender_version": "5.2.2 LTS",
+  "object_count": 3,
+  "triangle_count": 58680,
+  "vertex_count": 31012,
+  "bone_count": 92,
+  "material_count": 2,
+  "glb_path": "assets/sugar_beet.p3d",
+  "glb_bytes": 7550704,
+  "fps": 24,
+  "frame_range": [
+    0,
+    150
+  ],
+  "total_frames": 150,
+  "duration_sec": 6.25,
+  "animations": [
+    "Growth",
+    "Wind_Loop"
+  ],
+  "audit_mode": "multiframe_bvh_and_vlm",
+  "leaf_overlap_pairs": [],
+  "leaf_blade_root_clipping": [],
+  "floating_leaf_bases": [],
+  "floating_rootlet_bases": [],
+  "qa_scores": {
+    "technical_qa": 9.44,
+    "forensic_reference": 9.4,
+    "bvh_overlaps": 0,
+    "monotonic_violations": 0
+  }
+}

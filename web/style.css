@@ -1,0 +1,1576 @@
+/* ==========================================================================
+   Periscope Editorial 3D Botanical Showcase — Scoped Stylesheet (152-FZ Local)
+   Zero host leakage (embed-test.html safe), full-bleed hero 3D stage,
+   floating frosted glass HUD, macro camera focus & horizontal BBCH dock.
+   ========================================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+body.periscope-standalone-page {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: #060b0d;
+  overflow-x: hidden;
+}
+
+@media (min-width: 960px) {
+  body.periscope-standalone-page {
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+}
+
+.periscope-app,
+.periscope-app *,
+.periscope-app *::before,
+.periscope-app *::after {
+  box-sizing: border-box;
+}
+
+/* ==================== DESIGN TOKENS (DARK BOTANICAL DEFAULT) ==================== */
+.periscope-app {
+  --bg-canvas: #070d10;
+  --glass-surface: rgba(10, 17, 21, 0.74);
+  --glass-surface-strong: rgba(9, 15, 19, 0.86);
+  --glass-pill: rgba(15, 24, 29, 0.72);
+  --glass-pill-hover: rgba(24, 38, 44, 0.88);
+  --card-inner: rgba(255, 255, 255, 0.035);
+  --card-inner-hover: rgba(255, 255, 255, 0.065);
+
+  --ink-primary: #f2f7f4;
+  --ink-secondary: rgba(214, 228, 220, 0.76);
+  --ink-tertiary: rgba(168, 189, 178, 0.56);
+
+  --accent: #a6e35c;
+  --accent-strong: #8ed63c;
+  --accent-soft: rgba(166, 227, 92, 0.16);
+  --accent-border: rgba(166, 227, 92, 0.42);
+  --accent-glow: rgba(166, 227, 92, 0.24);
+
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+
+  --sev-critical: #ff6468;
+  --sev-critical-bg: rgba(255, 100, 104, 0.14);
+  --sev-high: #f6a73c;
+  --sev-high-bg: rgba(246, 167, 60, 0.14);
+  --sev-medium: #e6cb4c;
+  --sev-medium-bg: rgba(230, 203, 76, 0.14);
+
+  --reticle-line: rgba(190, 228, 196, 0.15);
+  --reticle-track: rgba(190, 228, 196, 0.20);
+  --reticle-active: rgba(166, 227, 92, 0.78);
+
+  --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-pill: 0 8px 24px rgba(0, 0, 0, 0.32);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --plant-center-x: 38%;
+  --soil-line-y: 58%;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  outline: none;
+}
+
+.periscope-app.is-embedded {
+  min-height: 640px;
+  height: 100%;
+  border-radius: 20px;
+}
+
+@media (min-width: 960px) {
+  body.periscope-standalone-page > .periscope-app {
+    height: 100vh;
+    height: 100svh;
+  }
+}
+
+/* ==================== LIGHT EDITORIAL THEME ==================== */
+.periscope-app[data-theme="light"] {
+  --bg-canvas: #eef3ef;
+  --glass-surface: rgba(248, 251, 249, 0.84);
+  --glass-surface-strong: rgba(255, 255, 255, 0.92);
+  --glass-pill: rgba(255, 255, 255, 0.82);
+  --glass-pill-hover: rgba(255, 255, 255, 0.96);
+  --card-inner: rgba(16, 36, 24, 0.04);
+  --card-inner-hover: rgba(16, 36, 24, 0.07);
+
+  --ink-primary: #102019;
+  --ink-secondary: rgba(18, 38, 29, 0.75);
+  --ink-tertiary: rgba(18, 38, 29, 0.52);
+
+  --accent: #2f8a3b;
+  --accent-strong: #23722e;
+  --accent-soft: rgba(47, 138, 59, 0.12);
+  --accent-border: rgba(47, 138, 59, 0.36);
+  --accent-glow: rgba(47, 138, 59, 0.18);
+
+  --hairline: rgba(16, 36, 24, 0.10);
+  --hairline-strong: rgba(16, 36, 24, 0.18);
+
+  --reticle-line: rgba(24, 62, 38, 0.14);
+  --reticle-track: rgba(24, 62, 38, 0.20);
+  --reticle-active: rgba(47, 138, 59, 0.82);
+
+  --shadow-glass: 0 18px 44px rgba(14, 30, 20, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --shadow-pill: 0 6px 18px rgba(14, 30, 20, 0.10);
+}
+
+/* ==================== STUDIO DIORAMA BACKDROP (FIGURE-GROUND CONTRAST) ==================== */
+.field-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #060b0e;
+}
+
+.sky-layer {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  right: -12px;
+  height: calc(var(--soil-line-y, 58%) + 16px);
+  background-image: var(--bg-sky-url);
+  background-size: cover;
+  background-position: center 68%;
+  filter: blur(7px) saturate(0.72) brightness(0.46) contrast(1.08);
+  transform: scale(1.03);
+  transition: height 220ms var(--ease-out);
+}
+
+.sky-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 10, 13, 0.68) 0%,
+    rgba(10, 20, 23, 0.28) 52%,
+    rgba(9, 17, 15, 0.62) 100%
+  );
+}
+
+.subsoil-layer {
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: var(--soil-line-y, 58%);
+  bottom: -12px;
+  background-image: var(--bg-subsoil-url);
+  background-size: cover;
+  background-position: center top;
+  filter: blur(4px) saturate(0.74) brightness(0.42) contrast(1.12);
+  transform: scale(1.02);
+  transition: top 220ms var(--ease-out);
+}
+
+.subsoil-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 13, 9, 0.42) 0%,
+    rgba(8, 7, 6, 0.68) 45%,
+    rgba(5, 7, 9, 0.90) 100%
+  );
+}
+
+/* Gallery studio radial spotlight directly behind the 3D plant */
+.studio-spotlight {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 44% 52% at var(--plant-center-x, 38%) 47%,
+      rgba(202, 236, 205, 0.17) 0%,
+      rgba(94, 146, 118, 0.06) 46%,
+      rgba(5, 10, 12, 0.56) 100%
+    );
+}
+
+.periscope-app[data-theme="light"] .sky-layer {
+  filter: blur(7px) saturate(0.78) brightness(0.92) contrast(0.98);
+}
+
+.periscope-app[data-theme="light"] .subsoil-layer {
+  filter: blur(4px) saturate(0.76) brightness(0.72) contrast(1.04);
+}
+
+.periscope-app[data-theme="light"] .studio-spotlight {
+  background:
+    radial-gradient(
+      ellipse 46% 52% at var(--plant-center-x, 38%) 47%,
+      rgba(255, 255, 255, 0.56) 0%,
+      rgba(232, 242, 235, 0.18) 55%,
+      rgba(195, 210, 200, 0.34) 100%
+    );
+}
+
+.horizon-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--soil-line-y, 58%) - 1px);
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(166, 227, 92, 0) 2%,
+    rgba(216, 232, 178, 0.24) calc(var(--plant-center-x, 38%) - 16%),
+    rgba(232, 246, 198, 0.56) var(--plant-center-x, 38%),
+    rgba(216, 232, 178, 0.22) calc(var(--plant-center-x, 38%) + 16%),
+    rgba(166, 227, 92, 0) 94%
+  );
+  box-shadow: 0 0 18px rgba(182, 232, 120, 0.25);
+  transition: top 220ms var(--ease-out);
+}
+
+/* ==================== FLOATING SINGLE-LINE TOPBAR ==================== */
+.topbar {
+  position: relative;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 8px 20px;
+  background: var(--glass-surface);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.topbar[data-hide-topbar="true"] {
+  display: none !important;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(166, 227, 92, 0.22), rgba(70, 138, 86, 0.14));
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.brand-mark svg {
+  width: 19px;
+  height: 19px;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.brand-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--card-inner);
+  border: 1px solid var(--hairline);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.brand-subtitle {
+  margin: 1px 0 0;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--ink-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Segmented Crop Switcher Tabs */
+.crop-switcher-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crop-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(5, 10, 13, 0.52);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.periscope-app[data-theme="light"] .crop-tabs {
+  background: rgba(16, 36, 24, 0.06);
+}
+
+.crop-tabs:empty {
+  display: none;
+}
+
+.crop-tab-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.crop-tab-btn:hover {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.crop-tab-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--ink-primary);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+}
+
+.crop-tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  transition: background-color 180ms var(--ease-out), opacity 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.crop-tab-btn.is-active .crop-tab-dot {
+  background: var(--accent);
+  opacity: 1;
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.crop-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--glass-pill);
+  border: 1px solid var(--hairline);
+}
+
+.crop-badge[hidden] {
+  display: none !important;
+}
+
+.crop-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.crop-select {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.crop-name {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.telemetry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--card-inner);
+  border: 1px solid var(--hairline);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.bbch-live {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.inspector-toggle-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--glass-pill);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
+}
+
+.inspector-toggle-btn:hover {
+  background: var(--glass-pill-hover);
+  border-color: var(--accent-border);
+}
+
+.inspector-toggle-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+/* ==================== WORKSPACE: BORDERLESS HERO STAGE + FLOATING INSPECTOR ==================== */
+.workspace {
+  position: relative;
+  z-index: 5;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  gap: 0;
+  min-height: 0;
+  width: 100%;
+}
+
+.periscope-app.is-inspector-collapsed .workspace {
+  grid-template-columns: minmax(0, 1fr) 0px;
+}
+
+.stage-column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.stage-card {
+  --reticle-cx: 50%;
+  --reticle-cy: 50%;
+  --reticle-size: 640px;
+  --dot-size: 28px;
+  --pill-max-w: 184px;
+
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  overflow: hidden;
+  background: transparent;
+  border: none;
+}
+
+/* ==================== ARCHITECTURAL RETICLE HALO ==================== */
+.periscope-reticle {
+  position: absolute;
+  left: var(--reticle-cx);
+  top: var(--reticle-cy);
+  width: var(--reticle-size);
+  height: var(--reticle-size);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.75;
+}
+
+.periscope-reticle circle {
+  fill: none;
+  stroke: var(--reticle-line);
+  stroke-width: 0.9;
+}
+
+.reticle-flank-track,
+.reticle-progress-arc {
+  display: none !important;
+}
+
+/* ==================== 3D CANVAS & 2D FALLBACK POSTER ==================== */
+.stage-fallback-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.stage-fallback-img.is-hidden-by-3d {
+  opacity: 0;
+}
+
+.viewport-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  z-index: 3;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.viewport-canvas.is-ready {
+  opacity: 1;
+}
+
+.viewport-canvas.is-fallback-2d {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==================== FLOATING STAGE TOOLBAR (PRESETS + ZOOM + LAYERS) ==================== */
+.stage-controls-top {
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  right: 18px;
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.camera-bar-group,
+.preset-bar,
+.zoom-bar,
+.toggle-group {
+  display: inline-flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.camera-bar-group {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.preset-bar {
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--glass-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-pill);
+}
+
+.periscope-app.is-mode-2d .camera-bar-group {
+  display: none;
+}
+
+.pill-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out);
+}
+
+.pill-btn:hover {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.pill-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--ink-primary);
+}
+
+/* Zoom Bar (− 100% +) */
+.zoom-bar {
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--glass-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-pill);
+}
+
+.zoom-btn,
+.zoom-readout {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.zoom-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.zoom-btn:hover,
+.zoom-readout:hover {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.zoom-readout {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.zoom-readout.is-zoomed {
+  color: var(--accent);
+}
+
+/* Layer Toggle Chips */
+.toggle-group {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.toggle-btn {
+  height: 32px;
+  padding: 0 12px;
+  background: var(--glass-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-pill);
+}
+
+.chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-tertiary);
+  transition: background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.toggle-btn.is-active .chip-dot {
+  background: var(--accent);
+  box-shadow: 0 0 7px var(--accent);
+}
+
+/* Side circular phase buttons removed: bottom BBCH timeline dock is the unified phase navigation */
+.reticle-phase-ring,
+.reticle-phase-dot,
+.reticle-phase-tooltip {
+  display: none !important;
+}
+
+/* ==================== 3D THREAT LEADER LINES & CALLOUT PILLS ==================== */
+.hotspot-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.hotspot-leader-line {
+  fill: none;
+  stroke: rgba(232, 244, 236, 0.34);
+  stroke-width: 1.15;
+  stroke-dasharray: 3 3;
+}
+
+.hotspot-leader-line.is-active {
+  stroke: var(--accent);
+  stroke-width: 1.65;
+  stroke-dasharray: none;
+}
+
+.hotspot-anchor-dot {
+  fill: #ffffff;
+  stroke: rgba(0, 0, 0, 0.55);
+  stroke-width: 1.2;
+}
+
+.hotspot-anchor-dot[data-severity="critical"] {
+  fill: var(--sev-critical);
+}
+
+.hotspot-anchor-dot[data-severity="high"] {
+  fill: var(--sev-high);
+}
+
+.hotspot-anchor-dot.is-active {
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.hotspots-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+}
+
+.hotspot-pin {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: var(--pill-max-w, 184px);
+  height: 32px;
+  padding: 0 11px 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--glass-surface-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: var(--shadow-pill);
+  transition:
+    border-color 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.hotspot-pin:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+
+.hotspot-pin.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), 0 0 0 1px var(--accent-border);
+}
+
+.hotspot-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--sev-high);
+}
+
+.hotspot-pin[data-severity="critical"] .hotspot-icon {
+  color: var(--sev-critical);
+}
+
+.hotspot-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hotspot-badge-num {
+  display: none;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hotspot-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hotspot-pin.is-compact-badge {
+  padding: 0 8px;
+  height: 28px;
+  gap: 4px;
+}
+
+.hotspot-pin.is-compact-badge .hotspot-label {
+  display: none;
+}
+
+.hotspot-pin.is-compact-badge .hotspot-badge-num {
+  display: inline;
+}
+
+/* ==================== UNIFIED FLOATING BOTTOM PHASE TIMELINE DOCK ==================== */
+.stage-bottom-dock {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 0 auto;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: var(--glass-surface-strong);
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-glass);
+}
+
+.autoplay-circle-btn {
+  appearance: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.autoplay-circle-btn:hover,
+.autoplay-circle-btn.is-playing {
+  background: var(--accent);
+  color: #08120a;
+}
+
+.bbch-rail {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 1px 2px;
+}
+
+.bbch-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.phase-row-btn {
+  position: relative;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+/* Invisible >=44px vertical coarse touch hit-area expansion (Wave 3 D-19 contract) */
+.phase-row-btn::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 0;
+  bottom: -4px;
+  left: 0;
+}
+
+.phase-row-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-primary);
+}
+
+.phase-row-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--ink-primary);
+}
+
+.phase-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-tertiary);
+  flex-shrink: 0;
+  transition: background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.phase-row-btn.is-active .phase-dot {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.phase-row-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.phase-row-bbch {
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.phase-row-btn:not(.is-active) .phase-row-bbch {
+  color: var(--ink-tertiary);
+}
+
+.phase-row-label {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 126px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==================== LOADING BAR & ERROR BANNER ==================== */
+.loading-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  width: 24%;
+  height: 100%;
+  background: var(--accent);
+  transition: width 220ms var(--ease-out);
+}
+
+.error-banner {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 78px;
+  z-index: 22;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(44, 14, 16, 0.92);
+  border: 1px solid rgba(255, 100, 104, 0.45);
+  color: #ffd8d9;
+  font-size: 13px;
+}
+
+/* ==================== FLOATING FROSTED GLASS INSPECTOR DRAWER ==================== */
+.info-column {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 16px 14px 0;
+  overflow: hidden;
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+
+.periscope-app.is-inspector-collapsed .info-column {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(24px);
+  padding: 0;
+}
+
+.phase-details-pane {
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  max-height: 100%;
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--glass-surface);
+  backdrop-filter: blur(24px) saturate(1.25);
+  -webkit-backdrop-filter: blur(24px) saturate(1.25);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-glass);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.phase-details-pane::-webkit-scrollbar {
+  width: 5px;
+}
+
+.phase-details-pane::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.phase-details-pane::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+.phase-header-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.phase-header-card:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.threats-section[hidden],
+.hotspots-layer[hidden],
+.hotspot-leaders[hidden] {
+  display: none !important;
+}
+
+.phase-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bbch-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.maturity-pill {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-tertiary);
+}
+
+.phase-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+.phase-summary {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.56;
+  color: var(--ink-secondary);
+}
+
+/* Metrics 3-Column Strip */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.metric-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 11px;
+  border-radius: 14px;
+  background: var(--card-inner);
+  border: 1px solid var(--hairline);
+}
+
+.metric-label {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink-tertiary);
+}
+
+.metric-val {
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+/* ==================== THREAT CARDS ==================== */
+.threats-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.threats-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.threats-header h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink-secondary);
+}
+
+.threat-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--card-inner);
+  border: 1px solid var(--hairline);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+.threats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.threat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 13px 12px 15px;
+  border-radius: 15px;
+  background: var(--card-inner);
+  border: 1px solid var(--hairline);
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out);
+}
+
+.threat-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--sev-medium);
+  opacity: 0.75;
+}
+
+.threat-card[data-severity="critical"]::before {
+  background: var(--sev-critical);
+}
+
+.threat-card[data-severity="high"]::before {
+  background: var(--sev-high);
+}
+
+.threat-card:hover {
+  background: var(--card-inner-hover);
+  border-color: var(--hairline-strong);
+}
+
+.threat-card.is-active {
+  background: rgba(166, 227, 92, 0.07);
+  border-color: var(--accent-border);
+}
+
+.threat-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.threat-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.threat-card-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--ink-primary);
+}
+
+.threat-card-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.threat-name {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.severity-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.severity-badge.critical {
+  background: var(--sev-critical-bg);
+  color: var(--sev-critical);
+}
+
+.severity-badge.high {
+  background: var(--sev-high-bg);
+  color: var(--sev-high);
+}
+
+.severity-badge.medium {
+  background: var(--sev-medium-bg);
+  color: var(--sev-medium);
+}
+
+.threat-latin {
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--ink-tertiary);
+}
+
+.threat-zone {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.threat-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.threat-tip {
+  margin: 2px 0 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.threat-tip strong {
+  color: var(--accent);
+}
+
+.threat-product-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.threat-product-link:hover {
+  text-decoration: underline;
+}
+
+/* ==================== RESPONSIVE TABLET & MOBILE LAYOUT ==================== */
+@media (max-width: 959px) {
+  .periscope-app {
+    overflow-y: auto;
+    height: auto;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .inspector-toggle-btn {
+    display: none;
+  }
+
+  .workspace,
+  .periscope-app.is-inspector-collapsed .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stage-card {
+    height: 64svh;
+    min-height: 440px;
+    max-height: 620px;
+  }
+
+  .info-column,
+  .periscope-app.is-inspector-collapsed .info-column {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    padding: 0 12px 16px;
+  }
+
+  .phase-details-pane {
+    overflow-y: visible;
+  }
+}
+
+@media (max-width: 599px) {
+  .brand-subtitle,
+  .brand-tag,
+  .telemetry-pill {
+    display: none;
+  }
+
+  .crop-switcher-wrap {
+    order: 3;
+    width: 100%;
+  }
+
+  .crop-tabs {
+    width: 100%;
+  }
+
+  .crop-tab-btn {
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .stage-controls-top {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+
+  #toggle-ssao,
+  [data-role="toggle-ssao"] {
+    display: none;
+  }
+
+  .pill-btn {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 11.5px;
+  }
+
+  .stage-bottom-dock {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    max-width: calc(100% - 16px);
+    padding: 5px 6px;
+  }
+
+  .autoplay-circle-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .phase-row-btn {
+    height: 34px;
+    padding: 0 10px;
+  }
+}
+
+/* ==================== REDUCED MOTION & PRINT ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .periscope-app *,
+  .periscope-app *::before,
+  .periscope-app *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .viewport-canvas,
+  .stage-controls-top,
+  .stage-bottom-dock,
+  .inspector-toggle-btn,
+  .loading-bar {
+    display: none !important;
+  }
+
+  .stage-fallback-img,
+  .stage-fallback-img.is-hidden-by-3d {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Перископ — Интерактивный 3D-атлас фаз развития культур</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1417'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%239ee355' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%239ee355'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css?v=p3d-b0c5db2532" />
+</head>
+<body class="periscope-standalone-page">
+  <div class="periscope-app" id="periscope-standalone-root" tabindex="0">
+    <!-- Atmospheric botanical diorama backdrop (studio-lit sky + chernozem horizon aligned to Y=0) -->
+    <div class="field-backdrop" data-role="field-backdrop" aria-hidden="true">
+      <div class="sky-layer" data-role="sky-layer"></div>
+      <div class="subsoil-layer" data-role="subsoil-layer"></div>
+      <div class="studio-spotlight"></div>
+      <div class="horizon-seam" data-role="horizon-band"></div>
+    </div>
+
+    <header class="topbar" data-role="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.5" stroke-opacity="0.45" />
+            <path d="M12 18V9" />
+            <path d="M12 13C9 13 7.5 10.8 8 8.2C10.5 8.2 12 10.2 12 13Z" />
+            <path d="M12 14.5C15 14.5 16.5 12.3 16 9.7C13.5 9.7 12 11.7 12 14.5Z" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1 class="brand-title">ПЕРИСКОП</h1>
+            <span class="brand-tag">3D Агроатлас</span>
+          </div>
+          <p class="brand-subtitle" data-role="crop-latin">Triticum aestivum L.</p>
+        </div>
+      </div>
+
+      <div class="crop-switcher-wrap">
+        <div class="crop-tabs" data-role="crop-tabs" role="tablist" aria-label="Выбор культуры"></div>
+        <div class="crop-badge" data-role="crop-badge-fallback">
+          <span class="crop-dot" aria-hidden="true"></span>
+          <select id="crop-select" class="crop-select" data-role="crop-select" aria-label="Выбор сельскохозяйственной культуры" hidden></select>
+          <span class="crop-name" id="crop-name" data-role="crop-name">Озимая пшеница</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="telemetry-pill" id="telemetry-pill" data-role="telemetry-pill" aria-live="polite">
+          <span id="stat-size" class="debug-only" data-role="stat-size" hidden>Загрузка…</span>
+          <span class="sep debug-only" hidden>·</span>
+          <span id="stat-tris" class="debug-only" data-role="stat-tris" hidden>—</span>
+          <span class="sep debug-only" hidden>·</span>
+          <span id="stat-fps" class="debug-only" data-role="stat-fps" hidden>— FPS</span>
+          <span class="sep debug-only" hidden>·</span>
+          <span id="stat-bbch" class="bbch-live" data-role="stat-bbch">BBCH 00–09</span>
+        </div>
+        <button type="button" class="inspector-toggle-btn" data-role="toggle-inspector" aria-expanded="true" title="Скрыть или показать боковую панель для полноэкранного обзора 3D-культуры">
+          <span class="inspector-toggle-label" data-role="toggle-inspector-label">Полный экран 3D</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Full-bleed hero 3D botanical stage -->
+      <section class="stage-column" aria-label="Интерактивная 3D-модель культуры">
+        <div class="stage-card" id="stage-container" data-role="stage-container">
+          <!-- Delicate architectural botanical reticle halo -->
+          <svg class="periscope-reticle" id="periscope-reticle" data-role="periscope-reticle" viewBox="0 0 800 800" aria-hidden="true">
+            <circle cx="400" cy="400" r="145" />
+            <circle cx="400" cy="400" r="245" />
+            <circle cx="400" cy="400" r="345" stroke-dasharray="3 7" />
+          </svg>
+
+          <!-- Level 3 / Level 4 / Print / Instant First-Paint 2D WebP Poster -->
+          <img
+            id="stage-fallback-img"
+            class="stage-fallback-img"
+            data-role="stage-fallback-img"
+            src="../assets/fallback/winter_wheat_phase_0.webp"
+            alt="Озимая пшеница — BBCH 00–09 Прорастание и шильце"
+            decoding="async"
+          />
+
+          <canvas id="viewport-canvas" class="viewport-canvas" data-role="viewport-canvas"></canvas>
+
+          <!-- Floating camera focus & layer controls -->
+          <div class="stage-controls-top">
+            <div class="camera-bar-group">
+              <div class="preset-bar" role="group" aria-label="Крупность и ракурс осмотра">
+                <button type="button" class="pill-btn is-active" data-preset="overview">Общий план</button>
+                <button type="button" class="pill-btn" data-preset="canopy">Листья и колос</button>
+                <button type="button" class="pill-btn" data-preset="root">Корневая зона</button>
+              </div>
+              <div class="zoom-bar" role="group" aria-label="Масштаб 3D-модели">
+                <button type="button" class="zoom-btn" data-role="zoom-out" aria-label="Отдалить модель" title="Отдалить (−)">−</button>
+                <button type="button" class="zoom-readout" data-role="zoom-reset" aria-label="Сбросить масштаб к 100%" title="Сбросить масштаб">100%</button>
+                <button type="button" class="zoom-btn" data-role="zoom-in" aria-label="Приблизить модель крупнее" title="Приблизить крупно (+)">+</button>
+              </div>
+            </div>
+
+            <div class="toggle-group" role="group" aria-label="Слои визуализации">
+              <button type="button" class="pill-btn toggle-btn" id="toggle-ssao" data-role="toggle-ssao" aria-pressed="false">
+                <span class="chip-dot" aria-hidden="true"></span>
+                <span data-role="label-ssao">Тени SSAO</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Unified Floating Bottom Phase Timeline Dock -->
+          <div class="stage-bottom-dock" aria-label="Шкала фаз развития BBCH и авто-рост">
+            <button type="button" class="autoplay-circle-btn" id="btn-autoplay" data-role="btn-autoplay" aria-label="Запустить авто-рост" title="Авто-рост от семени до уборки">▶</button>
+            <div class="bbch-rail" id="phase-buttons" data-role="phase-buttons" role="tablist" aria-label="Шкала фаз развития BBCH"></div>
+            <div class="stage-mini-readout" hidden>
+              <span class="phase-tag-inline" id="readout-bbch" data-role="readout-bbch">BBCH 00–09</span>
+              <span id="readout-phase" data-role="readout-phase">Фаза 1 из 8</span>
+              <span id="readout-frame" class="debug-only readout-frame" data-role="readout-frame" hidden>Кадр 0 / 150</span>
+              <span class="mini-hint" data-role="mini-hint">Колесо мыши или +/− для макро-приближения</span>
+            </div>
+          </div>
+
+          <!-- Top loading progress line -->
+          <div class="loading-bar" id="loading-overlay" data-role="loading-overlay" aria-hidden="true">
+            <div class="loading-bar-fill" id="loading-bar-fill" data-role="loading-bar-fill"></div>
+          </div>
+
+          <!-- Graceful error banner -->
+          <div class="error-banner" id="error-banner" data-role="error-banner" hidden role="alert"></div>
+        </div>
+      </section>
+
+      <!-- Sleek Floating Glass Agronomic Inspector -->
+      <aside class="info-column" id="info-panel" data-role="info-panel" aria-label="Фаза развития культуры">
+        <div class="phase-details-pane">
+          <div class="phase-header-card">
+            <div class="phase-meta-row">
+              <span class="bbch-badge" id="phase-bbch" data-role="phase-bbch">BBCH 00–09</span>
+              <span class="maturity-pill" id="maturity-label" data-role="maturity-label">Прорастание зерновки</span>
+            </div>
+            <h2 class="phase-title" id="phase-title" data-role="phase-title">Семя и прорастание</h2>
+            <p class="phase-summary" id="phase-summary" data-role="phase-summary"></p>
+
+            <div class="metrics-grid" aria-label="Агрономические показатели фазы">
+              <div class="metric-box">
+                <span class="metric-label" id="metric-label-0" data-role="metric-label-0">Высота куста</span>
+                <span class="metric-val" id="metric-brix" data-role="metric-brix">0 см</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label" id="metric-label-1" data-role="metric-label-1">Стеблей</span>
+                <span class="metric-val" id="metric-diam" data-role="metric-diam">1 шт</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label" id="metric-label-2" data-role="metric-label-2">Налив зерна</span>
+                <span class="metric-val" id="metric-leaves" data-role="metric-leaves">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js?v=p3d-b0c5db2532"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+{
+  "crop_id": "soy",
+  "name": "Соя",
+  "latin": "Glycine max",
+  "archetype": "broadleaf_oilseed",
+  "self_contained_pbr": true,
+  "model_url": "../assets/soy.p3d?v=p3d-b0c5db2532",
+  "fps": 24,
+  "total_frames": 150,
+  "duration_sec": 6.25,
+  "camera_preset_labels": {
+    "overview": "Общий план",
+    "canopy": "Бобы и листья",
+    "root": "Корни и клубеньки"
+  },
+  "metric_defs": [
+    {
+      "key": "height_cm",
+      "label": "Высота куста",
+      "unit": " см",
+      "decimals": 0
+    },
+    {
+      "key": "pods_count",
+      "label": "Цветков / бобов",
+      "unit": " шт",
+      "decimals": 0
+    },
+    {
+      "key": "protein_pct",
+      "label": "Белок в семенах",
+      "unit": "%",
+      "decimals": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase_0",
+      "index": 0,
+      "bbch": "BBCH 00",
+      "title": "Сухое семя и набухание",
+      "short_label": "Семя",
+      "frame": 0,
+      "time_sec": 0.0,
+      "metrics": {
+        "height_cm": 1,
+        "pods_count": 0,
+        "protein_pct": 0,
+        "maturity_label": "Покой и набухание семени (VE-0)"
+      },
+      "summary": "Округло-овальное сливочно-бежевое семя сои с выраженным тёмно-коричневым продолговатым рубчиком впитывает почвенную влагу и пробуждает зародышевый корешок.",
+      "threats": [],
+      "poster_url": "../assets/fallback/soy_phase_0.webp"
+    },
+    {
+      "id": "phase_1",
+      "index": 1,
+      "bbch": "BBCH 09",
+      "title": "Прорастание и выход петельки",
+      "short_label": "Всходы",
+      "frame": 18,
+      "time_sec": 0.75,
+      "metrics": {
+        "height_cm": 4,
+        "pods_count": 0,
+        "protein_pct": 0,
+        "maturity_label": "Выход эпигеальной дуги гипокотиля (VE)"
+      },
+      "summary": "Семенная кожура раскрывается: первичный стержневой корень углубляется вертикально вниз, а упругая дуга гипокотиля выносит мясистые семядоли над поверхностью почвы.",
+      "threats": [],
+      "poster_url": "../assets/fallback/soy_phase_1.webp"
+    },
+    {
+      "id": "phase_2",
+      "index": 2,
+      "bbch": "BBCH 10–11",
+      "title": "Семядоли и примордиальные листья",
+      "short_label": "Примордии",
+      "frame": 36,
+      "time_sec": 1.5,
+      "metrics": {
+        "height_cm": 11,
+        "pods_count": 0,
+        "protein_pct": 0,
+        "maturity_label": "Супротивные простые листья и первые клубеньки (VC–V1)"
+      },
+      "summary": "Опушённый гипокотиль выпрямляется, раскрывая две мясистые овальные семядоли и супротивную пару простых сердцевидных листьев первого узла; на корнях закладываются первые азотфиксирующие клубеньки.",
+      "threats": [],
+      "poster_url": "../assets/fallback/soy_phase_2.webp"
+    },
+    {
+      "id": "phase_3",
+      "index": 3,
+      "bbch": "BBCH 13–15",
+      "title": "Развитие тройчатых листьев и клубеньков",
+      "short_label": "Тройчатые",
+      "frame": 60,
+      "time_sec": 2.5,
+      "metrics": {
+        "height_cm": 30,
+        "pods_count": 0,
+        "protein_pct": 0,
+        "maturity_label": "Формирование тройчатых листьев и симбиоза (V3–V4)"
+      },
+      "summary": "Формируются очерёдные сложные тройчатые листья на желобчатых черешках с базальными подушечками, а на верхней зоне корня активно работают розовато-охристые клубеньки симбиотических бактерий.",
+      "threats": [],
+      "poster_url": "../assets/fallback/soy_phase_3.webp"
+    },
+    {
+      "id": "phase_4",
+      "index": 4,
+      "bbch": "BBCH 21–51",
+      "title": "Ветвление куста и бутонизация",
+      "short_label": "Бутоны",
+      "frame": 84,
+      "time_sec": 3.5,
+      "metrics": {
+        "height_cm": 58,
+        "pods_count": 18,
+        "protein_pct": 0,
+        "maturity_label": "Смыкание кроны и закладка пазушных бутонов (V6–R1)"
+      },
+      "summary": "Из нижних узлов отрастают восходящие боковые ветви, формируя пышный опушённый куст, а в пазухах средних листьев появляются короткие кисти зелёно-лиловых цветочных бутонов.",
+      "threats": [],
+      "poster_url": "../assets/fallback/soy_phase_4.webp"
+    },
+    {
+      "id": "phase_5",
+      "index": 5,
+      "bbch": "BBCH 61–65",
+      "title": "Полное пазушное цветение",
+      "short_label": "Цветение",
+      "frame": 108,
+      "time_sec": 4.5,
+      "metrics": {
+        "height_cm": 79,
+        "pods_count": 46,
+        "protein_pct": 12,
+        "maturity_label": "Массовое цветение в пазухах стебля (R2)"
+      },
+      "summary": "В пазухах узлов главного стебля и боковых ветвей распускаются кисти нежно-фиолетовых с белым горлом мотыльковых цветков в опушённых пятизубчатых чашечках.",
+      "threats": [],
+      "poster_url": "../assets/fallback/soy_phase_5.webp"
+    },
+    {
+      "id": "phase_6",
+      "index": 6,
+      "bbch": "BBCH 73–79",
+      "title": "Образование и налив опушённых бобов",
+      "short_label": "Налив бобов",
+      "frame": 129,
+      "time_sec": 5.375,
+      "metrics": {
+        "height_cm": 87,
+        "pods_count": 50,
+        "protein_pct": 31,
+        "maturity_label": "Налив трёхсемянных зелёных бобов (R4–R6)"
+      },
+      "summary": "Из остающихся чашечек в пазухах узлов пучками свешиваются выполненные слегка изогнутые зелёные опушённые бобы с отчётливыми вздутиями наливающихся семян; нижние листья начинают желтеть.",
+      "threats": [],
+      "poster_url": "../assets/fallback/soy_phase_6.webp"
+    },
+    {
+      "id": "phase_7",
+      "index": 7,
+      "bbch": "BBCH 89",
+      "title": "Уборочная спелость и увядание",
+      "short_label": "Спелость",
+      "frame": 150,
+      "time_sec": 6.25,
+      "metrics": {
+        "height_cm": 88,
+        "pods_count": 50,
+        "protein_pct": 41,
+        "maturity_label": "Полная уборочная спелость бобов (R8)"
+      },
+      "summary": "Все ярусы тройчатых листьев до самой верхушки полностью пожелтели, побурели, скрутились и поникли, открывая сухой одревесневший стебель и гроздья зрелых золотисто-бурых опушённых бобов.",
+      "threats": [],
+      "poster_url": "../assets/fallback/soy_phase_7.webp"
+    }
+  ],
+  "extent_profile": [
+    {
+      "t": 0,
+      "halfW": 0.00706,
+      "midY": -0.0095
+    },
+    {
+      "t": 0.3125,
+      "halfW": 0.00679,
+      "midY": -0.00577
+    },
+    {
+      "t": 0.625,
+      "halfW": 0.03128,
+      "midY": -0.01738
+    },
+    {
+      "t": 0.9375,
+      "halfW": 0.03815,
+      "midY": -0.04011
+    },
+    {
+      "t": 1.25,
+      "halfW": 0.08289,
+      "midY": -0.02675
+    },
+    {
+      "t": 1.5625,
+      "halfW": 0.13826,
+      "midY": -0.01672
+    },
+    {
+      "t": 1.875,
+      "halfW": 0.1931,
+      "midY": -0.02919
+    },
+    {
+      "t": 2.1875,
+      "halfW": 0.23853,
+      "midY": -0.02411
+    },
+    {
+      "t": 2.5,
+      "halfW": 0.26582,
+      "midY": -0.0361
+    },
+    {
+      "t": 2.8125,
+      "halfW": 0.26984,
+      "midY": -0.05484
+    },
+    {
+      "t": 3.125,
+      "halfW": 0.26984,
+      "midY": -0.01789
+    },
+    {
+      "t": 3.4375,
+      "halfW": 0.26984,
+      "midY": 0.03316
+    },
+    {
+      "t": 3.75,
+      "halfW": 0.26984,
+      "midY": 0.05559
+    },
+    {
+      "t": 4.0625,
+      "halfW": 0.27275,
+      "midY": 0.08268
+    },
+    {
+      "t": 4.375,
+      "halfW": 0.28715,
+      "midY": 0.11826
+    },
+    {
+      "t": 4.6875,
+      "halfW": 0.29214,
+      "midY": 0.13922
+    },
+    {
+      "t": 5,
+      "halfW": 0.29214,
+      "midY": 0.13997
+    },
+    {
+      "t": 5.3125,
+      "halfW": 0.29238,
+      "midY": 0.13985
+    },
+    {
+      "t": 5.625,
+      "halfW": 0.29877,
+      "midY": 0.13788
+    },
+    {
+      "t": 5.9375,
+      "halfW": 0.31096,
+      "midY": 0.13788
+    },
+    {
+      "t": 6.25,
+      "halfW": 0.31924,
+      "midY": 0.13788
+    }
+  ],
+  "fallback_atlas": {
+    "aspect": 1.0,
+    "fov_deg": 36,
+    "resolution": 900,
+    "frames": [
+      "../assets/fallback/soy_phase_0.webp",
+      "../assets/fallback/soy_phase_1.webp",
+      "../assets/fallback/soy_phase_2.webp",
+      "../assets/fallback/soy_phase_3.webp",
+      "../assets/fallback/soy_phase_4.webp",
+      "../assets/fallback/soy_phase_5.webp",
+      "../assets/fallback/soy_phase_6.webp",
+      "../assets/fallback/soy_phase_7.webp"
+    ]
+  }
+}
