@@ -1,0 +1,304 @@
+{
+  "crop_id": "potato",
+  "name": "Картофель",
+  "latin": "Solanum tuberosum 'Gala'",
+  "archetype": "tuber_crop",
+  "self_contained_pbr": true,
+  "model_url": "../assets/potato.p3d?v=p3d-22f82a1afc",
+  "fps": 24,
+  "total_frames": 150,
+  "duration_sec": 6.25,
+  "camera_preset_labels": {
+    "overview": "Общий план",
+    "canopy": "Ботва и цветки",
+    "root": "Столоны и клубни"
+  },
+  "metric_defs": [
+    {
+      "key": "height_cm",
+      "label": "Высота ботвы",
+      "unit": " см",
+      "decimals": 0
+    },
+    {
+      "key": "tubers_count",
+      "label": "Клубней в гнезде",
+      "unit": " шт",
+      "decimals": 0
+    },
+    {
+      "key": "starch_pct",
+      "label": "Крахмал в клубнях",
+      "unit": "%",
+      "decimals": 1
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase_0",
+      "index": 0,
+      "bbch": "BBCH 00",
+      "title": "Покой маточного клубня",
+      "short_label": "Клубень",
+      "frame": 0,
+      "time_sec": 0.0,
+      "metrics": {
+        "height_cm": 0,
+        "tubers_count": 1,
+        "starch_pct": 12.6,
+        "maturity_label": "Посадка семенного клубня «Гала»"
+      },
+      "summary": "Маточный клубень сорта «Гала» округло-овальной формы с матовой золотисто-жёлтой кожурой, мелкими чечевичками и очень мелкими неглубокими глазками готовится к пробуждению почек.",
+      "threats": [],
+      "poster_url": "../assets/fallback/potato_phase_0.webp"
+    },
+    {
+      "id": "phase_1",
+      "index": 1,
+      "bbch": "BBCH 05–07",
+      "title": "Прорастание и световые ростки",
+      "short_label": "Ростки",
+      "frame": 18,
+      "time_sec": 0.75,
+      "metrics": {
+        "height_cm": 3,
+        "tubers_count": 1,
+        "starch_pct": 12.1,
+        "maturity_label": "Формирование световых ростков"
+      },
+      "summary": "Из верхних глазков маточного клубня трогаются четыре широкоцилиндрических ростка с характерным красно-фиолетовым основанием и кремовой верхушкой.",
+      "threats": [],
+      "poster_url": "../assets/fallback/potato_phase_1.webp"
+    },
+    {
+      "id": "phase_2",
+      "index": 2,
+      "bbch": "BBCH 09–11",
+      "title": "Всходы и первая розетка листьев",
+      "short_label": "Всходы",
+      "frame": 36,
+      "time_sec": 1.5,
+      "metrics": {
+        "height_cm": 6,
+        "tubers_count": 1,
+        "starch_pct": 10.8,
+        "maturity_label": "Появление всходов над гребнем"
+      },
+      "summary": "Молодые побеги выносят над поверхностью почвы компактную розетку первых непарноперистых листьев, а на подземных узлах стеблей закладываются придаточные мочковатые корни.",
+      "threats": [],
+      "poster_url": "../assets/fallback/potato_phase_2.webp"
+    },
+    {
+      "id": "phase_3",
+      "index": 3,
+      "bbch": "BBCH 15–23",
+      "title": "Кущение ботвы и рост столонов",
+      "short_label": "Ботва",
+      "frame": 60,
+      "time_sec": 2.5,
+      "metrics": {
+        "height_cm": 24,
+        "tubers_count": 1,
+        "starch_pct": 9.2,
+        "maturity_label": "Активный рост листового аппарата"
+      },
+      "summary": "Четыре тонких трёхгранно-крылатых стебля разворачивают средне-зелёные непарноперистые листья с пузырчатой поверхностью долей и вторичными дольками, а от подземных узлов отходят белые столоны.",
+      "threats": [],
+      "poster_url": "../assets/fallback/potato_phase_3.webp"
+    },
+    {
+      "id": "phase_4",
+      "index": 4,
+      "bbch": "BBCH 40–55",
+      "title": "Клубнеобразование и бутонизация",
+      "short_label": "Бутоны",
+      "frame": 84,
+      "time_sec": 3.5,
+      "metrics": {
+        "height_cm": 43,
+        "tubers_count": 8,
+        "starch_pct": 10.4,
+        "maturity_label": "Завязывание дочерних клубней и бутонизация"
+      },
+      "summary": "Концы семи столонов начинают утолщаться в молодые дочерние клубни; на верхушках двух главных стеблей формируются компактные соцветия-завитки с зелёно-кремовыми бутонами.",
+      "threats": [],
+      "poster_url": "../assets/fallback/potato_phase_4.webp"
+    },
+    {
+      "id": "phase_5",
+      "index": 5,
+      "bbch": "BBCH 65",
+      "title": "Массовое белое цветение",
+      "short_label": "Цветение",
+      "frame": 108,
+      "time_sec": 4.5,
+      "metrics": {
+        "height_cm": 56,
+        "tubers_count": 8,
+        "starch_pct": 11.6,
+        "maturity_label": "Полное цветение и рост клубней"
+      },
+      "summary": "На апикальных цветоносах раскрываются чисто-белые пятилопастные колесовидные венчики с золотисто-оранжевым конусом пыльников; в почве синхронно растёт гнездо дочерних клубней.",
+      "threats": [],
+      "poster_url": "../assets/fallback/potato_phase_5.webp"
+    },
+    {
+      "id": "phase_6",
+      "index": 6,
+      "bbch": "BBCH 71–79",
+      "title": "Опадание цветков и налив клубней",
+      "short_label": "Налив",
+      "frame": 129,
+      "time_sec": 5.375,
+      "metrics": {
+        "height_cm": 56,
+        "tubers_count": 8,
+        "starch_pct": 12.8,
+        "maturity_label": "Физиологическое опадение венчиков и налив"
+      },
+      "summary": "Цветки сорта «Гала» естественно опадают по сочленению цветоножки без завязывания ягод, переключая поток ассимилятов в интенсивный налив выровненных золотистых клубней.",
+      "threats": [],
+      "poster_url": "../assets/fallback/potato_phase_6.webp"
+    },
+    {
+      "id": "phase_7",
+      "index": 7,
+      "bbch": "BBCH 91–95",
+      "title": "Отмирание ботвы и спелое гнездо",
+      "short_label": "Уборка",
+      "frame": 150,
+      "time_sec": 6.25,
+      "metrics": {
+        "height_cm": 51,
+        "tubers_count": 8,
+        "starch_pct": 13.4,
+        "maturity_label": "Уборочная спелость клубней «Гала»"
+      },
+      "summary": "Ботва и ребристые стебли полностью усыхают и приобретают золотисто-соломенный оттенок; в почве сформировано компактное гнездо плотных матовых клубней сорта «Гала» с крепкой перидермой.",
+      "threats": [],
+      "poster_url": "../assets/fallback/potato_phase_7.webp"
+    }
+  ],
+  "extent_profile": [
+    {
+      "t": 0,
+      "halfW": 0.03286,
+      "midY": -0.13887
+    },
+    {
+      "t": 0.3125,
+      "halfW": 0.03309,
+      "midY": -0.13317
+    },
+    {
+      "t": 0.625,
+      "halfW": 0.03703,
+      "midY": -0.11948
+    },
+    {
+      "t": 0.9375,
+      "halfW": 0.06697,
+      "midY": -0.12334
+    },
+    {
+      "t": 1.25,
+      "halfW": 0.08527,
+      "midY": -0.13865
+    },
+    {
+      "t": 1.5625,
+      "halfW": 0.10645,
+      "midY": -0.14245
+    },
+    {
+      "t": 1.875,
+      "halfW": 0.12174,
+      "midY": -0.13481
+    },
+    {
+      "t": 2.1875,
+      "halfW": 0.13703,
+      "midY": -0.12414
+    },
+    {
+      "t": 2.5,
+      "halfW": 0.16601,
+      "midY": -0.11079
+    },
+    {
+      "t": 2.8125,
+      "halfW": 0.19524,
+      "midY": -0.08522
+    },
+    {
+      "t": 3.125,
+      "halfW": 0.21258,
+      "midY": -0.05512
+    },
+    {
+      "t": 3.4375,
+      "halfW": 0.23972,
+      "midY": -0.02223
+    },
+    {
+      "t": 3.75,
+      "halfW": 0.26471,
+      "midY": 0.01408
+    },
+    {
+      "t": 4.0625,
+      "halfW": 0.28107,
+      "midY": 0.0479
+    },
+    {
+      "t": 4.375,
+      "halfW": 0.28589,
+      "midY": 0.08054
+    },
+    {
+      "t": 4.6875,
+      "halfW": 0.29898,
+      "midY": 0.0997
+    },
+    {
+      "t": 5,
+      "halfW": 0.32014,
+      "midY": 0.08673
+    },
+    {
+      "t": 5.3125,
+      "halfW": 0.34898,
+      "midY": 0.06746
+    },
+    {
+      "t": 5.625,
+      "halfW": 0.37987,
+      "midY": 0.04774
+    },
+    {
+      "t": 5.9375,
+      "halfW": 0.40808,
+      "midY": 0.02502
+    },
+    {
+      "t": 6.25,
+      "halfW": 0.42564,
+      "midY": 0.00605
+    }
+  ],
+  "fallback_atlas": {
+    "aspect": 1.0,
+    "fov_deg": 36,
+    "resolution": 900,
+    "frames": [
+      "../assets/fallback/potato_phase_0.webp",
+      "../assets/fallback/potato_phase_1.webp",
+      "../assets/fallback/potato_phase_2.webp",
+      "../assets/fallback/potato_phase_3.webp",
+      "../assets/fallback/potato_phase_4.webp",
+      "../assets/fallback/potato_phase_5.webp",
+      "../assets/fallback/potato_phase_6.webp",
+      "../assets/fallback/potato_phase_7.webp"
+    ]
+  }
+}

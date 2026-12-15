@@ -1,0 +1,59 @@
+{
+  "default_crop": "winter_wheat",
+  "crops": [
+    {
+      "id": "winter_wheat",
+      "name": "Озимая пшеница",
+      "latin": "Triticum aestivum",
+      "archetype": "cereal_grass",
+      "passport_url": "../data/winter_wheat.json?v=p3d-22f82a1afc",
+      "stats_url": "../assets/winter_wheat_stats.json?v=p3d-22f82a1afc",
+      "ready": true
+    },
+    {
+      "id": "sugar_beet",
+      "name": "Сахарная свекла",
+      "latin": "Beta vulgaris subsp. vulgaris",
+      "archetype": "root_crop",
+      "passport_url": "../data/sugar_beet.json?v=p3d-22f82a1afc",
+      "stats_url": "../assets/export_stats.json?v=p3d-22f82a1afc",
+      "ready": true
+    },
+    {
+      "id": "sunflower",
+      "name": "Подсолнечник",
+      "latin": "Helianthus annuus",
+      "archetype": "broadleaf_oilseed",
+      "passport_url": "../data/sunflower.json?v=p3d-22f82a1afc",
+      "stats_url": "../assets/sunflower_stats.json?v=p3d-22f82a1afc",
+      "ready": true
+    },
+    {
+      "id": "rapeseed",
+      "name": "Рапс",
+      "latin": "Brassica napus",
+      "archetype": "broadleaf_oilseed",
+      "passport_url": "../data/rapeseed.json?v=p3d-22f82a1afc",
+      "stats_url": "../assets/rapeseed_stats.json?v=p3d-22f82a1afc",
+      "ready": true
+    },
+    {
+      "id": "soy",
+      "name": "Соя",
+      "latin": "Glycine max",
+      "archetype": "broadleaf_oilseed",
+      "passport_url": "../data/soy.json?v=p3d-22f82a1afc",
+      "stats_url": "../assets/soy_stats.json?v=p3d-22f82a1afc",
+      "ready": true
+    },
+    {
+      "id": "potato",
+      "name": "Картофель",
+      "latin": "Solanum tuberosum 'Gala'",
+      "archetype": "tuber_crop",
+      "passport_url": "../data/potato.json?v=p3d-22f82a1afc",
+      "stats_url": "../assets/potato_stats.json?v=p3d-22f82a1afc",
+      "ready": true
+    }
+  ]
+}
