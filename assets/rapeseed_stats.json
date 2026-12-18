@@ -2,12 +2,12 @@
   "crop_id": "rapeseed",
   "blender_version": "5.2.2 LTS",
   "object_count": 3,
-  "triangle_count": 56396,
-  "vertex_count": 35900,
-  "bone_count": 64,
+  "triangle_count": 57906,
+  "vertex_count": 36770,
+  "bone_count": 78,
   "material_count": 2,
   "glb_path": "assets/rapeseed.p3d",
-  "glb_bytes": 8081916,
+  "glb_bytes": 8188908,
   "fps": 24,
   "frame_range": [
     0,
@@ -25,9 +25,7 @@
   "floating_leaf_bases": [],
   "floating_rootlet_bases": [],
   "qa_scores": {
-    "technical_qa": 9.5,
-    "forensic_reference": 9.3,
-    "blind_critic_overall": 9.28,
+    "blind_critic_overall": 9.25,
     "bvh_overlaps": 0,
     "monotonic_violations": 0
   }

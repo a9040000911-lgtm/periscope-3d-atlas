@@ -944,7 +944,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=p3d-22f82a1afc", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=p3d-738dd7f737", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -3334,7 +3334,7 @@ export class PeriscopeStageController {
           const stemTone = mix(vec3(0.365, 0.315, 0.145), vec3(0.255, 0.195, 0.092), woodZ);
           const fibMod = fastNoise3D(vec3(positionLocal.x.mul(float(165.0)), positionLocal.y.mul(float(5.5)), positionLocal.z.mul(float(165.0)))).mul(float(0.15)).add(float(1.0));
           const lentSpot = fastSpots3D(vec3(positionLocal.x.mul(float(185.0)), positionLocal.y.mul(float(60.0)), positionLocal.z.mul(float(185.0))));
-          const corkyStemCol = mix(vec3(0.105, 0.076, 0.038), stemTone.mul(fibMod), smoothstep(float(0.06), float(0.26), lentSpot));
+          const corkyStemCol = mix(vec3(0.157, 0.116, 0.063), stemTone.mul(fibMod), smoothstep(float(0.06), float(0.26), lentSpot));
           const tierLeafCol = mix(
             mix(upperDryUmber, midDryUmber, smoothstep(float(0.26), float(0.60), senScore)),
             lowerChestnutCol,
@@ -3343,8 +3343,17 @@ export class PeriscopeStageController {
           const targetSenCol = mix(tierLeafCol, corkyStemCol, isStemZone);
           const senMix = smoothstep(float(0.14), float(0.38), senScore).mul(float(0.96));
           sunflowerSenMix = senMix;
-          const collarFade = float(1.0).sub(smoothstep(float(-0.001), float(0.015), positionWorld.y)).mul(isStemZone).mul(float(0.88));
-          baseCol = mix(mix(rawGlaucousCol, targetSenCol, senMix), vec3(0.46, 0.39, 0.28), collarFade);
+          const collarFade = float(1.0).sub(smoothstep(float(-0.001), float(0.026), positionWorld.y)).mul(isStemZone);
+          // Bridge the atlas gutter between stem and blade UV bands at the clasping leaf base.
+          const collarBand = smoothstep(float(0.128), float(0.15), vBl)
+            .mul(float(1.0).sub(smoothstep(float(0.29), float(0.36), vBl)));
+          const greenSocket = mix(rawGlaucousCol, vec3(0.118, 0.218, 0.061), collarBand);
+          baseCol = mix(mix(greenSocket, targetSenCol, senMix), vec3(0.46, 0.39, 0.28), collarFade);
+          const juvenile = float(1.0).sub(smoothstep(float(0.24), float(0.36), uRipeness));
+          const youngLeaf = vec3(0.31, 0.52, 0.105).mul(clamp(rawLuma.mul(5.5).add(0.38), 0.46, 1.35));
+          const youngStem = mix(vec3(0.61, 0.49, 0.29), vec3(0.39, 0.57, 0.16),
+            smoothstep(float(0.0), float(0.026), positionWorld.y));
+          baseCol = mix(baseCol, mix(youngLeaf, youngStem, isStemZone), juvenile.mul(0.78));
         } else {
           // `Zone A` seed (`<0.22`), `Zone B` taproot (`0.22..0.48`), `Zone C` silique (`0.48..0.74`), `Zone D` golden petals (`0.74..1.00`)
           const siliqueMask = smoothstep(float(0.478), float(0.490), vBl)
@@ -3355,15 +3364,25 @@ export class PeriscopeStageController {
           const vColEarth = hasVertexColor
             ? mix(vec3(vAoScalar), attribute("color").xyz, rootSeedMask.mul(float(0.84)))
             : vec3(1.0, 1.0, 1.0);
-          const rawOrgCol = texRgb.mul(vColEarth);
+          const rootBridge = smoothstep(float(-0.024), float(0.0), positionWorld.y)
+            .mul(smoothstep(float(0.218), float(0.238), vBl))
+            .mul(float(1.0).sub(smoothstep(float(0.46), float(0.475), vBl)));
+          const collarTone = mix(vec3(0.61, 0.49, 0.29), vec3(0.46, 0.39, 0.28),
+            smoothstep(float(0.24), float(0.36), uRipeness));
+          const rawOrgCol = mix(texRgb.mul(vColEarth), collarTone, rootBridge);
           // Ripen glaucous green siliques (`BBCH 79`) -> clean muted parchment-straw valves with bold unbroken dark-umber `replum` seam (`u=0.04, 0.50, 0.96`)!
           const dRep = min(abs(uvCoord.x.sub(float(0.50))), min(abs(uvCoord.x.sub(float(0.04))), abs(uvCoord.x.sub(float(0.96)))));
-          const replumMask = float(1.0).sub(smoothstep(float(0.028), float(0.058), dRep));
+          const replumMask = float(1.0).sub(smoothstep(float(0.016), float(0.048), dRep));
           const poreMicro = fastNoise3D(positionLocal.mul(float(420.0))).mul(float(0.06)).add(float(1.0));
           const canopyWeath = smoothstep(float(0.45), float(0.88), positionWorld.y).mul(float(0.72));
-          const strawValves = mix(vec3(0.450, 0.395, 0.255), vec3(0.350, 0.305, 0.210), canopyWeath).mul(poreMicro);
-          const darkReplum = vec3(0.055, 0.036, 0.020);
-          const drySiliqueCol = mix(strawValves, darkReplum, replumMask.mul(float(0.95)));
+          const weather = fastNoise3D(positionLocal.mul(float(104.0))).mul(0.48).add(0.44);
+          const patina = clamp(weather.add(canopyWeath.mul(0.34)), 0.0, 1.0);
+          const strawValves = mix(vec3(0.545, 0.395, 0.183), vec3(0.295, 0.201, 0.092), patina).mul(poreMicro);
+          const darkReplum = vec3(0.134, 0.082, 0.028);
+          const fibre = fastNoise3D(vec3(uvCoord.x.mul(55.0), vBl.mul(365.0), positionLocal.y.mul(19.0)));
+          const chamber = sin(vBl.sub(0.50645).mul(138.894)).mul(float(1.0).sub(replumMask));
+          const valveDetail = fibre.mul(0.17).add(chamber.mul(0.12)).add(0.95);
+          const drySiliqueCol = mix(strawValves.mul(valveDetail), darkReplum, replumMask.mul(float(0.95)));
           const podDry = smoothstep(float(0.87), float(0.99), uRipeness).mul(siliqueMask).mul(float(0.98));
           rapeseedPodDryMix = podDry;
           baseCol = mix(rawOrgCol, drySiliqueCol, podDry);
@@ -5163,7 +5182,25 @@ export class PeriscopeStageController {
     this.state.currentPanX = Math.abs(panDiffX) > 0.0003 ? (this.state.currentPanX || 0) + panDiffX * panLerp : (this.state.targetPanX || 0);
     this.state.currentPanY = Math.abs(panDiffY) > 0.0003 ? (this.state.currentPanY || 0) + panDiffY * panLerp : (this.state.targetPanY || 0);
 
-    if (this.cameraAnim && this.controls) {
+    const rapeStages = this.state.crop?.crop_id === "rapeseed" && this.state.autoPlaying
+      && (this.state.activePreset || "overview") === "overview" && this.phaseCameraTable?.[7]
+      ? this.state.crop.phases : null;
+    if (rapeStages && this.controls && this.state.currentTime < rapeStages[rapeStages.length - 1].time_sec) {
+      // Track growth continuously between measured stage bounds through maturity.
+      const time = this.state.currentTime;
+      const next = rapeStages.findIndex(phase => phase.time_sec > time);
+      const start = rapeStages[next - 1].time_sec;
+      const t = (time - start) / (rapeStages[next].time_sec - start);
+      const pose = i => this.computeZoomedPoseFromFrame(this.phaseCameraTable[i], i, "overview",
+        this.state.currentUserZoom || 1, this.state.currentPanX || 0, this.state.currentPanY || 0);
+      const a = pose(next - 1);
+      const b = pose(next);
+      const center = a.center.map((v, i) => v + (b.center[i] - v) * t);
+      const distance = a.dist + (b.dist - a.dist) * t;
+      this.applyStageCameraPose(center, distance * (1 + 0.18 * Math.sin(Math.PI * t)));
+      this.cameraAnim = null;
+      this.state.cameraLerpActive = false;
+    } else if (this.cameraAnim && this.controls) {
       this.cameraAnim.elapsed = Math.min(this.cameraAnim.duration, this.cameraAnim.elapsed + Math.max(dt, wallDt));
       const nowPerf = typeof performance !== "undefined" ? performance.now() : 0;
       const wallElapsed = this.cameraAnim.startMs > 0 && nowPerf >= this.cameraAnim.startMs

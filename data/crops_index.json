@@ -33,8 +33,8 @@
       "name": "Рапс",
       "latin": "Brassica napus",
       "archetype": "broadleaf_oilseed",
-      "passport_url": "../data/rapeseed.json?v=p3d-22f82a1afc",
-      "stats_url": "../assets/rapeseed_stats.json?v=p3d-22f82a1afc",
+      "passport_url": "../data/rapeseed.json?v=p3d-738dd7f737",
+      "stats_url": "../assets/rapeseed_stats.json?v=p3d-738dd7f737",
       "ready": true
     },
     {

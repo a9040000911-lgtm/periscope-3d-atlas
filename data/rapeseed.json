@@ -4,7 +4,7 @@
   "latin": "Brassica napus",
   "archetype": "broadleaf_oilseed",
   "self_contained_pbr": true,
-  "model_url": "../assets/rapeseed.p3d?v=p3d-22f82a1afc",
+  "model_url": "../assets/rapeseed.p3d?v=p3d-738dd7f737",
   "fps": 24,
   "total_frames": 150,
   "duration_sec": 6.25,
@@ -50,7 +50,7 @@
       },
       "summary": "Округлое чёрно-бурое семя рапса с мелкоячеистой сетчатой оболочкой впитывает почвенную влагу и запускает пробуждение зародышевого корешка.",
       "threats": [],
-      "poster_url": "../assets/fallback/rapeseed_phase_0.webp"
+      "poster_url": "../assets/fallback/rapeseed_phase_0.webp?v=p3d-738dd7f737"
     },
     {
       "id": "phase_1",
@@ -68,7 +68,7 @@
       },
       "summary": "Семенная кожура растрескивается: первичный стержневой корешок уходит вертикально вниз, а упругая дуга гипокотиля выносит сложенные семядоли к поверхности.",
       "threats": [],
-      "poster_url": "../assets/fallback/rapeseed_phase_1.webp"
+      "poster_url": "../assets/fallback/rapeseed_phase_1.webp?v=p3d-738dd7f737"
     },
     {
       "id": "phase_2",
@@ -86,7 +86,7 @@
       },
       "summary": "Гипокотиль выпрямляется и разворачивает две характерные сердцевидно-двулопастные семядоли с глубокой верхушечной выемкой, над которыми появляется первая пара настоящих листьев.",
       "threats": [],
-      "poster_url": "../assets/fallback/rapeseed_phase_2.webp"
+      "poster_url": "../assets/fallback/rapeseed_phase_2.webp?v=p3d-738dd7f737"
     },
     {
       "id": "phase_3",
@@ -104,7 +104,7 @@
       },
       "summary": "Формируется плотная приземистая розетка из сизо-зелёных восковых лировидно-перистонадрезанных листьев с крупной округлой верхушечной долей и мощным веретеновидным стержневым корнем.",
       "threats": [],
-      "poster_url": "../assets/fallback/rapeseed_phase_3.webp"
+      "poster_url": "../assets/fallback/rapeseed_phase_3.webp?v=p3d-738dd7f737"
     },
     {
       "id": "phase_4",
@@ -122,7 +122,7 @@
       },
       "summary": "Главный цветоносный стебель стремительно вытягивается вверх, формируя сидячие полустеблеобъемлющие листья с ушками, боковые побеги в их пазухах и компактный щиток зелёных бутонов.",
       "threats": [],
-      "poster_url": "../assets/fallback/rapeseed_phase_4.webp"
+      "poster_url": "../assets/fallback/rapeseed_phase_4.webp?v=p3d-738dd7f737"
     },
     {
       "id": "phase_5",
@@ -140,7 +140,7 @@
       },
       "summary": "На главной и боковых кистях снизу вверх распускаются ярко-жёлтые четырёхлепестковые крестоцветные цветки: у основания кисти уже видны первые завязи стручков, а на макушке сохраняются бутоны.",
       "threats": [],
-      "poster_url": "../assets/fallback/rapeseed_phase_5.webp"
+      "poster_url": "../assets/fallback/rapeseed_phase_5.webp?v=p3d-738dd7f737"
     },
     {
       "id": "phase_6",
@@ -158,7 +158,7 @@
       },
       "summary": "Лепестки отцвели и опали; вдоль кистей на косо восходящих плодоножках наливаются цилиндрические чётковидные зелёные стручки с центральным швом и коническим носиком, а нижние листья розетки начинают желтеть.",
       "threats": [],
-      "poster_url": "../assets/fallback/rapeseed_phase_6.webp"
+      "poster_url": "../assets/fallback/rapeseed_phase_6.webp?v=p3d-738dd7f737"
     },
     {
       "id": "phase_7",
@@ -176,114 +176,114 @@
       },
       "summary": "Все ярусы листьев вплоть до самых верхних полностью пожелтели, усохли и скрутились, а стебель, ветви и все чётковидные стручки приобрели сухой соломенно-песочный цвет полной уборочной спелости.",
       "threats": [],
-      "poster_url": "../assets/fallback/rapeseed_phase_7.webp"
+      "poster_url": "../assets/fallback/rapeseed_phase_7.webp?v=p3d-738dd7f737"
     }
   ],
   "extent_profile": [
     {
       "t": 0,
-      "halfW": 0.0073,
+      "halfW": 0.00734,
       "midY": -0.0085
     },
     {
       "t": 0.3125,
-      "halfW": 0.00678,
-      "midY": -0.0034
+      "halfW": 0.00965,
+      "midY": -0.00477
     },
     {
       "t": 0.625,
-      "halfW": 0.02926,
-      "midY": -0.01134
+      "halfW": 0.0173,
+      "midY": -0.01172
     },
     {
       "t": 0.9375,
-      "halfW": 0.05188,
-      "midY": -0.03092
+      "halfW": 0.0333,
+      "midY": -0.03047
     },
     {
       "t": 1.25,
-      "halfW": 0.04204,
-      "midY": -0.01318
+      "halfW": 0.0563,
+      "midY": -0.01223
     },
     {
       "t": 1.5625,
-      "halfW": 0.06008,
-      "midY": -0.01682
+      "halfW": 0.10127,
+      "midY": -0.0148
     },
     {
       "t": 1.875,
-      "halfW": 0.10945,
-      "midY": -0.00502
+      "halfW": 0.14931,
+      "midY": 0.00075
     },
     {
       "t": 2.1875,
-      "halfW": 0.16122,
-      "midY": -0.01329
+      "halfW": 0.19381,
+      "midY": -0.0133
     },
     {
       "t": 2.5,
-      "halfW": 0.20723,
-      "midY": -0.04047
+      "halfW": 0.22725,
+      "midY": -0.05174
     },
     {
       "t": 2.8125,
-      "halfW": 0.23915,
-      "midY": -0.05529
+      "halfW": 0.24148,
+      "midY": -0.06479
     },
     {
       "t": 3.125,
-      "halfW": 0.24935,
-      "midY": -0.04315
+      "halfW": 0.24435,
+      "midY": -0.05021
     },
     {
       "t": 3.4375,
-      "halfW": 0.24938,
-      "midY": -0.03724
+      "halfW": 0.2468,
+      "midY": -0.03558
     },
     {
       "t": 3.75,
-      "halfW": 0.24938,
-      "midY": -0.00106
+      "halfW": 0.24852,
+      "midY": 0.01126
     },
     {
       "t": 4.0625,
-      "halfW": 0.24938,
-      "midY": 0.0616
+      "halfW": 0.24903,
+      "midY": 0.07063
     },
     {
       "t": 4.375,
-      "halfW": 0.24938,
-      "midY": 0.11699
+      "halfW": 0.24903,
+      "midY": 0.11969
     },
     {
       "t": 4.6875,
-      "halfW": 0.24938,
-      "midY": 0.15442
+      "halfW": 0.24903,
+      "midY": 0.15409
     },
     {
       "t": 5,
-      "halfW": 0.24938,
-      "midY": 0.20629
+      "halfW": 0.24903,
+      "midY": 0.20796
     },
     {
       "t": 5.3125,
-      "halfW": 0.26541,
-      "midY": 0.248
+      "halfW": 0.28482,
+      "midY": 0.25132
     },
     {
       "t": 5.625,
-      "halfW": 0.26747,
-      "midY": 0.24935
+      "halfW": 0.28805,
+      "midY": 0.25278
     },
     {
       "t": 5.9375,
-      "halfW": 0.26747,
-      "midY": 0.24935
+      "halfW": 0.28805,
+      "midY": 0.25278
     },
     {
       "t": 6.25,
-      "halfW": 0.26747,
-      "midY": 0.24935
+      "halfW": 0.28805,
+      "midY": 0.25278
     }
   ],
   "fallback_atlas": {
@@ -291,14 +291,14 @@
     "fov_deg": 36,
     "resolution": 900,
     "frames": [
-      "../assets/fallback/rapeseed_phase_0.webp",
-      "../assets/fallback/rapeseed_phase_1.webp",
-      "../assets/fallback/rapeseed_phase_2.webp",
-      "../assets/fallback/rapeseed_phase_3.webp",
-      "../assets/fallback/rapeseed_phase_4.webp",
-      "../assets/fallback/rapeseed_phase_5.webp",
-      "../assets/fallback/rapeseed_phase_6.webp",
-      "../assets/fallback/rapeseed_phase_7.webp"
+      "../assets/fallback/rapeseed_phase_0.webp?v=p3d-738dd7f737",
+      "../assets/fallback/rapeseed_phase_1.webp?v=p3d-738dd7f737",
+      "../assets/fallback/rapeseed_phase_2.webp?v=p3d-738dd7f737",
+      "../assets/fallback/rapeseed_phase_3.webp?v=p3d-738dd7f737",
+      "../assets/fallback/rapeseed_phase_4.webp?v=p3d-738dd7f737",
+      "../assets/fallback/rapeseed_phase_5.webp?v=p3d-738dd7f737",
+      "../assets/fallback/rapeseed_phase_6.webp?v=p3d-738dd7f737",
+      "../assets/fallback/rapeseed_phase_7.webp?v=p3d-738dd7f737"
     ]
   }
 }
