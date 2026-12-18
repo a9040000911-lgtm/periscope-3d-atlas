@@ -4233,6 +4233,33 @@ export class PeriscopeStageController {
       const collar = track("DEF_growth_root_collar.scale");
       if (left && right && collar && [left, right, collar].every(t => t.times.length === 150)
           && Math.abs(left.values[54] + right.values[54] + 0.0116) < 0.00001) {
+        // Rest-pose socket corrections measured against the deformed stem.
+        // One-based growth keys, parent-local glTF XYZ in micrometres.
+        const sockets = [
+          ["DEF_growth_cauline_0", 49, [-1153, -327, 648, -645, -359, 1125, -639, -357, 1112, -637, -355, 1105, -633, -352, 1103, -640, -351, 1117, -665, -350, 1151, -687, -345, 1188, -690, -331, 1211, -1205, -281, 740, -1241, -272, 792, -1246, -252, 813, -1247, -231, 822, -1246, -211, 826, -1230, -190, 812, -1203, -168, 784, -658, -184, 1262, -620, -166, 1216, -590, -150, 1158, -557, -135, 1094, -521, -122, 1024, -482, -110, 946, -440, -99, 863, -786, -59, 381, -707, -53, 343, -629, -48, 305, -551, -42, 267, -470, -37, 227, -385, -31, 186, -296, -25, 143]],
+          ["DEF_growth_cauline_6", 78, [680, -220, 1963, 637, -205, 1936, 622, -192, 1895, 576, 44, 1845, 549, 49, 1762, 535, 48, 1717, 534, 48, 1713, 527, 47, 1691, 498, 45, 1597, 682, -18, 1448, 668, -11, 1420, 643, -232, 1322, 605, -178, 1241, 1136, -20, 597, 1051, -16, 545, 960, -17, 498, 879, -17, 456]],
+          ["DEF_growth_cauline_7", 78, [-1951, -637, 634, -2412, -897, -224, -3058, -1283, -410, -3939, -1741, 63, -4933, -2534, -975, -5102, -2633, -1073, -5179, -2683, -1143, -5186, -2692, -1177, -5197, -2705, -1214, -3198, -1238, -131, -1949, -576, -729, -1206, -277, -450, -662, -115, -352, -181, -23, -391, -119, -2, -378, -119, -2, -376, -115, -2, -366]],
+          ["DEF_growth_rosette_0", 132, [0, 0, 0, 3, 0, 17, 12, 0, 64, 25, 0, 136, 42, 0, 228, 61, 0, 335, 83, 0, 453, 105, 0, 575, 127, 0, 697, 149, 0, 815, 168, 0, 922, 185, 0, 1014, 198, 0, 1086, 207, 0, 1133, 210, 0, 1150, 210, 0, 1150, 210, 0, 1150, 210, 0, 1150, 210, 0, 1150]],
+          ["DEF_growth_rosette_1", 132, [0, 0, 0, -3, 0, -17, -12, 0, -64, -25, 0, -136, -42, 0, -228, -61, 0, -335, -83, 0, -453, -105, 0, -575, -127, 0, -697, -149, 0, -815, -168, 0, -922, -185, 0, -1014, -198, 0, -1086, -207, 0, -1133, -210, 0, -1150, -210, 0, -1150, -210, 0, -1150, -210, 0, -1150, -210, 0, -1150]],
+        ];
+        for (const [bone, firstFrame, samples] of sockets) {
+          const translation = track(bone + ".position");
+          if (translation?.times.length !== 150) continue;
+          const start = (firstFrame - 1) * 3;
+          for (let k = 0; k < samples.length; k++) {
+            translation.values[start + k] += samples[k] * 1e-6;
+          }
+          // Ease out over four keys when the growing stem takes over.
+          if (start + samples.length < translation.values.length) {
+            for (let j = 1; j < 4; j++) {
+              const t = j / 4;
+              for (let axis = 0; axis < 3; axis++) {
+                const end = samples.length - 3 + axis;
+                translation.values[start + end + 3 * j] += samples[end] * 1e-6 * (1 - t * t * (3 - 2 * t));
+              }
+            }
+          }
+        }
         for (let i = 0; i < left.values.length; i += 3) {
           const hinge = (left.values[i] - right.values[i]) * 0.5;
           const clearance = 0.00975 * collar.values[i];
