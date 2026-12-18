@@ -1708,7 +1708,10 @@ export class PeriscopeStageController {
       }
     }
 
-    if (this.phaseCameraTable?.length && (clamped !== prevIdx || updateTargetTime || forceRenderCards)) {
+    if (this.useGrowthRail() && !forceRenderCards) {
+      this.cameraAnim = null;
+      this.state.cameraLerpActive = false;
+    } else if (this.phaseCameraTable?.length && (clamped !== prevIdx || updateTargetTime || forceRenderCards)) {
       const snapImmediate = forceRenderCards && this.framesRendered === 0;
       const syncDur = this.growthAnim ? Math.max(1.25, this.growthAnim.duration * 0.88) : null;
       this.startPhaseCameraTransition(clamped, {
@@ -4221,6 +4224,23 @@ export class PeriscopeStageController {
     this.scene.add(gltf.scene);
 
     this.mixer = new THREE.AnimationMixer(gltf.scene);
+    if (this.state.crop?.crop_id === "rapeseed") {
+      // Preserve the baked hinge angles and open the two lips around the expanding collar.
+      const tracks = gltf.animations.find(c => /growth/i.test(c.name))?.tracks || [];
+      const track = name => tracks.find(t => t.name === name);
+      const left = track("DEF_growth_seed_L.position");
+      const right = track("DEF_growth_seed_R.position");
+      const collar = track("DEF_growth_root_collar.scale");
+      if (left && right && collar && [left, right, collar].every(t => t.times.length === 150)
+          && Math.abs(left.values[54] + right.values[54] + 0.0116) < 0.00001) {
+        for (let i = 0; i < left.values.length; i += 3) {
+          const hinge = (left.values[i] - right.values[i]) * 0.5;
+          const clearance = 0.00975 * collar.values[i];
+          left.values[i] = hinge + clearance;
+          right.values[i] = -hinge - clearance;
+        }
+      }
+    }
     const windClips = gltf.animations.filter((clip) => /wind|sway/i.test(clip.name || ""));
     const growthClips = gltf.animations.filter((clip) => !windClips.includes(clip));
     const targetGrowthClips = growthClips.length > 0 ? growthClips : gltf.animations;
@@ -4686,6 +4706,39 @@ export class PeriscopeStageController {
     this.mixer.update(0);
   }
 
+  useGrowthRail() {
+    return this.state.crop?.crop_id === "rapeseed" && (this.state.activePreset || "overview") === "overview"
+      && this.phaseCameraTable?.length === this.state.crop.phases.length && this.phaseCameraTable.length > 1;
+  }
+
+  growthRailPose(time) {
+    // Hermite interpolation with monotone slopes keeps the same velocity across stage boundaries.
+    const phases = this.state.crop.phases;
+    const last = phases.length - 1;
+    const key = phases.findIndex(p => p.time_sec > time);
+    const i = key < 0 ? last - 1 : Math.max(0, key - 1);
+    const span = k => phases[k + 1].time_sec - phases[k].time_sec;
+    const h = span(i);
+    const t = Math.min(1, Math.max(0, (time - phases[i].time_sec) / h));
+    const poses = [];
+    for (let k = Math.max(0, i - 1); k <= Math.min(last, i + 2); k++) {
+      poses[k] = this.computeZoomedPoseFromFrame(this.phaseCameraTable[k], k, "overview",
+        this.state.currentUserZoom || 1, this.state.currentPanX || 0, this.state.currentPanY || 0);
+    }
+    const interpolate = value => {
+      const slope = k => (value(poses[k + 1]) - value(poses[k])) / span(k);
+      const tangent = k => {
+        if (k === 0 || k === last) return 0;
+        const a = slope(k - 1), b = slope(k);
+        return a * b <= 0 ? 0 : 2 * a * b / (a + b);
+      };
+      const a = value(poses[i]), b = value(poses[i + 1]);
+      return a + (b - a) * t * t * (3 - 2 * t)
+        + h * t * (1 - t) * ((1 - t) * tangent(i) - t * tangent(i + 1));
+    };
+    return { center: [0, 1, 2].map(axis => interpolate(p => p.center[axis])), dist: interpolate(p => p.dist) };
+  }
+
   applyStageCameraPose(targetArr, dist) {
     if (!this.camera || !this.controls) return;
     const viewDir = getNormalizedViewDir(this.state.crop?.archetype);
@@ -5073,7 +5126,9 @@ export class PeriscopeStageController {
       const curProg = Math.max(0, Math.min(1, this.state.targetTime / Math.max(0.1, this.state.durationSec)));
       // Unhurried biological pacing: ~2.6x slower across cotyledon fork -> first true leaves -> young rosette
       const playSpeed = curProg >= 0.14 && curProg <= 0.48 ? 0.36 : curProg < 0.14 ? 0.48 : 0.62;
-      this.state.targetTime += dt * playSpeed;
+      const ramp = x => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
+      const railSpeed = 0.34 - 0.045 * ramp((curProg - 0.08) / 0.13) + 0.2 * ramp((curProg - 0.39) / 0.22);
+      this.state.targetTime += dt * (this.useGrowthRail() ? railSpeed : playSpeed);
       if (this.state.targetTime >= this.state.durationSec) {
         this.state.targetTime = this.state.durationSec;
         this.stopAutoplay();
@@ -5099,7 +5154,7 @@ export class PeriscopeStageController {
           Math.min(1, Math.max(this.growthAnim.elapsed, wallElapsed) / Math.max(1e-4, this.growthAnim.duration))
         );
         // Smooth cubic S-curve (slow gentle bud awakening -> steady leaf expansion -> soft settle)
-        const ease = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        const ease = this.useGrowthRail() ? u * u * (3 - 2 * u) : u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
         this.state.currentTime = this.growthAnim.fromTime + (this.growthAnim.toTime - this.growthAnim.fromTime) * ease;
         if (u >= 1) {
           this.state.currentTime = this.growthAnim.toTime;
@@ -5108,7 +5163,7 @@ export class PeriscopeStageController {
       } else {
         const diff = this.state.targetTime - this.state.currentTime;
         if (Math.abs(diff) > 0.001) {
-          this.state.currentTime += diff * Math.min(1, effDt * 3.2);
+          this.state.currentTime += diff * (this.useGrowthRail() ? -Math.expm1(-dt * 5) : Math.min(1, effDt * 3.2));
         } else {
           this.state.currentTime = this.state.targetTime;
         }
@@ -5182,23 +5237,9 @@ export class PeriscopeStageController {
     this.state.currentPanX = Math.abs(panDiffX) > 0.0003 ? (this.state.currentPanX || 0) + panDiffX * panLerp : (this.state.targetPanX || 0);
     this.state.currentPanY = Math.abs(panDiffY) > 0.0003 ? (this.state.currentPanY || 0) + panDiffY * panLerp : (this.state.targetPanY || 0);
 
-    const rapeStages = this.state.crop?.crop_id === "rapeseed" && this.state.autoPlaying
-      && (this.state.activePreset || "overview") === "overview" && this.phaseCameraTable?.[7]
-      ? this.state.crop.phases : null;
-    if (rapeStages && this.controls && this.state.currentTime < rapeStages[rapeStages.length - 1].time_sec) {
-      // Track growth continuously between measured stage bounds through maturity.
-      const time = this.state.currentTime;
-      const next = rapeStages.findIndex(phase => phase.time_sec > time);
-      const start = rapeStages[next - 1].time_sec;
-      const t = (time - start) / (rapeStages[next].time_sec - start);
-      const pose = i => this.computeZoomedPoseFromFrame(this.phaseCameraTable[i], i, "overview",
-        this.state.currentUserZoom || 1, this.state.currentPanX || 0, this.state.currentPanY || 0);
-      const a = pose(next - 1);
-      const b = pose(next);
-      const center = a.center.map((v, i) => v + (b.center[i] - v) * t);
-      const distance = a.dist + (b.dist - a.dist) * t;
-      this.applyStageCameraPose(center, distance * (1 + 0.18 * Math.sin(Math.PI * t)));
-      this.cameraAnim = null;
+    if (this.controls && this.useGrowthRail() && !this.cameraAnim) {
+      const pose = this.growthRailPose(this.state.currentTime);
+      this.applyStageCameraPose(pose.center, pose.dist);
       this.state.cameraLerpActive = false;
     } else if (this.cameraAnim && this.controls) {
       this.cameraAnim.elapsed = Math.min(this.cameraAnim.duration, this.cameraAnim.elapsed + Math.max(dt, wallDt));
