@@ -4295,11 +4295,90 @@ export class PeriscopeStageController {
             }
           }
         }
+        // Seat the seven-sided lateral bases inside the taproot, sharing the
+        // skin weights of their parent sections. The eighth vertex is a UV seam.
+        const roots = gltf.scene.getObjectByName("Rapeseed_Seed_And_Roots");
+        const geo = roots?.geometry;
+        if (geo?.attributes.position.count === 2837 && geo.index?.count === 14202) {
+          const { position, skinIndex, skinWeight } = geo.attributes;
+          const indices = Array.from(geo.index.array);
+          const tapSections = [1, 2, 2, 4, 4, 7, 7, 9, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23];
+          const point = i => new THREE.Vector3().fromBufferAttribute(position, i);
+          for (const [k, section] of tapSections.entries()) {
+            const base = 1397 + k * 80;
+            if (roots.skeleton.bones[skinIndex.getX(base)].name !== "DEF_growth_latroot_" + k) continue;
+            const ring = 802 + section * 17;
+            const center = new THREE.Vector3(), origin = new THREE.Vector3();
+            for (let j = 1; j <= 16; j++) center.add(point(ring + j));
+            for (let j = 1; j <= 7; j++) origin.add(point(base + j));
+            center.divideScalar(16);
+            origin.divideScalar(7);
+            const socket = center.clone().lerp(origin, 0.22);
+            for (let j = base; j < base + 8; j++) {
+              const v = point(j).sub(origin).multiplyScalar(0.65).add(socket);
+              position.setXYZ(j, v.x, v.y, v.z);
+              skinIndex.copyAt(j, skinIndex, ring);
+              skinWeight.copyAt(j, skinWeight, ring);
+            }
+            // Relax the interior centreline without moving the joined base or tip.
+            const path = [origin];
+            for (let row = 1; row < 9; row++) {
+              const c = new THREE.Vector3();
+              for (let j = 1; j <= 7; j++) c.add(point(base + row * 8 + j));
+              path.push(c.divideScalar(7));
+            }
+            for (let row = 1; row < 8; row++) {
+              const delta = path[row - 1].clone().lerp(path[row + 1], 0.5).sub(path[row]).multiplyScalar(0.52);
+              for (let j = base + row * 8; j < base + row * 8 + 8; j++) {
+                const v = point(j).add(delta);
+                position.setXYZ(j, v.x, v.y, v.z);
+              }
+            }
+            for (let j = 2; j < 7; j++) indices.push(base, base + j + 1, base + j);
+          }
+          geo.setIndex(indices);
+          position.needsUpdate = skinIndex.needsUpdate = skinWeight.needsUpdate = true;
+        }
+        // Orient the seam toward the overview lens. Both valves keep their baked hinge motion.
+        const rotations = ["L", "R"].map(side => track("DEF_growth_seed_" + side + ".quaternion"));
+        const aligned = rotations.every(r => r?.values.length === 600);
+        const [viewX, , viewZ] = getNormalizedViewDir(this.state.crop.archetype);
+        const yaw = aligned ? Math.atan2(viewX, viewZ) : 0;
+        const turn = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+        const q = new THREE.Quaternion();
+        if (aligned) {
+          for (const r of rotations) {
+            for (let k = 0; k < r.values.length; k += 4) {
+              q.fromArray(r.values, k).premultiply(turn).normalize().toArray(r.values, k);
+            }
+          }
+        }
+        // The coat splits underground and is shed before the BBCH 09 key.
+        // Clone the shared glTF scale accessor before editing either valve.
+        const coats = ["L", "R"].map(side => track("DEF_growth_seed_" + side + ".scale"));
+        const emergence = this.state.crop.phases[1].time_sec;
+        for (const coat of coats) {
+          if (!coat || coat.values.length !== left.values.length) continue;
+          coat.values = coat.values.slice();
+          for (let k = 0; k < coat.times.length; k++) {
+            const shed = THREE.MathUtils.smoothstep(coat.times[k] / emergence, 0.42, 0.94);
+            const size = THREE.MathUtils.lerp(coat.values[k * 3], 0.001, shed);
+            coat.values.fill(size, k * 3, k * 3 + 3);
+          }
+        }
         for (let i = 0; i < left.values.length; i += 3) {
           const hinge = (left.values[i] - right.values[i]) * 0.5;
-          const clearance = 0.00975 * collar.values[i];
-          left.values[i] = hinge + clearance;
-          right.values[i] = -hinge - clearance;
+          const radius = 0.00975 * collar.values[i];
+          const gap = 0.00125 * THREE.MathUtils.smoothstep(radius, 0.00002, 0.0018);
+          const shed = THREE.MathUtils.smoothstep(left.times[i / 3] / emergence, 0.42, 0.94);
+          const opening = THREE.MathUtils.smoothstep(left.times[i / 3], 0.05, 0.19);
+          const reach = hinge + opening * (radius + gap) + shed * 0.002;
+          left.values[i + 1] -= shed * 0.003;
+          right.values[i + 1] -= shed * 0.004;
+          left.values[i] = reach * Math.cos(yaw);
+          right.values[i] = -left.values[i];
+          left.values[i + 2] = -reach * Math.sin(yaw);
+          right.values[i + 2] = -left.values[i + 2];
         }
       }
     }
