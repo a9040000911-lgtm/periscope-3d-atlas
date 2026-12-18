@@ -4260,6 +4260,41 @@ export class PeriscopeStageController {
             }
           }
         }
+        // Tuck the free corners of the first leaf sheath into the stem, including both UV seams.
+        const foliage = gltf.scene.getObjectByName("Rapeseed_Foliage");
+        const attrs = foliage?.geometry?.attributes;
+        if (attrs?.position.count === 29188 && !foliage.geometry.userData.sheathSeated) {
+          const { position, uv, skinIndex } = attrs;
+          const joint = foliage.skeleton.bones.findIndex(b => b.name === "DEF_growth_cauline_0");
+          const origin = gltf.scene.getObjectByName("DEF_growth_cauline_0");
+          if (joint >= 0 && origin) {
+            gltf.scene.updateMatrixWorld(true);
+            const axis = foliage.worldToLocal(origin.getWorldPosition(new THREE.Vector3()));
+            for (let i = 0; i < position.count; i++) {
+              if (skinIndex.getX(i) !== joint || uv.getY(i) < 0.87) continue;
+              const edge = THREE.MathUtils.smoothstep(axis.y - position.getY(i), 0.0025, 0.0053);
+              position.setX(i, THREE.MathUtils.lerp(position.getX(i), axis.x, 0.65 * edge));
+              position.setZ(i, THREE.MathUtils.lerp(position.getZ(i), axis.z, 0.65 * edge));
+            }
+            position.needsUpdate = true;
+            foliage.geometry.userData.sheathSeated = true;
+          }
+        }
+        // The last full-weight stem ring and both buds share the same wind parent.
+        // Its rest centre relative to stem_2 follows the uniform animated stem scale.
+        const stemPos = track("DEF_growth_stem_2.position");
+        const stemScale = track("DEF_growth_stem_2.scale");
+        const ringOffset = [0.000643924, 0.333846189, 0.019755798];
+        for (const id of [6, 7]) {
+          const bud = track("DEF_growth_cauline_" + id + ".position");
+          const size = track("DEF_growth_cauline_" + id + ".scale");
+          if (![stemPos, stemScale, bud, size].every(t => t?.values.length === 450)) continue;
+          for (let k = 0; k < size.values.length && size.values[k] <= 0.00201; k += 3) {
+            for (let axis = 0; axis < 3; axis++) {
+              bud.values[k + axis] = stemPos.values[k + axis] + ringOffset[axis] * stemScale.values[k];
+            }
+          }
+        }
         for (let i = 0; i < left.values.length; i += 3) {
           const hinge = (left.values[i] - right.values[i]) * 0.5;
           const clearance = 0.00975 * collar.values[i];
