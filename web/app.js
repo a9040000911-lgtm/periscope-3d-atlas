@@ -4301,12 +4301,24 @@ export class PeriscopeStageController {
         const geo = roots?.geometry;
         if (geo?.attributes.position.count === 2837 && geo.index?.count === 14202) {
           const { position, skinIndex, skinWeight } = geo.attributes;
-          const indices = Array.from(geo.index.array);
+          // Subdivide only the free spans. Each root keeps its original socket and tip cap.
+          const source = geo.index.array;
+          const rootStart = source.length - 18 * 357;
+          const indices = Array.from(source.subarray(0, rootStart));
+          const expanded = {};
+          for (const [name, attr] of Object.entries(geo.attributes)) {
+            const array = new attr.array.constructor((position.count + 18 * 7 * 8) * attr.itemSize);
+            expanded[name] = new THREE.BufferAttribute(array, attr.itemSize, attr.normalized);
+          }
+          let nextVertex = position.count;
           const tapSections = [1, 2, 2, 4, 4, 7, 7, 9, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23];
           const point = i => new THREE.Vector3().fromBufferAttribute(position, i);
           for (const [k, section] of tapSections.entries()) {
             const base = 1397 + k * 80;
-            if (roots.skeleton.bones[skinIndex.getX(base)].name !== "DEF_growth_latroot_" + k) continue;
+            if (roots.skeleton.bones[skinIndex.getX(base)].name !== "DEF_growth_latroot_" + k) {
+              indices.push(...source.subarray(rootStart + k * 357, rootStart + (k + 1) * 357));
+              continue;
+            }
             const ring = 802 + section * 17;
             const center = new THREE.Vector3(), origin = new THREE.Vector3();
             for (let j = 1; j <= 16; j++) center.add(point(ring + j));
@@ -4320,24 +4332,79 @@ export class PeriscopeStageController {
               skinIndex.copyAt(j, skinIndex, ring);
               skinWeight.copyAt(j, skinWeight, ring);
             }
-            // Relax the interior centreline without moving the joined base or tip.
-            const path = [origin];
-            for (let row = 1; row < 9; row++) {
+            const start = rootStart + k * 357;
+            const path = [socket];
+            for (let row = 1; row < 8; row++) {
               const c = new THREE.Vector3();
               for (let j = 1; j <= 7; j++) c.add(point(base + row * 8 + j));
               path.push(c.divideScalar(7));
             }
+            path.push(point(base + 79));
+            const relaxed = path.map((p, i) => i === 0 || i === 8 ? p :
+              p.clone().lerp(path[i - 1].clone().lerp(path[i + 1], 0.5), 0.56));
+            const curve = new THREE.CatmullRomCurve3(relaxed, false, "centripetal");
+            // Redistribute sharp turns across adjacent samples, respecting unequal segment lengths.
+            let samples = [socket];
+            for (let j = 2; j <= 16; j++) samples.push(curve.getPoint(j / 16));
+            for (let pass = 0; pass < 10; pass++) {
+              samples = samples.map((p, i) => {
+                if (i === 0 || i === samples.length - 1) return p;
+                const prev = samples[i - 1], next = samples[i + 1];
+                const a = p.distanceTo(prev), b = p.distanceTo(next);
+                const chord = prev.clone().lerp(next, a / Math.max(1e-8, a + b));
+                return p.clone().lerp(chord, 0.48);
+              });
+            }
             for (let row = 1; row < 8; row++) {
-              const delta = path[row - 1].clone().lerp(path[row + 1], 0.5).sub(path[row]).multiplyScalar(0.52);
+              // Rotate each cross section and its shading frame together with the new tangent.
+              const oldAxis = path[row + 1].clone().sub(row === 1 ? origin : path[row - 1]).normalize();
+              const newAxis = samples[2 * row].clone().sub(samples[2 * row - 2]).normalize();
+              const turn = new THREE.Quaternion().setFromUnitVectors(oldAxis, newAxis);
               for (let j = base + row * 8; j < base + row * 8 + 8; j++) {
-                const v = point(j).add(delta);
+                const v = point(j).sub(path[row]).applyQuaternion(turn).add(samples[row * 2 - 1]);
+                for (const attr of [geo.attributes.normal, geo.attributes.tangent]) {
+                  const dir = new THREE.Vector3().fromBufferAttribute(attr, j).applyQuaternion(turn);
+                  attr.setXYZ(j, dir.x, dir.y, dir.z);
+                }
                 position.setXYZ(j, v.x, v.y, v.z);
               }
             }
+            indices.push(...source.subarray(start, start + 42));
+            for (let row = 1; row < 8; row++) {
+              const offset = samples[row * 2].clone()
+                .sub(samples[row * 2 - 1].clone().lerp(samples[row * 2 + 1], 0.5));
+              const middle = new Map();
+              const midpoint = (u, v) => {
+                if (middle.has(u)) return middle.get(u);
+                const m = nextVertex++;
+                middle.set(u, m);
+                for (const [name, attr] of Object.entries(geo.attributes)) {
+                  const target = expanded[name], size = attr.itemSize;
+                  for (let axis = 0; axis < size; axis++) {
+                    const x = attr.array[u * size + axis], y = attr.array[v * size + axis];
+                    target.array[m * size + axis] = name.startsWith("skin") || (name === "tangent" && axis === 3)
+                      ? x : (x + y) * 0.5;
+                  }
+                }
+                const p = point(u).lerp(point(v), 0.5).add(offset);
+                expanded.position.setXYZ(m, p.x, p.y, p.z);
+                return m;
+              };
+              for (let face = 0; face < 7; face++) {
+                const i = start + row * 42 + face * 6;
+                const a = source[i], b = source[i+1], c = source[i+2], d = source[i+5];
+                const ab = midpoint(a,d), bc = midpoint(b,c);
+                indices.push(a,b,bc, a,bc,ab, ab,bc,c, ab,c,d);
+              }
+            }
+            indices.push(...source.subarray(start + 336, start + 357));
             for (let j = 2; j < 7; j++) indices.push(base, base + j + 1, base + j);
           }
           geo.setIndex(indices);
-          position.needsUpdate = skinIndex.needsUpdate = skinWeight.needsUpdate = true;
+          for (const [name, attr] of Object.entries(expanded)) {
+            attr.array.set(geo.attributes[name].array);
+            geo.setAttribute(name, attr);
+          }
         }
         // Orient the seam toward the overview lens. Both valves keep their baked hinge motion.
         const rotations = ["L", "R"].map(side => track("DEF_growth_seed_" + side + ".quaternion"));
