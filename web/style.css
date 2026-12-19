@@ -1566,3 +1566,27 @@ body.periscope-standalone-page {
     transition: none !important;
   }
 }
+
+/* Keep the full crop catalogue within the header. */
+.topbar .brand-group, .topbar-actions { flex-shrink: 0; }
+.crop-switcher-wrap { min-width: 0; }
+.crop-tabs {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.crop-tabs .crop-tab-btn { flex: 0 0 auto; }
+@media (max-width: 1440px) {
+  .crop-tabs .crop-tab-btn { padding-inline: 9px; gap: 5px; }
+  .crop-tabs { gap: 1px; }
+}
+@media (max-width: 1260px) {
+  .topbar .brand-tag { display: none; }
+}
+@media (max-width: 1080px) {
+  .topbar { flex-wrap: wrap; gap: 8px; }
+  .crop-switcher-wrap { order: 3; width: 100%; }
+}
+
+.stage-fallback-img.apple-poster { height: 79%; top: 3%; }

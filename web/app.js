@@ -36,6 +36,11 @@ const DEFAULT_CAMERA_PRESETS = {
     root: { pos: [-0.42, -0.18, 1.02], target: [0.0, -0.22, 0.0] },
     canopy: { pos: [-0.52, 0.56, 1.24], target: [0.0, 0.52, 0.0] },
   },
+  fleshy_fruit: {
+    overview: { pos: [0, .05, .37], target: [0, 0, 0] },
+    root: { pos: [0, -.01, .22], target: [0, -.03, .04] },
+    canopy: { pos: [0, .08, .27], target: [0, .03, 0] },
+  },
   tuber_crop: {
     overview: { pos: [-0.62, 0.18, 1.62], target: [0.0, 0.08, 0.0] },
     root: { pos: [-0.36, -0.10, 0.88], target: [0.0, -0.12, 0.0] },
@@ -50,6 +55,7 @@ const ARCHETYPE_VIEW_DIRS = {
   legume_pulse: [0.38, 0.32, 0.87],
   vine_shoot: [0.34, 0.26, 0.90],
   broadleaf_oilseed: [-0.44, 0.36, 0.82],
+  fleshy_fruit: [0, 0.14, 1],
   tuber_crop: [-0.42, 0.36, 0.83],
 };
 
@@ -921,6 +927,7 @@ export class PeriscopeStageController {
       this.fallbackImg.dataset.currentSrc = resolved;
       this.fallbackImg.src = resolved;
     }
+    this.fallbackImg.classList.toggle("apple-poster", this.state.crop.crop_id === "apple");
     this.fallbackImg.alt = `${this.state.crop.name} — ${phase?.bbch || ""} ${phase?.title || ""}`.trim();
   }
 
@@ -944,7 +951,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=p3d-738dd7f737", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=gala16", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -1062,6 +1069,15 @@ export class PeriscopeStageController {
         tabBtn.classList.toggle("is-active", isSel);
         tabBtn.setAttribute("aria-selected", isSel ? "true" : "false");
       }
+    }
+    if (this.cropTabsEl) {
+      requestAnimationFrame(() => {
+        const tabs = this.cropTabsEl;
+        const active = tabs?.querySelector(".is-active");
+        if (!active || tabs.scrollWidth <= tabs.clientWidth) return;
+        tabs.scrollLeft += active.getBoundingClientRect().left - tabs.getBoundingClientRect().left
+          + (active.offsetWidth - tabs.clientWidth) / 2;
+      });
     }
     if (this.cropSelectEl) {
       this.cropSelectEl.value = cropId;
@@ -2049,7 +2065,7 @@ export class PeriscopeStageController {
       return { center: [...subPose.center], dist: effDist };
     }
     let apexBlend = 0.0;
-    if (presetKey !== "root" && phaseIdx > 0 && zoom > 1.01) {
+    if (this.state.crop?.crop_id !== "apple" && presetKey !== "root" && phaseIdx > 0 && zoom > 1.01) {
       if (presetKey === "canopy") {
         const uZ = Math.max(0, Math.min(1, (zoom - 1.0) / 1.15));
         apexBlend = uZ * uZ * (3 - 2 * uZ) * 0.96;
@@ -4112,7 +4128,7 @@ export class PeriscopeStageController {
       throw lastErr;
     };
 
-    const [[leafThickTex, rootThickTex, podThickTex], gltf] = await Promise.all([
+    const [[leafThickTex, rootThickTex, podThickTex], gltf, unripeMap] = await Promise.all([
       usesLegacyThickMaps
         ? Promise.all([
             loadLinearMap(leafThickRel, "assets/textures/leaf_thickness.png"),
@@ -4121,7 +4137,12 @@ export class PeriscopeStageController {
           ])
         : Promise.resolve([null, null, null]),
       loadGlbWithRetry(),
+      crop.unripe_url ? loadLinearMap(crop.unripe_url) : null,
     ]);
+    if (unripeMap) {
+      unripeMap.colorSpace = THREE.SRGBColorSpace;
+      this.plantTextures.add(unripeMap);
+    }
 
     for (const lt of [leafThickTex, rootThickTex, podThickTex]) {
       if (lt) this.plantTextures.add(lt);
@@ -4194,6 +4215,20 @@ export class PeriscopeStageController {
             else if (srcMat.name === "Taproot_PBR") tier = "root";
             else if (srcMat.name === "Nodule_PBR") tier = "nodule";
 
+            const appleFruit = cropId === "apple" && srcMat.name === "gala";
+            if (appleFruit && unripeMap && srcMat.map) {
+              const { texture, mix, smoothstep } = this.TSL;
+              const fruit = new THREE.MeshStandardNodeMaterial();
+              fruit.colorNode = mix(texture(unripeMap), texture(srcMat.map),
+                smoothstep(117 / 150, 1, this.tslUniforms.uRipeness));
+              fruit.normalMap = srcMat.normalMap;
+              fruit.roughnessMap = srcMat.roughnessMap;
+              fruit.roughness = 0.95;
+              fruit.aoMap = srcMat.aoMap;
+              this.plantMaterials.add(fruit);
+              this.disposableMaterials.add(fruit);
+              return fruit;
+            }
             let nodeMat = upgradedMaterials.get(srcMat);
             if (!nodeMat) {
               nodeMat = this.upgradeToPhotorealNodeMaterial(
@@ -4464,7 +4499,7 @@ export class PeriscopeStageController {
       action.time = this.state.targetTime;
       return action;
     });
-    this.windActions = windClips.map((clip) => {
+    this.windActions = (cropId === "apple" ? [] : windClips).map((clip) => {
       const action = this.mixer.clipAction(clip);
       action.setLoop(THREE.LoopRepeat, Infinity);
       action.enabled = true;
@@ -4814,8 +4849,8 @@ export class PeriscopeStageController {
       // Stage 1 (idx === 0: seed / grain / achene) uses a compact isotropic 20% screen fill so seeds look naturally small
       // inside the inner reticle circle rather than giant boulders, ramping cleanly into legible sprout emergence (idx === 1: 74%).
       const isTuberCrop = this.state.crop?.archetype === "tuber_crop";
-      const stageOverviewFill = idx === 0 ? (isTuberCrop ? 0.46 : 0.20) : idx === 1 ? 0.74 : 1.0;
-      const isSeedStage = idx === 0;
+      const stageOverviewFill = this.state.crop.crop_id === "apple" ? (isMobile ? 0.90 : 0.76) : idx === 0 ? (isTuberCrop ? 0.46 : 0.20) : idx === 1 ? 0.74 : 1.0;
+      const isSeedStage = idx === 0 && this.state.crop.crop_id !== "apple";
       const overviewSolved = solvePoseForPointSubset(sampledPts, stageOverviewFill, isSeedStage);
       const { cxC, cyC, czC, finalTgtCamY, dist, minX, maxX, center: worldCenter } = overviewSolved;
 
@@ -5408,7 +5443,7 @@ export class PeriscopeStageController {
     }
 
     // Subtle organic living animation on legacy crops without skeletal Wind_Loop (no 360 spinning)
-    if (this.plantRoot && this.windActions.length === 0) {
+    if (this.plantRoot && this.state.crop?.crop_id !== "apple" && this.windActions.length === 0) {
       const breath = 1.0 + 0.007 * Math.sin(this.livingMotionTime * 1.45);
       const swayZ = 0.009 * Math.sin(this.livingMotionTime * 1.1) * Math.min(1.0, 0.25 + progress * 0.75);
       this.plantRoot.scale.set(breath, 1.0 + 0.010 * Math.sin(this.livingMotionTime * 1.45 + 0.4), breath);

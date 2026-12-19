@@ -1,0 +1,199 @@
+{
+  "crop_id": "apple",
+  "name": "Яблоня Гала",
+  "latin": "Malus domestica 'Gala'",
+  "archetype": "fleshy_fruit",
+  "hide_subsoil": true,
+  "self_contained_pbr": true,
+  "model_url": "../assets/apple.p3d?v=p3d-4c3453d56e",
+  "unripe_url": "../assets/fallback/apple_green.webp",
+  "fps": 24,
+  "total_frames": 150,
+  "duration_sec": 6.25,
+  "camera_preset_labels": {
+    "overview": "Общий план",
+    "canopy": "Ветка и листья",
+    "root": "Цветки и плоды"
+  },
+  "metric_defs": [
+    {
+      "key": "leaves",
+      "label": "Листья",
+      "unit": " шт.",
+      "decimals": 0
+    },
+    {
+      "key": "flowers",
+      "label": "Бутоны и цветки",
+      "unit": " шт.",
+      "decimals": 0
+    },
+    {
+      "key": "fruit",
+      "label": "Плоды",
+      "unit": " шт.",
+      "decimals": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase_0",
+      "index": 0,
+      "bbch": "BBCH 00",
+      "title": "Спящая почка",
+      "short_label": "Почка",
+      "frame": 1,
+      "time_sec": 0.041666666666666664,
+      "metrics": {
+        "maturity_label": "Спящая почка",
+        "leaves": 0,
+        "flowers": 0,
+        "fruit": 0
+      },
+      "summary": "Плодовая почка на короткой веточке укрыта плотно прилегающими чешуйками.",
+      "threats": [],
+      "poster_url": "../assets/fallback/apple_phase_0.webp"
+    },
+    {
+      "id": "phase_1",
+      "index": 1,
+      "bbch": "BBCH 07",
+      "title": "Зелёный конус",
+      "short_label": "Конус",
+      "frame": 18,
+      "time_sec": 0.75,
+      "metrics": {
+        "maturity_label": "Зелёный конус",
+        "leaves": 6,
+        "flowers": 0,
+        "fruit": 0
+      },
+      "summary": "Чешуйки расходятся. На верхушке почки появляются зелёные кончики листьев.",
+      "threats": [],
+      "poster_url": "../assets/fallback/apple_phase_1.webp"
+    },
+    {
+      "id": "phase_2",
+      "index": 2,
+      "bbch": "BBCH 57",
+      "title": "Розовый бутон",
+      "short_label": "Бутоны",
+      "frame": 45,
+      "time_sec": 1.875,
+      "metrics": {
+        "maturity_label": "Розовый бутон",
+        "leaves": 6,
+        "flowers": 2,
+        "fruit": 0
+      },
+      "summary": "Между молодыми листьями видны два розовых бутона. Цветоножки удлиняются.",
+      "threats": [],
+      "poster_url": "../assets/fallback/apple_phase_2.webp"
+    },
+    {
+      "id": "phase_3",
+      "index": 3,
+      "bbch": "BBCH 65",
+      "title": "Полное цветение",
+      "short_label": "Цветение",
+      "frame": 65,
+      "time_sec": 2.7083333333333335,
+      "metrics": {
+        "maturity_label": "Полное цветение",
+        "leaves": 6,
+        "flowers": 2,
+        "fruit": 0
+      },
+      "summary": "У каждого цветка раскрываются пять светлых лепестков. В центре видны золотистые пыльники.",
+      "threats": [],
+      "poster_url": "../assets/fallback/apple_phase_3.webp"
+    },
+    {
+      "id": "phase_4",
+      "index": 4,
+      "bbch": "BBCH 69",
+      "title": "Опадение лепестков",
+      "short_label": "Опадение",
+      "frame": 82,
+      "time_sec": 3.4166666666666665,
+      "metrics": {
+        "maturity_label": "Опадение лепестков",
+        "leaves": 6,
+        "flowers": 0,
+        "fruit": 0
+      },
+      "summary": "Лепестки опадают. Чашелистики остаются на концах будущих плодов.",
+      "threats": [],
+      "poster_url": "../assets/fallback/apple_phase_4.webp"
+    },
+    {
+      "id": "phase_5",
+      "index": 5,
+      "bbch": "BBCH 71",
+      "title": "Образование завязей",
+      "short_label": "Завязи",
+      "frame": 96,
+      "time_sec": 4,
+      "metrics": {
+        "maturity_label": "Образование завязей",
+        "leaves": 6,
+        "flowers": 0,
+        "fruit": 2
+      },
+      "summary": "Две зелёные завязи округляются. Одна из них развивается быстрее.",
+      "threats": [],
+      "poster_url": "../assets/fallback/apple_phase_5.webp"
+    },
+    {
+      "id": "phase_6",
+      "index": 6,
+      "bbch": "BBCH 75",
+      "title": "Налив плодов",
+      "short_label": "Налив",
+      "frame": 120,
+      "time_sec": 5,
+      "metrics": {
+        "maturity_label": "Налив плодов",
+        "leaves": 6,
+        "flowers": 0,
+        "fruit": 2
+      },
+      "summary": "Яблоки увеличиваются в диаметре. Под их тяжестью плодоножки наклоняются вниз.",
+      "threats": [],
+      "poster_url": "../assets/fallback/apple_phase_6.webp"
+    },
+    {
+      "id": "phase_7",
+      "index": 7,
+      "bbch": "BBCH 89",
+      "title": "Зрелые яблоки",
+      "short_label": "Зрелость",
+      "frame": 150,
+      "time_sec": 6.25,
+      "metrics": {
+        "maturity_label": "Зрелые яблоки",
+        "leaves": 6,
+        "flowers": 0,
+        "fruit": 2
+      },
+      "summary": "Сквозь красные полосы румянца сорта Гала просвечивает жёлтая кожица. На ней заметны светлые чечевички.",
+      "threats": [],
+      "poster_url": "../assets/fallback/apple_phase_7.webp"
+    }
+  ],
+  "fallback_atlas": {
+    "aspect": 1,
+    "fov_deg": 32,
+    "resolution": 858,
+    "frames": [
+      "../assets/fallback/apple_phase_0.webp",
+      "../assets/fallback/apple_phase_1.webp",
+      "../assets/fallback/apple_phase_2.webp",
+      "../assets/fallback/apple_phase_3.webp",
+      "../assets/fallback/apple_phase_4.webp",
+      "../assets/fallback/apple_phase_5.webp",
+      "../assets/fallback/apple_phase_6.webp",
+      "../assets/fallback/apple_phase_7.webp"
+    ]
+  }
+}
