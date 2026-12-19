@@ -2,12 +2,12 @@
   "crop_id": "soy",
   "blender_version": "5.2.2 LTS",
   "object_count": 3,
-  "triangle_count": 57322,
-  "vertex_count": 34358,
+  "triangle_count": 57532,
+  "vertex_count": 34670,
   "bone_count": 72,
   "material_count": 2,
-  "glb_path": "assets/soy.p3d",
-  "glb_bytes": 6398780,
+  "glb_path": "assets/soy.glb",
+  "glb_bytes": 6693020,
   "fps": 24,
   "frame_range": [
     0,
@@ -19,16 +19,10 @@
     "Growth",
     "Wind_Loop"
   ],
-  "audit_mode": "multiframe_bvh_and_vlm",
+  "audit_mode": "early_growth_1_42",
   "leaf_overlap_pairs": [],
   "leaf_blade_root_clipping": [],
   "floating_leaf_bases": [],
   "floating_rootlet_bases": [],
-  "qa_scores": {
-    "technical_qa": 9.5,
-    "forensic_reference": 9.3,
-    "blind_critic_overall": 9.3,
-    "bvh_overlaps": 0,
-    "monotonic_violations": 0
-  }
+  "qa_scores": {}
 }

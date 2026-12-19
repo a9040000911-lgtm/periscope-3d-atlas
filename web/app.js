@@ -953,7 +953,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=gala16", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=soyd127bde4a9", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -1714,7 +1714,8 @@ export class PeriscopeStageController {
           const maxP = Math.max(fromTime, nextTarget) / durTotal;
           // Extra-gentle slow-motion interpolation across seedling/cotyledon -> first leaves emergence (15%..50%)
           const spansEarlyLeaves = maxP >= 0.14 && minP <= 0.50;
-          const baseDur = spansEarlyLeaves ? 2.45 : 1.72;
+          const earlySoy = this.state.crop.crop_id === "soy" && maxP <= 0.245;
+          const baseDur = earlySoy ? 1.24 + 2.52 * deltaSec : spansEarlyLeaves ? 2.45 : 1.72;
           const spanBonus = Math.min(0.85, (deltaSec / durTotal) * 1.15);
           this.growthAnim = {
             startMs: typeof performance !== "undefined" ? performance.now() : 0,
@@ -1817,6 +1818,18 @@ export class PeriscopeStageController {
     const span = Math.max(1e-4, p1.time_sec - p0.time_sec);
     const alpha = i0 === i1 ? 0 : Math.max(0, Math.min(1, (timeSec - p0.time_sec) / span));
 
+    if (this.state.crop.crop_id === "soy") {
+      const current = alpha < 0.5 ? p0 : p1;
+      if (this.phaseTitleEl && this.phaseTitleEl.textContent !== current.title) {
+        this.phaseTitleEl.textContent = current.title;
+        if (this.phaseSummaryEl) this.phaseSummaryEl.textContent = current.summary;
+        if (this.maturityLabelEl) this.maturityLabelEl.textContent = current.metrics.maturity_label;
+        for (const el of [this.phaseBbchEl, this.statBbch, this.readoutBbch]) {
+          if (el) el.textContent = current.bbch;
+        }
+        if (this.readoutPhase) this.readoutPhase.textContent = 'Фаза ' + (current.index + 1) + ' из ' + phases.length;
+      }
+    }
     const m0 = p0.metrics || { brix_pct: 0, root_diam_mm: 4, leaves_count: 0 };
     const m1 = p1.metrics || m0;
     const defs =
@@ -2066,7 +2079,9 @@ export class PeriscopeStageController {
   computeZoomedPoseFromFrame(frame, phaseIdx, presetKey, zoomVal, panX = 0, panY = 0) {
     const subPose = (presetKey !== "overview" && frame.presets?.[presetKey]) ? frame.presets[presetKey] : frame;
     const zoom = Math.max(0.75, Math.min(4.5, Number(zoomVal) || 1.0));
-    const effDist = Math.max(0.014, subPose.dist / zoom);
+    const seedMacro = this.state.crop?.crop_id === "soy" && phaseIdx === 0;
+    const lensZoom = seedMacro && zoom > 2 ? 2 + 0.88 * Math.tanh((zoom - 2) / 0.88) : zoom;
+    const effDist = Math.max(0.014, subPose.dist / lensZoom);
     if (!frame.basisU || !frame.basisR || !subPose.rawCenter) {
       return { center: [...subPose.center], dist: effDist };
     }
@@ -3434,7 +3449,8 @@ export class PeriscopeStageController {
             float(1.0).sub(smoothstep(float(0.63), float(0.66), uvCoord.x))
           );
           const collarBlend = isStemZone.mul(float(1.0).sub(smoothstep(float(0.002), float(0.038), positionWorld.y)));
-          const livingSoyCol = mix(rawSoyGreen, vec3(0.165, 0.112, 0.052), collarBlend.mul(float(0.90)));
+          const firstLeaves = isLamina.mul(float(1).sub(smoothstep(float(0.24), float(0.36), uRipeness)));
+          const livingSoyCol = mix(rawSoyGreen.mul(mix(vec3(1, 1, 1), vec3(0.41, 0.65, 0.34), firstLeaves)), vec3(0.205, 0.154, 0.074), collarBlend.mul(float(0.94)));
           const edgeBurn = isLamina.mul(
             clamp(
               pow(abs(uvCoord.x.sub(float(0.5))).mul(float(2.04)), float(1.75))
@@ -3476,13 +3492,20 @@ export class PeriscopeStageController {
           const vColEarth = hasVertexColor
             ? mix(vec3(vAoScalar), attribute("color").xyz, rootSeedMask.mul(float(0.84)))
             : vec3(1.0, 1.0, 1.0);
-          const rawOrgCol = texRgb.mul(vColEarth);
+          const scarX = uvCoord.x.sub(float(0.42)).div(float(0.012));
+          const scarY = vBl.sub(float(0.11)).div(float(0.029));
+          const scarRadius = scarX.mul(scarX).add(scarY.mul(scarY));
+          const hilum = float(1).sub(smoothstep(float(0.68), float(1.08), scarRadius));
+          const rootNeck = smoothstep(float(0.225), float(0.24), vBl).mul(rootSeedMask)
+            .mul(smoothstep(float(-0.016), float(0.0), positionWorld.y));
+          const organicColor = mix(texRgb.mul(vColEarth), vec3(0.205, 0.154, 0.074), rootNeck.mul(float(0.94)));
+          const rawOrgCol = mix(organicColor, vec3(0.061, 0.026, 0.009), hilum.mul(float(0.94)));
           const dSut = min(abs(uvCoord.x.sub(float(0.50))), min(abs(uvCoord.x.sub(float(0.04))), abs(uvCoord.x.sub(float(0.96)))));
-          const sutureMask = float(1.0).sub(smoothstep(float(0.024), float(0.056), dSut)).mul(podMask);
+          const sutureMask = float(1.0).sub(smoothstep(float(0.010), float(0.029), dSut)).mul(podMask);
           const hairMod = mix(float(0.72), float(1.34), smoothstep(float(0.14), float(0.28), texRgb.y));
-          const tawnyValves = vec3(0.255, 0.125, 0.032).mul(hairMod);
+          const tawnyValves = vec3(0.33, 0.174, 0.052).mul(hairMod);
           const darkSuture = vec3(0.034, 0.016, 0.006);
-          const dryPodCol = mix(tawnyValves, darkSuture, sutureMask.mul(float(0.94)));
+          const dryPodCol = mix(tawnyValves, darkSuture, sutureMask.mul(float(0.67)));
           const podDry = smoothstep(float(0.87), float(0.99), uRipeness).mul(podOrCalyxMask).mul(float(0.99));
           rapeseedPodDryMix = podDry;
           baseCol = mix(rawOrgCol, dryPodCol, podDry);
@@ -4858,7 +4881,7 @@ export class PeriscopeStageController {
       // Stage 1 (idx === 0: seed / grain / achene) uses a compact isotropic 20% screen fill so seeds look naturally small
       // inside the inner reticle circle rather than giant boulders, ramping cleanly into legible sprout emergence (idx === 1: 74%).
       const isTuberCrop = this.state.crop?.archetype === "tuber_crop";
-      const stageOverviewFill = this.state.crop.crop_id === "apple" ? (isMobile ? 0.90 : 0.76) : idx === 0 ? (isTuberCrop ? 0.46 : 0.20) : idx === 1 ? 0.74 : 1.0;
+      const stageOverviewFill = this.state.crop.crop_id === "soy" ? (idx === 0 ? 0.31 : idx === 1 ? 0.72 : idx === 2 ? 0.80 : 0.87) : this.state.crop.crop_id === "apple" ? (isMobile ? 0.90 : 0.76) : idx === 0 ? (isTuberCrop ? 0.46 : 0.20) : idx === 1 ? 0.74 : 1.0;
       const isSeedStage = idx === 0 && this.state.crop.crop_id !== "apple";
       const overviewSolved = solvePoseForPointSubset(sampledPts, stageOverviewFill, isSeedStage);
       const { cxC, cyC, czC, finalTgtCamY, dist, minX, maxX, center: worldCenter } = overviewSolved;
@@ -4959,7 +4982,7 @@ export class PeriscopeStageController {
   }
 
   useGrowthRail() {
-    return this.state.crop?.crop_id === "rapeseed" && (this.state.activePreset || "overview") === "overview"
+    return ["rapeseed", "soy"].includes(this.state.crop?.crop_id) && (this.state.activePreset || "overview") === "overview"
       && this.phaseCameraTable?.length === this.state.crop.phases.length && this.phaseCameraTable.length > 1;
   }
 
@@ -4988,7 +5011,9 @@ export class PeriscopeStageController {
       return a + (b - a) * t * t * (3 - 2 * t)
         + h * t * (1 - t) * ((1 - t) * tangent(i) - t * tangent(i + 1));
     };
-    return { center: [0, 1, 2].map(axis => interpolate(p => p.center[axis])), dist: interpolate(p => p.dist) };
+    const clearance = this.state.crop.crop_id === "soy" && i === 1
+      ? 1 + 0.10 * Math.sin(Math.PI * t) ** 2 : 1;
+    return { center: [0, 1, 2].map(axis => interpolate(p => p.center[axis])), dist: interpolate(p => p.dist) * clearance };
   }
 
   applyStageCameraPose(targetArr, dist) {
@@ -5430,7 +5455,7 @@ export class PeriscopeStageController {
 
       progress = Math.max(0, Math.min(1, this.state.currentTime / Math.max(0.1, this.state.durationSec)));
       if (this.windActions.length > 0 && progress > 0.02) {
-        const windAmp = 0.85 * Math.min(1.0, Math.max(0.0, (progress - 0.05) / 0.16));
+        const windAmp = (this.state.crop.crop_id === "soy" ? 0.85 * Math.min(1, Math.max(0, (progress - 0.13) / 0.21)) : 0.85) * Math.min(1.0, Math.max(0.0, (progress - 0.05) / 0.16));
         for (const wAct of this.windActions) {
           const wDur = Math.max(0.1, wAct.getClip().duration || 3.75);
           wAct.enabled = true;
