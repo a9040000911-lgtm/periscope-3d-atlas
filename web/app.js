@@ -927,7 +927,9 @@ export class PeriscopeStageController {
       this.fallbackImg.dataset.currentSrc = resolved;
       this.fallbackImg.src = resolved;
     }
-    this.fallbackImg.classList.toggle("apple-poster", this.state.crop.crop_id === "apple");
+    const isApple = this.state.crop.crop_id === "apple";
+    this.fallbackImg.classList.toggle("apple-poster", isApple);
+    this.fallbackImg.hidden = isApple && this.renderTier !== "fallback-2d";
     this.fallbackImg.alt = `${this.state.crop.name} — ${phase?.bbch || ""} ${phase?.title || ""}`.trim();
   }
 
@@ -1114,7 +1116,11 @@ export class PeriscopeStageController {
       this.loadingOverlay.hidden = false;
       this.loadingOverlay.classList.remove("is-done");
     }
-    if (this.fallbackImg) this.fallbackImg.classList.remove("is-hidden-by-3d");
+    if (this.fallbackImg) {
+      // Keep the previous poster out of view while the new passport loads.
+      if (newCropId === "apple" || this.state.crop?.crop_id === "apple") this.fallbackImg.hidden = true;
+      this.fallbackImg.classList.remove("is-hidden-by-3d");
+    }
     if (this.canvas) this.canvas.classList.remove("is-ready");
 
     await this.loadCropPassport(newCropId);
@@ -2810,7 +2816,10 @@ export class PeriscopeStageController {
     this.contextLossCount += 1;
     this.stopRenderLoop();
     // Immediately reveal 2D WebP phase poster so user never sees a blank hole!
-    if (this.fallbackImg) this.fallbackImg.classList.remove("is-hidden-by-3d");
+    if (this.fallbackImg) {
+      this.fallbackImg.hidden = false;
+      this.fallbackImg.classList.remove("is-hidden-by-3d");
+    }
     if (this.canvas) this.canvas.classList.remove("is-ready");
     if (this.contextLossCount >= 2) {
       this.dispose3DOnly();
