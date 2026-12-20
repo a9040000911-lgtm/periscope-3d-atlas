@@ -1415,6 +1415,9 @@ export class PeriscopeStageController {
     this.watchdogElapsedSec = 0;
     this.prevFrameTs = typeof performance !== "undefined" ? performance.now() : 0;
     this.computeStageGeometry(false);
+    if (!this.phaseCameraTable.length && this.state.crop?.phases?.[this.state.activePhaseIndex]?.poster_profile) {
+      this.updateBackdropSoilHorizon();
+    }
 
     if (this.renderer && this.camera) {
       this.camera.aspect = w / h;
@@ -1745,7 +1748,10 @@ export class PeriscopeStageController {
     }
 
     this.updateFallbackPosterForPhase(clamped);
-    if (phase.poster_profile && !this.phaseCameraTable?.[clamped]) this.updateBackdropSoilHorizon();
+    if (phase.poster_profile && !this.phaseCameraTable?.[clamped]) {
+      this.computeStageGeometry();
+      this.updateBackdropSoilHorizon();
+    }
 
     if (this.phaseButtonsEl) {
       let activeBtn = null;
@@ -2230,11 +2236,14 @@ export class PeriscopeStageController {
 
     // Wave 2 D-12: Write CSS variables ONLY onto scoped this.appEl (never document.documentElement!)
     // and only when delta > 0.15% to avoid redundant style invalidations
-    if (Math.abs(pctX - this.lastSoilPctX) > 0.15 || Math.abs(pctY - this.lastSoilPctY) > 0.15) {
+    // The mobile information card can grow independently of the stage.
+    const soilPx = this.state.crop?.crop_id === "rapeseed" ? Math.round(pctY * effAppH / 100) : null;
+    if (soilPx !== this.lastSoilPx || Math.abs(pctX - this.lastSoilPctX) > 0.15 || Math.abs(pctY - this.lastSoilPctY) > 0.15) {
+      this.lastSoilPx = soilPx;
       this.lastSoilPctX = pctX;
       this.lastSoilPctY = pctY;
       this.appEl.style.setProperty("--plant-center-x", `${pctX.toFixed(1)}%`);
-      this.appEl.style.setProperty("--soil-line-y", `${pctY.toFixed(1)}%`);
+      this.appEl.style.setProperty("--soil-line-y", soilPx === null ? `${pctY.toFixed(1)}%` : `${soilPx}px`);
     }
   }
 
