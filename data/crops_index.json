@@ -42,8 +42,8 @@
       "name": "Соя",
       "latin": "Glycine max",
       "archetype": "broadleaf_oilseed",
-      "passport_url": "../data/soy.json?v=soyb44a4043d7d",
-      "stats_url": "../assets/soy_stats.json?v=soyb44a4043d7d",
+      "passport_url": "../data/soy.json?v=soym7c91e41b04",
+      "stats_url": "../assets/soy_stats.json?v=soym7c91e41b04",
       "ready": true
     },
     {

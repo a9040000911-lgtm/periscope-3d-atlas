@@ -4,7 +4,7 @@
   "latin": "Glycine max",
   "archetype": "broadleaf_oilseed",
   "self_contained_pbr": true,
-  "model_url": "../assets/soy.p3d?v=soyb44a4043d7d",
+  "model_url": "../assets/soy.p3d?v=soym7c91e41b04",
   "fps": 24,
   "total_frames": 150,
   "duration_sec": 6.25,
@@ -300,5 +300,6 @@
       "../assets/fallback/soy_phase_6.webp?v=soyb44a4043d7d",
       "../assets/fallback/soy_phase_7.webp?v=soyb44a4043d7d"
     ]
-  }
+  },
+  "meshopt_compressed": true
 }

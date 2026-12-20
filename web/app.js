@@ -953,7 +953,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=soyb44a4043d7d", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=soym7c91e41b04", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -4104,6 +4104,10 @@ export class PeriscopeStageController {
         if (this.destroyed) throw new Error("Destroyed");
         try {
           const loader = new this.GLTFLoader();
+          if (crop.meshopt_compressed) {
+            const { MeshoptDecoder } = await import("./vendor/meshoptimizer/meshopt_decoder.mjs");
+            loader.setMeshoptDecoder(MeshoptDecoder);
+          }
           if (isEncryptedP3d) {
             const fetchUrl =
               attempt === 0
