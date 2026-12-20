@@ -60,8 +60,8 @@
       "name": "Яблоня",
       "latin": "Malus domestica 'Gala'",
       "archetype": "fleshy_fruit",
-      "passport_url": "../data/apple.json?v=gala-22",
-      "stats_url": "../assets/apple_stats.json?v=gala-22",
+      "passport_url": "../data/apple.json?v=gala-23",
+      "stats_url": "../assets/apple_stats.json?v=gala-23",
       "ready": true
     }
   ]
