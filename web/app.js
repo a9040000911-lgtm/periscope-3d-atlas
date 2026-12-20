@@ -4709,9 +4709,6 @@ export class PeriscopeStageController {
     }
 
     this.renderer.render(this.scene, this.camera);
-    this.canvas.dataset.drawCalls = String(this.renderer.info.render.drawCalls);
-    this.canvas.dataset.renderTier = this.renderTier;
-    this.canvas.dataset.phase = String(this.state.activePhaseIndex);
     this.framesRendered += 1;
     this.watchdogFrames = 0;
     this.watchdogElapsedSec = 0;
@@ -5737,6 +5734,9 @@ export class PeriscopeStageController {
     } else {
       this.renderer.render(this.scene, this.camera);
     }
+    this.canvas.dataset.drawCalls = String(this.renderer.info.render.drawCalls);
+    this.canvas.dataset.renderTier = this.renderTier;
+    this.canvas.dataset.phase = String(this.state.activePhaseIndex);
     this.framesRendered += 1;
     if (this.reticleEl) {
       this.updateDynamicRingRadius(dt, false);
