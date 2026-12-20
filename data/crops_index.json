@@ -24,8 +24,8 @@
       "name": "Подсолнечник",
       "latin": "Helianthus annuus",
       "archetype": "broadleaf_oilseed",
-      "passport_url": "../data/sunflower.json?v=sunc55ead2068",
-      "stats_url": "../assets/sunflower_stats.json?v=sunc55ead2068",
+      "passport_url": "../data/sunflower.json?v=sunmc194b53d71",
+      "stats_url": "../assets/sunflower_stats.json?v=sunmc194b53d71",
       "ready": true
     },
     {
