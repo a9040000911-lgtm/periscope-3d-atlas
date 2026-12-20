@@ -2,12 +2,12 @@
   "crop_id": "apple",
   "blender_version": "5.2.2 LTS",
   "object_count": 2,
-  "triangle_count": 59752,
-  "vertex_count": 33625,
-  "bone_count": 59,
+  "triangle_count": 63118,
+  "vertex_count": 35372,
+  "bone_count": 61,
   "material_count": 2,
   "glb_path": "assets/apple.p3d",
-  "glb_bytes": 10542844,
+  "glb_bytes": 6869608,
   "fps": 24,
   "frame_range": [
     1,
@@ -18,5 +18,6 @@
   "animations": [
     "Wind_Loop",
     "Growth"
-  ]
+  ],
+  "revision": 21
 }

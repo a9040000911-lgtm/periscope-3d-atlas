@@ -2617,7 +2617,7 @@ export class PeriscopeStageController {
     };
     this.applyThreatSymptom(this.getActiveThreatData());
 
-    this.renderer = new THREE.WebGPURenderer({ canvas: this.canvas, antialias: true, alpha: true });
+    this.renderer = new THREE.WebGPURenderer({ canvas: this.canvas, antialias: true, alpha: true, forceWebGL: new URLSearchParams(location.search).get("renderer") === "webgl2" });
     let initTimer = null;
     try {
       await Promise.race([
@@ -2644,6 +2644,7 @@ export class PeriscopeStageController {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.AgXToneMapping;
     this.renderer.toneMappingExposure = 1.06;
+    this.appleRenderPipeline = new THREE.DirectRenderPipeline(this.renderer);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
 
@@ -4351,6 +4352,7 @@ export class PeriscopeStageController {
               const color = texture(srcMat.map, st).bias(bias);
               const soft = texture(srcMat.map, st).bias(1.35);
               const contrast = detail.mul(mix(0.38, 0.48, wood));
+              atlas.forceSinglePass = true;
               atlas.colorNode = vec4(color.rgb.add(color.rgb.sub(soft.rgb).mul(contrast)).clamp(0, 1), color.a);
               const strength = float(1).add(detail.mul(mix(0.55, 0.8, wood)));
               atlas.normalNode = normalMap(texture(srcMat.normalMap, st).bias(bias), vec2(srcMat.normalScale).mul(strength));
@@ -4707,6 +4709,9 @@ export class PeriscopeStageController {
     }
 
     this.renderer.render(this.scene, this.camera);
+    this.canvas.dataset.drawCalls = String(this.renderer.info.render.drawCalls);
+    this.canvas.dataset.renderTier = this.renderTier;
+    this.canvas.dataset.phase = String(this.state.activePhaseIndex);
     this.framesRendered += 1;
     this.watchdogFrames = 0;
     this.watchdogElapsedSec = 0;
@@ -5712,7 +5717,15 @@ export class PeriscopeStageController {
     }
 
     this.updateBackdropSoilHorizon();
-    if (this.state.ultraAO && this.renderPipeline) {
+    if (this.state.crop?.crop_id === "apple") {
+      const shadows = this.renderer.shadowMap.enabled;
+      this.renderer.shadowMap.enabled = false;
+      try {
+        this.appleRenderPipeline.render(this.scene, this.camera);
+      } finally {
+        this.renderer.shadowMap.enabled = shadows;
+      }
+    } else if (this.state.ultraAO && this.renderPipeline) {
       try {
         this.renderPipeline.render();
       } catch {
