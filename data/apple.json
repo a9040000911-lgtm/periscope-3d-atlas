@@ -6,7 +6,7 @@
   "hide_subsoil": true,
   "self_contained_pbr": true,
   "meshopt_compressed": false,
-  "model_url": "../assets/apple.p3d?v=gala-21c",
+  "model_url": "../assets/apple.p3d?v=gala-22",
   "unripe_url": "../assets/fallback/apple_green.webp",
   "fps": 24,
   "total_frames": 150,
@@ -53,7 +53,7 @@
       },
       "summary": "Плодовая почка на короткой веточке укрыта плотно прилегающими чешуйками.",
       "threats": [],
-      "poster_url": "../assets/fallback/apple_phase_0.webp?v=gala-21c"
+      "poster_url": "../assets/fallback/apple_phase_0.webp?v=gala-22"
     },
     {
       "id": "phase_1",
@@ -71,7 +71,7 @@
       },
       "summary": "Чешуйки расходятся. На верхушке почки появляются зелёные кончики листьев.",
       "threats": [],
-      "poster_url": "../assets/fallback/apple_phase_1.webp?v=gala-21c"
+      "poster_url": "../assets/fallback/apple_phase_1.webp?v=gala-22"
     },
     {
       "id": "phase_2",
@@ -89,7 +89,7 @@
       },
       "summary": "Между молодыми листьями видны два розовых бутона. Цветоножки удлиняются.",
       "threats": [],
-      "poster_url": "../assets/fallback/apple_phase_2.webp?v=gala-21c"
+      "poster_url": "../assets/fallback/apple_phase_2.webp?v=gala-22"
     },
     {
       "id": "phase_3",
@@ -107,7 +107,7 @@
       },
       "summary": "У каждого цветка раскрываются пять светлых лепестков. В центре видны золотистые пыльники.",
       "threats": [],
-      "poster_url": "../assets/fallback/apple_phase_3.webp?v=gala-21c"
+      "poster_url": "../assets/fallback/apple_phase_3.webp?v=gala-22"
     },
     {
       "id": "phase_4",
@@ -125,7 +125,7 @@
       },
       "summary": "Лепестки опадают. Чашелистики остаются на концах будущих плодов.",
       "threats": [],
-      "poster_url": "../assets/fallback/apple_phase_4.webp?v=gala-21c"
+      "poster_url": "../assets/fallback/apple_phase_4.webp?v=gala-22"
     },
     {
       "id": "phase_5",
@@ -143,7 +143,7 @@
       },
       "summary": "Две зелёные завязи округляются. Одна из них развивается быстрее.",
       "threats": [],
-      "poster_url": "../assets/fallback/apple_phase_5.webp?v=gala-21c"
+      "poster_url": "../assets/fallback/apple_phase_5.webp?v=gala-22"
     },
     {
       "id": "phase_6",
@@ -161,7 +161,7 @@
       },
       "summary": "Яблоки увеличиваются в диаметре. Под их тяжестью плодоножки наклоняются вниз.",
       "threats": [],
-      "poster_url": "../assets/fallback/apple_phase_6.webp?v=gala-21c"
+      "poster_url": "../assets/fallback/apple_phase_6.webp?v=gala-22"
     },
     {
       "id": "phase_7",
@@ -179,7 +179,7 @@
       },
       "summary": "Сквозь красные полосы румянца сорта Гала просвечивает жёлтая кожица. На ней заметны светлые чечевички.",
       "threats": [],
-      "poster_url": "../assets/fallback/apple_phase_7.webp?v=gala-21c"
+      "poster_url": "../assets/fallback/apple_phase_7.webp?v=gala-22"
     }
   ],
   "fallback_atlas": {
@@ -187,14 +187,14 @@
     "fov_deg": 32,
     "resolution": 858,
     "frames": [
-      "../assets/fallback/apple_phase_0.webp?v=gala-21c",
-      "../assets/fallback/apple_phase_1.webp?v=gala-21c",
-      "../assets/fallback/apple_phase_2.webp?v=gala-21c",
-      "../assets/fallback/apple_phase_3.webp?v=gala-21c",
-      "../assets/fallback/apple_phase_4.webp?v=gala-21c",
-      "../assets/fallback/apple_phase_5.webp?v=gala-21c",
-      "../assets/fallback/apple_phase_6.webp?v=gala-21c",
-      "../assets/fallback/apple_phase_7.webp?v=gala-21c"
+      "../assets/fallback/apple_phase_0.webp?v=gala-22",
+      "../assets/fallback/apple_phase_1.webp?v=gala-22",
+      "../assets/fallback/apple_phase_2.webp?v=gala-22",
+      "../assets/fallback/apple_phase_3.webp?v=gala-22",
+      "../assets/fallback/apple_phase_4.webp?v=gala-22",
+      "../assets/fallback/apple_phase_5.webp?v=gala-22",
+      "../assets/fallback/apple_phase_6.webp?v=gala-22",
+      "../assets/fallback/apple_phase_7.webp?v=gala-22"
     ]
   }
 }
