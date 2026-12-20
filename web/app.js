@@ -953,7 +953,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=sun-bud-4548668", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=gala-10542844", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -4214,6 +4214,32 @@ export class PeriscopeStageController {
       loadGlbWithRetry(),
       crop.unripe_url ? loadLinearMap(crop.unripe_url) : null,
     ]);
+    // Reuse the original leaf and flower texels. Only bark is stored separately.
+    const patch = gltf.parser.json.asset.extras?.barkPatch;
+    if (cropId === "apple" && patch) {
+      const atlas = await gltf.parser.getDependency("material", 0);
+      const channels = [[atlas.normalMap], [atlas.roughnessMap, atlas.aoMap, atlas.metalnessMap], [atlas.map]];
+      await Promise.all(patch.views.map(async (view, i) => {
+        const bytes = await gltf.parser.getDependency("bufferView", view);
+        const tile = await createImageBitmap(new Blob([bytes], {type:"image/webp"}), {colorSpaceConversion:"none"});
+        try {
+          const base = channels[i][0].image;
+          const canvas = document.createElement("canvas");
+          canvas.width = base.width;
+          canvas.height = base.height;
+          const ctx = canvas.getContext("2d", {alpha:false});
+          ctx.drawImage(base, 0, 0);
+          ctx.drawImage(tile, 0, patch.top);
+          for (const texture of new Set(channels[i])) {
+            if (!texture) continue;
+            texture.image = canvas;
+            texture.needsUpdate = true;
+          }
+        } finally {
+          tile.close();
+        }
+      }));
+    }
     if (unripeMap) {
       unripeMap.colorSpace = THREE.SRGBColorSpace;
       this.plantTextures.add(unripeMap);
@@ -4290,6 +4316,29 @@ export class PeriscopeStageController {
             else if (srcMat.name === "Taproot_PBR") tier = "root";
             else if (srcMat.name === "Nodule_PBR") tier = "nodule";
 
+            if (cropId === "apple" && srcMat.name === "atlas" && srcMat.map && srcMat.normalMap) {
+              if (upgradedMaterials.has(srcMat)) return upgradedMaterials.get(srcMat);
+              const { uv, texture, normalMap, vec2, vec4, float, smoothstep, mix } = this.TSL;
+              const physical = srcMat.isMeshPhysicalMaterial;
+              const atlas = physical ? new THREE.MeshPhysicalNodeMaterial() : new THREE.MeshStandardNodeMaterial();
+              const source = physical ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
+              source.prototype.copy.call(atlas, srcMat);
+              // glTF V runs downwards. Leave the bottom strip (petals and stalks) untouched.
+              const st = uv();
+              const detail = float(1).sub(smoothstep(0.932, 0.948, st.y));
+              const wood = smoothstep(0.65, 0.66, st.y);
+              const bias = detail.mul(mix(-0.65, -0.35, wood));
+              const color = texture(srcMat.map, st).bias(bias);
+              const soft = texture(srcMat.map, st).bias(1.35);
+              const contrast = detail.mul(mix(0.38, 0.48, wood));
+              atlas.colorNode = vec4(color.rgb.add(color.rgb.sub(soft.rgb).mul(contrast)).clamp(0, 1), color.a);
+              const strength = float(1).add(detail.mul(mix(0.55, 0.8, wood)));
+              atlas.normalNode = normalMap(texture(srcMat.normalMap, st).bias(bias), vec2(srcMat.normalScale).mul(strength));
+              upgradedMaterials.set(srcMat, atlas);
+              this.plantMaterials.add(atlas);
+              this.disposableMaterials.add(atlas);
+              return atlas;
+            }
             const appleFruit = cropId === "apple" && srcMat.name === "gala";
             if (appleFruit && unripeMap && srcMat.map) {
               const { texture, mix, smoothstep } = this.TSL;
