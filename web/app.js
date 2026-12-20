@@ -3288,11 +3288,21 @@ export class PeriscopeStageController {
           const discMask = upperHalf.mul(float(1.0).sub(rightHalf));
           const rayMask = upperHalf.mul(rightHalf);
           const rootSeedMask = float(1.0).sub(upperHalf);
-          const vAoScalar = hasVertexColor ? mix(float(1.0), attribute("color").x, float(0.24)) : float(1.0);
+          const vAoWeight = mix(float(0.24), float(0.10), upperHalf);
+          const vAoScalar = hasVertexColor ? mix(float(1.0), attribute("color").x, vAoWeight) : float(1.0);
           const vColEarth = hasVertexColor
             ? mix(vec3(vAoScalar), attribute("color").xyz, rootSeedMask.mul(float(0.86)))
             : vec3(1.0, 1.0, 1.0);
           const rawCol = texRgb.mul(vColEarth);
+          if (srcMat.normalMap) {
+            const relief = mix(float(1.45), mix(float(0.74), float(0.52), rightHalf), upperHalf);
+            nodeMat.normalNode = TSL.normalMap(texture(srcMat.normalMap, uvCoord), TSL.vec2(relief));
+          }
+          if (srcMat.aoMap) {
+            const atlasAO = texture(srcMat.aoMap, uvCoord).r;
+            const aoWeight = mix(float(nodeMat.aoMapIntensity), float(0.30), upperHalf);
+            nodeMat.aoNode = mix(float(1.0), atlasAO, aoWeight);
+          }
 
           // Radial Fibonacci disc ontogeny: BBCH 51 green closed floret buds -> BBCH 65 2D Bloom_Cycles -> BBCH 79 2-zone -> BBCH 89 anthracite oilseed dome
           const rDisc = clamp(
@@ -3308,18 +3318,24 @@ export class PeriscopeStageController {
             smoothstep(float(0.03), float(0.36), discLuma)
           );
           const outerRipen = smoothstep(float(0.75), float(0.87), uRipeness)
-            .mul(smoothstep(float(0.36), float(0.50), rDisc))
+            .mul(smoothstep(float(0.24), float(0.69), rDisc))
             .mul(discMask);
           const centerRipen = smoothstep(float(0.86), float(0.98), uRipeness)
-            .mul(float(1.0).sub(smoothstep(float(0.36), float(0.50), rDisc)))
+            .mul(float(1.0).sub(smoothstep(float(0.24), float(0.69), rDisc)))
             .mul(discMask);
           const grainN = fastNoise3D(positionLocal.mul(float(155.0))).mul(float(0.14)).add(float(1.0));
           const valleyPaleae = float(1.0).sub(smoothstep(float(0.035), float(0.085), discLuma));
           const crownShade = smoothstep(float(0.085), float(0.34), discLuma);
           const acheneHull = mix(vec3(0.024, 0.022, 0.020), vec3(0.058, 0.054, 0.048), crownShade);
           const ripeAcheneCol = mix(acheneHull, vec3(0.145, 0.098, 0.045), valleyPaleae).mul(grainN);
-          let capCol = mix(rawCol, budGreenCol, budImmature);
-          capCol = mix(capCol, ripeAcheneCol, clamp(outerRipen.add(centerRipen), float(0.0), float(1.0)).mul(float(0.97)));
+          const pollenWarmth = smoothstep(float(0.60), float(0.72), uRipeness)
+            .mul(float(1.0).sub(smoothstep(float(0.76), float(0.90), uRipeness)));
+          const pollenCol = rawCol.mul(vec3(1.12, 1.02, 0.86)).add(vec3(0.014, 0.006, 0.001));
+          let capCol = mix(rawCol, pollenCol, discMask.mul(pollenWarmth));
+          capCol = mix(capCol, budGreenCol, budImmature);
+          const ripeCoverage = clamp(outerRipen.add(centerRipen), float(0.0), float(1.0));
+          const dryColorWeight = mix(float(0.50), float(0.97), smoothstep(float(0.85), float(0.99), uRipeness));
+          capCol = mix(capCol, ripeAcheneCol, ripeCoverage.mul(dryColorWeight));
           const rootZoneMask = smoothstep(float(0.24), float(0.26), vBl)
             .mul(float(1.0).sub(smoothstep(float(0.48), float(0.50), vBl)));
           const rootCollarMatch = smoothstep(float(-0.014), float(0.002), positionWorld.y)
