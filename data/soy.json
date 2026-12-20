@@ -4,7 +4,7 @@
   "latin": "Glycine max",
   "archetype": "broadleaf_oilseed",
   "self_contained_pbr": true,
-  "model_url": "../assets/soy.p3d?v=soyd127bde4a9",
+  "model_url": "../assets/soy.p3d?v=soyb44a4043d7d",
   "fps": 24,
   "total_frames": 150,
   "duration_sec": 6.25,
@@ -50,7 +50,7 @@
       },
       "summary": "Округло-овальное сливочно-бежевое семя сои с выраженным тёмно-коричневым продолговатым рубчиком впитывает почвенную влагу и пробуждает зародышевый корешок.",
       "threats": [],
-      "poster_url": "../assets/fallback/soy_phase_0.webp?v=soyd127bde4a9"
+      "poster_url": "../assets/fallback/soy_phase_0.webp?v=soyb44a4043d7d"
     },
     {
       "id": "phase_1",
@@ -68,7 +68,7 @@
       },
       "summary": "Семенная кожура раскрывается: первичный стержневой корень углубляется вертикально вниз, а упругая дуга гипокотиля выносит мясистые семядоли над поверхностью почвы.",
       "threats": [],
-      "poster_url": "../assets/fallback/soy_phase_1.webp?v=soyd127bde4a9"
+      "poster_url": "../assets/fallback/soy_phase_1.webp?v=soyb44a4043d7d"
     },
     {
       "id": "phase_2",
@@ -86,7 +86,7 @@
       },
       "summary": "Опушённый гипокотиль выпрямляется, раскрывая две мясистые овальные семядоли и супротивную пару простых сердцевидных листьев первого узла; на корнях закладываются первые азотфиксирующие клубеньки.",
       "threats": [],
-      "poster_url": "../assets/fallback/soy_phase_2.webp?v=soyd127bde4a9"
+      "poster_url": "../assets/fallback/soy_phase_2.webp?v=soyb44a4043d7d"
     },
     {
       "id": "phase_3",
@@ -104,7 +104,7 @@
       },
       "summary": "Формируются очерёдные сложные тройчатые листья на желобчатых черешках с базальными подушечками, а на верхней зоне корня активно работают розовато-охристые клубеньки симбиотических бактерий.",
       "threats": [],
-      "poster_url": "../assets/fallback/soy_phase_3.webp?v=soyd127bde4a9"
+      "poster_url": "../assets/fallback/soy_phase_3.webp?v=soyb44a4043d7d"
     },
     {
       "id": "phase_4",
@@ -122,7 +122,7 @@
       },
       "summary": "Из нижних узлов отрастают восходящие боковые ветви, формируя пышный опушённый куст, а в пазухах средних листьев появляются короткие кисти зелёно-лиловых цветочных бутонов.",
       "threats": [],
-      "poster_url": "../assets/fallback/soy_phase_4.webp?v=soyd127bde4a9"
+      "poster_url": "../assets/fallback/soy_phase_4.webp?v=soyb44a4043d7d"
     },
     {
       "id": "phase_5",
@@ -140,7 +140,7 @@
       },
       "summary": "В пазухах узлов главного стебля и боковых ветвей распускаются кисти нежно-фиолетовых с белым горлом мотыльковых цветков в опушённых пятизубчатых чашечках.",
       "threats": [],
-      "poster_url": "../assets/fallback/soy_phase_5.webp?v=soyd127bde4a9"
+      "poster_url": "../assets/fallback/soy_phase_5.webp?v=soyb44a4043d7d"
     },
     {
       "id": "phase_6",
@@ -158,7 +158,7 @@
       },
       "summary": "Из остающихся чашечек в пазухах узлов пучками свешиваются выполненные слегка изогнутые зелёные опушённые бобы с отчётливыми вздутиями наливающихся семян; нижние листья начинают желтеть.",
       "threats": [],
-      "poster_url": "../assets/fallback/soy_phase_6.webp?v=soyd127bde4a9"
+      "poster_url": "../assets/fallback/soy_phase_6.webp?v=soyb44a4043d7d"
     },
     {
       "id": "phase_7",
@@ -176,7 +176,7 @@
       },
       "summary": "Бобы приобрели золотисто-бурую окраску. Высохшие листья на модели сохранены, чтобы показать увядание от нижних ярусов до верхушки.",
       "threats": [],
-      "poster_url": "../assets/fallback/soy_phase_7.webp?v=soyd127bde4a9"
+      "poster_url": "../assets/fallback/soy_phase_7.webp?v=soyb44a4043d7d"
     }
   ],
   "extent_profile": [
@@ -193,7 +193,7 @@
     {
       "t": 0.625,
       "halfW": 0.02122,
-      "midY": -0.02071
+      "midY": -0.02052
     },
     {
       "t": 0.9375,
@@ -228,77 +228,77 @@
     {
       "t": 2.8125,
       "halfW": 0.26974,
-      "midY": -0.02208
+      "midY": -0.02247
     },
     {
       "t": 3.125,
       "halfW": 0.26974,
-      "midY": 0.02021
+      "midY": 0.01819
     },
     {
       "t": 3.4375,
       "halfW": 0.26974,
-      "midY": 0.07688
+      "midY": 0.07337
     },
     {
       "t": 3.75,
       "halfW": 0.26974,
-      "midY": 0.10022
+      "midY": 0.09627
     },
     {
       "t": 4.0625,
       "halfW": 0.28617,
-      "midY": 0.12492
+      "midY": 0.12289
     },
     {
       "t": 4.375,
       "halfW": 0.29967,
-      "midY": 0.15821
+      "midY": 0.15815
     },
     {
       "t": 4.6875,
       "halfW": 0.30394,
-      "midY": 0.1791
+      "midY": 0.17882
     },
     {
       "t": 5,
       "halfW": 0.30394,
-      "midY": 0.18
+      "midY": 0.17957
     },
     {
       "t": 5.3125,
       "halfW": 0.30406,
-      "midY": 0.18
+      "midY": 0.17949
     },
     {
       "t": 5.625,
       "halfW": 0.30737,
-      "midY": 0.18
+      "midY": 0.17465
     },
     {
       "t": 5.9375,
       "halfW": 0.31406,
-      "midY": 0.18
+      "midY": 0.17222
     },
     {
       "t": 6.25,
       "halfW": 0.31832,
-      "midY": 0.18
+      "midY": 0.17222
     }
   ],
   "fallback_atlas": {
-    "aspect": 1.0,
+    "aspect": 1,
     "fov_deg": 36,
     "resolution": 900,
     "frames": [
-      "../assets/fallback/soy_phase_0.webp?v=soyd127bde4a9",
-      "../assets/fallback/soy_phase_1.webp?v=soyd127bde4a9",
-      "../assets/fallback/soy_phase_2.webp?v=soyd127bde4a9",
-      "../assets/fallback/soy_phase_3.webp?v=soyd127bde4a9",
-      "../assets/fallback/soy_phase_4.webp?v=soyd127bde4a9",
-      "../assets/fallback/soy_phase_5.webp?v=soyd127bde4a9",
-      "../assets/fallback/soy_phase_6.webp?v=soyd127bde4a9",
-      "../assets/fallback/soy_phase_7.webp?v=soyd127bde4a9"
+      "../assets/fallback/soy_phase_0.webp?v=soyb44a4043d7d",
+      "../assets/fallback/soy_phase_1.webp?v=soyb44a4043d7d",
+      "../assets/fallback/soy_phase_2.webp?v=soyb44a4043d7d",
+      "../assets/fallback/soy_phase_3.webp?v=soyb44a4043d7d",
+      "../assets/fallback/soy_phase_4.webp?v=soyb44a4043d7d",
+      "../assets/fallback/soy_phase_5.webp?v=soyb44a4043d7d",
+      "../assets/fallback/soy_phase_6.webp?v=soyb44a4043d7d",
+      "../assets/fallback/soy_phase_7.webp?v=soyb44a4043d7d"
     ]
   }
 }

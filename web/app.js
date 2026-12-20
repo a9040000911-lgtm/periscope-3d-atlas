@@ -953,7 +953,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=soyd127bde4a9", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=soyb44a4043d7d", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -3177,7 +3177,7 @@ export class PeriscopeStageController {
         normalMap: srcMat.normalMap || null,
         normalScale: isPotatoWebPbr
           ? new THREE.Vector2(isPotatoFoliage ? 1.38 : 1.56, isPotatoFoliage ? 1.38 : 1.56)
-          : (isSunflowerWebPbr || isRapeseedWebPbr || isSoyWebPbr)
+          : (isSunflowerWebPbr || isRapeseedWebPbr)
             ? new THREE.Vector2(1.45, 1.45)
             : (srcMat.normalScale ? srcMat.normalScale.clone() : new THREE.Vector2(1, 1)),
         roughnessMap: srcMat.roughnessMap || null,
@@ -3450,7 +3450,11 @@ export class PeriscopeStageController {
           );
           const collarBlend = isStemZone.mul(float(1.0).sub(smoothstep(float(0.002), float(0.038), positionWorld.y)));
           const firstLeaves = isLamina.mul(float(1).sub(smoothstep(float(0.24), float(0.36), uRipeness)));
-          const livingSoyCol = mix(rawSoyGreen.mul(mix(vec3(1, 1, 1), vec3(0.41, 0.65, 0.34), firstLeaves)), vec3(0.205, 0.154, 0.074), collarBlend.mul(float(0.94)));
+          const bloomLeaf = isLamina.mul(smoothstep(float(0.55), float(0.70), uRipeness))
+            .mul(float(1).sub(smoothstep(float(0.78), float(0.91), uRipeness)));
+          const livingBlade = rawSoyGreen.mul(mix(vec3(1, 1, 1), vec3(0.41, 0.65, 0.34), firstLeaves))
+            .mul(mix(vec3(1, 1, 1), vec3(0.66, 0.88, 0.62), bloomLeaf));
+          const livingSoyCol = mix(livingBlade, vec3(0.205, 0.154, 0.074), collarBlend.mul(float(0.94)));
           const edgeBurn = isLamina.mul(
             clamp(
               pow(abs(uvCoord.x.sub(float(0.5))).mul(float(2.04)), float(1.75))
@@ -3717,13 +3721,14 @@ export class PeriscopeStageController {
         const thinTransmit = max(dot(orientNrm.negate(), uSunDir), float(0.0)).mul(float(0.62));
         const wrapWeight = (isSunflowerFoliage || isRapeseedFoliage || isSoyFoliage || isPotatoFoliage) ? float(0.03) : float(0.36);
         const wrapAmbient = baseCol.mul(wrapWeight);
+        const soyBloomScatter = isSoyFoliage ? mix(float(1.0), float(0.52), smoothstep(float(0.55), float(0.70), uRipeness).mul(float(1.0).sub(smoothstep(float(0.79), float(0.90), uRipeness)))) : float(1.0);
         const scatterDamp = isSunflowerFoliage
           ? float(1.0).sub(sunflowerSenMix.mul(float(0.84)))
           : (isRapeseedFoliage || isSoyFoliage || isPotatoFoliage)
             ? float(1.0).sub(sunflowerSenMix.mul(float(0.45)))
             : float(1.0);
         nodeMat.emissiveNode = effScatterCol
-          .mul(forwardScatter.add(thinTransmit).mul(uBacklightBoost).mul(scatterDamp))
+          .mul(forwardScatter.add(thinTransmit).mul(uBacklightBoost).mul(scatterDamp).mul(soyBloomScatter))
           .add(wrapAmbient);
       } else if (isPotatoOrgan) {
         // UV-isolated Solanum corolla petal diffuse transmission (`petAlive === 0` on tubers, roots, stolons, anthers & calyx!)
