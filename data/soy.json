@@ -4,7 +4,7 @@
   "latin": "Glycine max",
   "archetype": "broadleaf_oilseed",
   "self_contained_pbr": true,
-  "model_url": "../assets/soy.p3d?v=soym7c91e41b04",
+  "model_url": "../assets/soy.p3d?v=soy-4c286e8a5c",
   "fps": 24,
   "total_frames": 150,
   "duration_sec": 6.25,
@@ -79,14 +79,14 @@
       "frame": 36,
       "time_sec": 1.5,
       "metrics": {
-        "height_cm": 11.6,
+        "height_cm": 11.5,
         "depth_cm": 14.8,
         "spread_cm": 22.1,
         "maturity_label": "Супротивные простые листья и первые клубеньки (VC–V1)"
       },
       "summary": "Опушённый гипокотиль выпрямляется, раскрывая две мясистые овальные семядоли и супротивную пару простых сердцевидных листьев первого узла; на корнях закладываются первые азотфиксирующие клубеньки.",
       "threats": [],
-      "poster_url": "../assets/fallback/soy_phase_2.webp?v=soyb44a4043d7d"
+      "poster_url": "../assets/fallback/soy_phase_2.webp?v=soy-4c286e8a5c"
     },
     {
       "id": "phase_3",
@@ -97,14 +97,14 @@
       "frame": 60,
       "time_sec": 2.5,
       "metrics": {
-        "height_cm": 25.2,
-        "depth_cm": 28.8,
+        "height_cm": 25.7,
+        "depth_cm": 29.1,
         "spread_cm": 46.3,
         "maturity_label": "Формирование тройчатых листьев и симбиоза (V3–V4)"
       },
       "summary": "Формируются очерёдные сложные тройчатые листья на желобчатых черешках с базальными подушечками, а на верхней зоне корня активно работают розовато-охристые клубеньки симбиотических бактерий.",
       "threats": [],
-      "poster_url": "../assets/fallback/soy_phase_3.webp?v=soyb44a4043d7d"
+      "poster_url": "../assets/fallback/soy_phase_3.webp?v=soy-4c286e8a5c"
     },
     {
       "id": "phase_4",
@@ -115,14 +115,14 @@
       "frame": 84,
       "time_sec": 3.5,
       "metrics": {
-        "height_cm": 56.2,
-        "depth_cm": 39.1,
+        "height_cm": 56.3,
+        "depth_cm": 39.2,
         "spread_cm": 47,
         "maturity_label": "Ветвление и закладка пазушных бутонов"
       },
       "summary": "Из нижних узлов отрастают восходящие боковые ветви, формируя пышный опушённый куст, а в пазухах средних листьев появляются короткие кисти зелёно-лиловых цветочных бутонов.",
       "threats": [],
-      "poster_url": "../assets/fallback/soy_phase_4.webp?v=soyb44a4043d7d"
+      "poster_url": "../assets/fallback/soy_phase_4.webp?v=soy-4c286e8a5c"
     },
     {
       "id": "phase_5",
@@ -203,47 +203,47 @@
     {
       "t": 1.25,
       "halfW": 0.08851,
-      "midY": -0.02296
+      "midY": -0.02327
     },
     {
       "t": 1.5625,
       "halfW": 0.14552,
-      "midY": -0.01664
+      "midY": -0.01724
     },
     {
       "t": 1.875,
       "halfW": 0.19889,
-      "midY": -0.0269
+      "midY": -0.02667
     },
     {
       "t": 2.1875,
       "halfW": 0.24066,
-      "midY": -0.01949
+      "midY": -0.01805
     },
     {
       "t": 2.5,
       "halfW": 0.26571,
-      "midY": -0.01924
+      "midY": -0.01692
     },
     {
       "t": 2.8125,
       "halfW": 0.26974,
-      "midY": -0.02247
+      "midY": -0.02163
     },
     {
       "t": 3.125,
       "halfW": 0.26974,
-      "midY": 0.01819
+      "midY": 0.02057
     },
     {
       "t": 3.4375,
       "halfW": 0.26974,
-      "midY": 0.07337
+      "midY": 0.0774
     },
     {
       "t": 3.75,
       "halfW": 0.26974,
-      "midY": 0.09627
+      "midY": 0.10093
     },
     {
       "t": 4.0625,
@@ -293,9 +293,9 @@
     "frames": [
       "../assets/fallback/soy_phase_0.webp?v=soy-early-f18-01",
       "../assets/fallback/soy_phase_1.webp?v=soy-early-f18-01",
-      "../assets/fallback/soy_phase_2.webp?v=soyb44a4043d7d",
-      "../assets/fallback/soy_phase_3.webp?v=soyb44a4043d7d",
-      "../assets/fallback/soy_phase_4.webp?v=soyb44a4043d7d",
+      "../assets/fallback/soy_phase_2.webp?v=soy-4c286e8a5c",
+      "../assets/fallback/soy_phase_3.webp?v=soy-4c286e8a5c",
+      "../assets/fallback/soy_phase_4.webp?v=soy-4c286e8a5c",
       "../assets/fallback/soy_phase_5.webp?v=soyb44a4043d7d",
       "../assets/fallback/soy_phase_6.webp?v=soyb44a4043d7d",
       "../assets/fallback/soy_phase_7.webp?v=soyb44a4043d7d"
