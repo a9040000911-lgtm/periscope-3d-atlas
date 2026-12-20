@@ -50,7 +50,7 @@
       },
       "summary": "Округло-овальное сливочно-бежевое семя сои с выраженным тёмно-коричневым продолговатым рубчиком впитывает почвенную влагу и пробуждает зародышевый корешок.",
       "threats": [],
-      "poster_url": "../assets/fallback/soy_phase_0.webp?v=soyb44a4043d7d"
+      "poster_url": "../assets/fallback/soy_phase_0.webp?v=soy-early-f18-01"
     },
     {
       "id": "phase_1",
@@ -68,7 +68,7 @@
       },
       "summary": "Семенная кожура раскрывается: первичный стержневой корень углубляется вертикально вниз, а упругая дуга гипокотиля выносит мясистые семядоли над поверхностью почвы.",
       "threats": [],
-      "poster_url": "../assets/fallback/soy_phase_1.webp?v=soyb44a4043d7d"
+      "poster_url": "../assets/fallback/soy_phase_1.webp?v=soy-early-f18-01"
     },
     {
       "id": "phase_2",
@@ -291,8 +291,8 @@
     "fov_deg": 36,
     "resolution": 900,
     "frames": [
-      "../assets/fallback/soy_phase_0.webp?v=soyb44a4043d7d",
-      "../assets/fallback/soy_phase_1.webp?v=soyb44a4043d7d",
+      "../assets/fallback/soy_phase_0.webp?v=soy-early-f18-01",
+      "../assets/fallback/soy_phase_1.webp?v=soy-early-f18-01",
       "../assets/fallback/soy_phase_2.webp?v=soyb44a4043d7d",
       "../assets/fallback/soy_phase_3.webp?v=soyb44a4043d7d",
       "../assets/fallback/soy_phase_4.webp?v=soyb44a4043d7d",

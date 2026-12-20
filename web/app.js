@@ -953,7 +953,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=gala-10542844", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=soy-early-f18-01", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -3537,7 +3537,24 @@ export class PeriscopeStageController {
           const rootNeck = smoothstep(float(0.225), float(0.24), vBl).mul(rootSeedMask)
             .mul(smoothstep(float(-0.016), float(0.0), positionWorld.y));
           const organicColor = mix(texRgb.mul(vColEarth), vec3(0.205, 0.154, 0.074), rootNeck.mul(float(0.94)));
-          const rawOrgCol = mix(organicColor, vec3(0.061, 0.026, 0.009), hilum.mul(float(0.94)));
+          const originalColor = mix(organicColor, vec3(0.061, 0.026, 0.009), hilum.mul(float(0.94)));
+          // The fine seed coat is only visible before emergence.
+          const rawOrgCol = Fn(() => {
+            const result = originalColor.toVar();
+            If(uRipeness.lessThan(0.12), () => {
+              const cap = max(abs(scarY).sub(0.54), 0).div(0.46);
+              const radius = scarX.mul(scarX).add(cap.mul(cap));
+              const mark = float(1).sub(smoothstep(0.79, 1.04, radius));
+              const testa = float(1).sub(smoothstep(0.207, 0.22, vBl));
+              const grain = fastNoise3D(vec3(uvCoord.x.mul(235), vBl.mul(310), 4.7));
+              const rim = smoothstep(0.78, 1.04, radius).mul(float(1).sub(smoothstep(1.04, 1.65, radius)));
+              const crease = float(1).sub(smoothstep(0.06, 0.29, abs(scarX.add(grain.mul(0.05)))));
+              const coat = organicColor.mul(float(1).add(testa.mul(grain).mul(0.14)).add(rim.mul(0.28)));
+              const scar = mix(vec3(0.092, 0.041, 0.014), vec3(0.029, 0.012, 0.005), crease);
+              result.assign(mix(mix(coat, scar, mark.mul(0.96)), originalColor, smoothstep(0.09, 0.12, uRipeness)));
+            });
+            return result;
+          })();
           const dSut = min(abs(uvCoord.x.sub(float(0.50))), min(abs(uvCoord.x.sub(float(0.04))), abs(uvCoord.x.sub(float(0.96)))));
           const sutureMask = float(1.0).sub(smoothstep(float(0.010), float(0.029), dSut)).mul(podMask);
           const hairMod = mix(float(0.72), float(1.34), smoothstep(float(0.14), float(0.28), texRgb.y));
@@ -4383,6 +4400,23 @@ export class PeriscopeStageController {
     this.scene.add(gltf.scene);
 
     this.mixer = new THREE.AnimationMixer(gltf.scene);
+    if (cropId === "soy") {
+      // Shed both valves before F18. Rejoin the original keys inside the stem.
+      const growth = gltf.animations.find(clip => clip.name === "Growth");
+      for (const track of growth?.tracks || []) {
+        if (!/^DEF_growth_seed_[LR]\.scale$/.test(track.name)) continue;
+        for (let i = 0; i < track.times.length; i++) {
+          const frame = track.times[i] * crop.fps;
+          if (frame >= 27) break;
+          if (frame <= 9) continue;
+          const shed = THREE.MathUtils.smoothstep(frame, 9, 17) *
+            (1 - THREE.MathUtils.smoothstep(frame, 23, 27));
+          for (let k = 3 * i; k < 3 * i + 3; k++) {
+            track.values[k] = THREE.MathUtils.lerp(track.values[k], 0.002, shed);
+          }
+        }
+      }
+    }
     if (this.state.crop?.crop_id === "rapeseed") {
       // Preserve the baked hinge angles and open the two lips around the expanding collar.
       const tracks = gltf.animations.find(c => /growth/i.test(c.name))?.tracks || [];
@@ -4979,7 +5013,7 @@ export class PeriscopeStageController {
       // Stage 1 (idx === 0: seed / grain / achene) uses a compact isotropic 20% screen fill so seeds look naturally small
       // inside the inner reticle circle rather than giant boulders, ramping cleanly into legible sprout emergence (idx === 1: 74%).
       const isTuberCrop = this.state.crop?.archetype === "tuber_crop";
-      const stageOverviewFill = this.state.crop.crop_id === "soy" ? (idx === 0 ? 0.31 : idx === 1 ? 0.72 : idx === 2 ? 0.80 : 0.87) : this.state.crop.crop_id === "apple" ? (isMobile ? 0.90 : 0.76) : idx === 0 ? (isTuberCrop ? 0.46 : 0.20) : idx === 1 ? 0.74 : 1.0;
+      const stageOverviewFill = this.state.crop.crop_id === "soy" ? (idx === 0 ? 0.40 : idx === 1 ? 0.72 : idx === 2 ? 0.80 : 0.87) : this.state.crop.crop_id === "apple" ? (isMobile ? 0.90 : 0.76) : idx === 0 ? (isTuberCrop ? 0.46 : 0.20) : idx === 1 ? 0.74 : 1.0;
       const isSeedStage = idx === 0 && this.state.crop.crop_id !== "apple";
       const overviewSolved = solvePoseForPointSubset(sampledPts, stageOverviewFill, isSeedStage);
       const { cxC, cyC, czC, finalTgtCamY, dist, minX, maxX, center: worldCenter } = overviewSolved;
