@@ -2,12 +2,12 @@
   "crop_id": "sunflower",
   "blender_version": "5.2.2 LTS",
   "object_count": 3,
-  "triangle_count": 57318,
-  "vertex_count": 37300,
+  "triangle_count": 59880,
+  "vertex_count": 36931,
   "bone_count": 96,
   "material_count": 2,
-  "glb_path": "assets/sunflower.p3d",
-  "glb_bytes": 7377464,
+  "glb_path": "assets/sunflower.glb",
+  "glb_bytes": 6954032,
   "fps": 24,
   "frame_range": [
     0,
@@ -19,16 +19,18 @@
     "Growth",
     "Wind_Loop"
   ],
-  "audit_mode": "multiframe_bvh_and_vlm",
+  "audit_mode": "attachment_probe_and_browser",
   "leaf_overlap_pairs": [],
   "leaf_blade_root_clipping": [],
   "floating_leaf_bases": [],
   "floating_rootlet_bases": [],
   "qa_scores": {
-    "technical_qa": 9.48,
-    "forensic_reference": 9.4,
-    "bvh_overlaps": 0,
-    "monotonic_violations": 0
+    "silhouette": 8.8,
+    "optics": 7.7,
+    "texture": 8.4,
+    "junctions": 8.1,
+    "topology": 8.4,
+    "growth": 8.4
   },
-  "glb_mb": 7.036
+  "glb_mb": 6.632
 }

@@ -4,7 +4,7 @@
   "latin": "Helianthus annuus",
   "archetype": "broadleaf_oilseed",
   "self_contained_pbr": true,
-  "model_url": "../assets/sunflower.p3d?v=p3d-22f82a1afc",
+  "model_url": "../assets/sunflower.p3d?v=sunc55ead2068",
   "fps": 24,
   "total_frames": 150,
   "duration_sec": 6.25,
@@ -36,7 +36,7 @@
       "title": "Семянка (покой и набухание)",
       "short_label": "Семянка",
       "frame": 0,
-      "time_sec": 0.0,
+      "time_sec": 0,
       "metrics": {
         "height_cm": 1,
         "head_diameter_cm": 0,
@@ -55,7 +55,7 @@
           "description": "Почвенные ооспоры заражают зародыш на этапе набухания и прорастания, вызывая системную карликовость растения и хлороз листьев.",
           "protection_tip": "Инкрустация семян системным фунгицидным протравителем (металаксил-М) и соблюдение 5–7-летнего севооборота.",
           "anchor": [
-            0.0,
+            0,
             -0.008,
             0.004
           ],
@@ -86,7 +86,7 @@
           }
         }
       ],
-      "poster_url": "../assets/fallback/sunflower_phase_0.webp"
+      "poster_url": "../assets/fallback/sunflower_phase_0.webp?v=sunc55ead2068"
     },
     {
       "id": "phase_1",
@@ -114,7 +114,7 @@
           "description": "Побурение и перетяжка гипокотиля у поверхности почвы приводят к полеганию и выпадению молодых всходов.",
           "protection_tip": "Сев в прогретую почву (+8..+10 °C) на оптимальную глубину 4–6 см качественно протравленными семенами.",
           "anchor": [
-            0.0,
+            0,
             -0.045,
             0.005
           ],
@@ -145,7 +145,7 @@
           }
         }
       ],
-      "poster_url": "../assets/fallback/sunflower_phase_1.webp"
+      "poster_url": "../assets/fallback/sunflower_phase_1.webp?v=sunc55ead2068"
     },
     {
       "id": "phase_2",
@@ -204,7 +204,7 @@
           }
         }
       ],
-      "poster_url": "../assets/fallback/sunflower_phase_2.webp"
+      "poster_url": "../assets/fallback/sunflower_phase_2.webp?v=sunc55ead2068"
     },
     {
       "id": "phase_3",
@@ -263,7 +263,7 @@
           }
         }
       ],
-      "poster_url": "../assets/fallback/sunflower_phase_3.webp"
+      "poster_url": "../assets/fallback/sunflower_phase_3.webp?v=sunc55ead2068"
     },
     {
       "id": "phase_4",
@@ -322,7 +322,7 @@
           }
         }
       ],
-      "poster_url": "../assets/fallback/sunflower_phase_4.webp"
+      "poster_url": "../assets/fallback/sunflower_phase_4.webp?v=sunc55ead2068"
     },
     {
       "id": "phase_5",
@@ -381,7 +381,7 @@
           }
         }
       ],
-      "poster_url": "../assets/fallback/sunflower_phase_5.webp"
+      "poster_url": "../assets/fallback/sunflower_phase_5.webp?v=sunc55ead2068"
     },
     {
       "id": "phase_6",
@@ -440,7 +440,7 @@
           }
         }
       ],
-      "poster_url": "../assets/fallback/sunflower_phase_6.webp"
+      "poster_url": "../assets/fallback/sunflower_phase_6.webp?v=sunc55ead2068"
     },
     {
       "id": "phase_7",
@@ -499,7 +499,7 @@
           }
         }
       ],
-      "poster_url": "../assets/fallback/sunflower_phase_7.webp"
+      "poster_url": "../assets/fallback/sunflower_phase_7.webp?v=sunc55ead2068"
     }
   ],
   "extent_profile": [
@@ -610,18 +610,18 @@
     }
   ],
   "fallback_atlas": {
-    "aspect": 1.0,
+    "aspect": 1,
     "fov_deg": 36,
     "resolution": 900,
     "frames": [
-      "../assets/fallback/sunflower_phase_0.webp",
-      "../assets/fallback/sunflower_phase_1.webp",
-      "../assets/fallback/sunflower_phase_2.webp",
-      "../assets/fallback/sunflower_phase_3.webp",
-      "../assets/fallback/sunflower_phase_4.webp",
-      "../assets/fallback/sunflower_phase_5.webp",
-      "../assets/fallback/sunflower_phase_6.webp",
-      "../assets/fallback/sunflower_phase_7.webp"
+      "../assets/fallback/sunflower_phase_0.webp?v=sunc55ead2068",
+      "../assets/fallback/sunflower_phase_1.webp?v=sunc55ead2068",
+      "../assets/fallback/sunflower_phase_2.webp?v=sunc55ead2068",
+      "../assets/fallback/sunflower_phase_3.webp?v=sunc55ead2068",
+      "../assets/fallback/sunflower_phase_4.webp?v=sunc55ead2068",
+      "../assets/fallback/sunflower_phase_5.webp?v=sunc55ead2068",
+      "../assets/fallback/sunflower_phase_6.webp?v=sunc55ead2068",
+      "../assets/fallback/sunflower_phase_7.webp?v=sunc55ead2068"
     ]
   }
 }

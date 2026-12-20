@@ -953,7 +953,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=soym7c91e41b04", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=sunc55ead2068", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -3226,7 +3226,7 @@ export class PeriscopeStageController {
           const rawGreenCol = texRgb.mul(vAoScale);
           const rawLuma = dot(texRgb, vec3(0.30, 0.59, 0.11));
           // Pale straw-yellow convex senescent vein ribs in reflected light (`0.88 -> 1.25` on bright vein pixels)
-          const veinReflMod = mix(float(0.88), float(1.25), smoothstep(float(0.055), float(0.165), rawLuma));
+          const veinReflMod = mix(float(0.76), float(1.48), smoothstep(float(0.055), float(0.148), rawLuma));
           // Decode `R - B` vertical tier (`-0.01` upper leaves -> `+0.07` mid -> `+0.15` lower/cotyledons/bracts)
           // Acropetal wave: at BBCH 79 (`uRipeness=0.86`) upper leaves stay lush green (`tierMin=0.04`), while by BBCH 89 (`uRipeness=1.00`)
           // `tierMin` rises to `0.46` so 100% of upper leaves turn harvest golden-straw with dry russet-brown serrated margins!
@@ -3255,7 +3255,8 @@ export class PeriscopeStageController {
           const upperGoldenStraw = vec3(0.275, 0.172, 0.024).mul(veinReflMod);
           const midOchreCol = vec3(0.205, 0.106, 0.015).mul(veinReflMod);
           const dryBrownCol = vec3(0.072, 0.032, 0.008).mul(veinReflMod);
-          const woodyStemCol = vec3(0.135, 0.084, 0.024).mul(veinReflMod);
+          const stemFibMod = mix(float(0.90), float(1.12), smoothstep(float(0.055), float(0.148), rawLuma));
+          const woodyStemCol = vec3(0.165, 0.112, 0.036).mul(stemFibMod);
           const tierLeafCol = mix(
             mix(upperGoldenStraw, midOchreCol, smoothstep(float(0.36), float(0.62), senScore)),
             dryBrownCol,
@@ -3281,48 +3282,43 @@ export class PeriscopeStageController {
           const bristleCol = mix(vec3(0.46, 0.48, 0.42), vec3(0.44, 0.38, 0.26), lateSen.mul(float(0.65)));
           baseCol = mix(folFinal, bristleCol, isBristleUv.mul(float(0.86)));
         } else {
-          const discMask = smoothstep(float(0.495), float(0.510), vBl)
-            .mul(float(1.0).sub(smoothstep(float(0.732), float(0.748), vBl)));
-          const rayMask = smoothstep(float(0.748), float(0.768), vBl);
-          const rootSeedMask = float(1.0).sub(clamp(discMask.add(rayMask), float(0.0), float(1.0)));
+          // 2D Top-Half Quadrant Masks (`[0..0.5]x[0.5..1.0]` = Fibonacci Disc, `[0.5..1.0]x[0.5..1.0]` = Sculpted Golden Ligules)
+          const upperHalf = smoothstep(float(0.495), float(0.508), vBl);
+          const rightHalf = smoothstep(float(0.495), float(0.505), uvCoord.x);
+          const discMask = upperHalf.mul(float(1.0).sub(rightHalf));
+          const rayMask = upperHalf.mul(rightHalf);
+          const rootSeedMask = float(1.0).sub(upperHalf);
           const vAoScalar = hasVertexColor ? mix(float(1.0), attribute("color").x, float(0.24)) : float(1.0);
           const vColEarth = hasVertexColor
             ? mix(vec3(vAoScalar), attribute("color").xyz, rootSeedMask.mul(float(0.86)))
             : vec3(1.0, 1.0, 1.0);
           const rawCol = texRgb.mul(vColEarth);
 
-          // Centripetal Fibonacci disc evolution: BBCH 65 concentric orange-gold pollen & espresso anthers -> BBCH 79 2-zone disc -> BBCH 89 100% ripe charcoal-striped seed dome
-          const rnNorm = clamp(float(0.720).sub(vBl).div(float(0.205)), float(0.0), float(1.0));
-          const discLuma = dot(rawCol, vec3(0.33, 0.34, 0.33));
-          const bloomGate = float(1.0).sub(smoothstep(float(0.74), float(0.85), uRipeness));
-          const outerBloom = smoothstep(float(0.36), float(0.48), rnNorm).mul(bloomGate).mul(discMask);
-          const bloomFloretCol = mix(
-            vec3(0.08, 0.035, 0.010),
-            vec3(0.58, 0.30, 0.018),
-            smoothstep(float(0.10), float(0.36), discLuma)
+          // Radial Fibonacci disc ontogeny: BBCH 51 green closed floret buds -> BBCH 65 2D Bloom_Cycles -> BBCH 79 2-zone -> BBCH 89 anthracite oilseed dome
+          const rDisc = clamp(
+            length(vec3(uvCoord.x.sub(float(0.25)), vBl.sub(float(0.75)), float(0.0))).div(float(0.2234)),
+            float(0.0),
+            float(1.0)
           );
-          const outerRipen = smoothstep(float(0.74), float(0.87), uRipeness)
-            .mul(smoothstep(float(0.34), float(0.48), rnNorm))
+          const discLuma = dot(rawCol, vec3(0.33, 0.34, 0.33));
+          const budImmature = float(1.0).sub(smoothstep(float(0.56), float(0.65), uRipeness)).mul(discMask);
+          const budGreenCol = mix(
+            vec3(0.075, 0.145, 0.022),
+            vec3(0.235, 0.355, 0.052),
+            smoothstep(float(0.03), float(0.36), discLuma)
+          );
+          const outerRipen = smoothstep(float(0.75), float(0.87), uRipeness)
+            .mul(smoothstep(float(0.36), float(0.50), rDisc))
             .mul(discMask);
           const centerRipen = smoothstep(float(0.86), float(0.98), uRipeness)
-            .mul(float(1.0).sub(smoothstep(float(0.34), float(0.48), rnNorm)))
+            .mul(float(1.0).sub(smoothstep(float(0.36), float(0.50), rDisc)))
             .mul(discMask);
-          // Kuban Matte-Black Oilseed Pericarp (`u=0.15` ochre paleae -> `0.34..0.54` deep charcoal-anthracite -> `0.62..0.70` subtle dark-graphite facet -> `0.88..0.94` pinpoint stylar scar, ZERO white stripes!)
-          const grainN = fastNoise3D(positionLocal.mul(float(155.0))).mul(float(0.15)).add(float(1.0));
-          const paleaeMix = float(1.0).sub(smoothstep(float(0.18), float(0.28), uvCoord.x));
-          const graphiteFacetMask = smoothstep(float(0.58), float(0.66), uvCoord.x).mul(
-            float(1.0).sub(smoothstep(float(0.76), float(0.84), uvCoord.x))
-          );
-          const stylarApexMask = smoothstep(float(0.84), float(0.91), uvCoord.x);
-          const blackBody = mix(
-            vec3(0.022, 0.020, 0.018),
-            vec3(0.038, 0.035, 0.031),
-            smoothstep(float(0.32), float(0.56), uvCoord.x)
-          );
-          const bodyWithPaleae = mix(blackBody, vec3(0.205, 0.136, 0.060), paleaeMix);
-          const bodyWithFacet = mix(bodyWithPaleae, vec3(0.062, 0.056, 0.049), graphiteFacetMask);
-          const ripeAcheneCol = mix(bodyWithFacet, vec3(0.175, 0.142, 0.100), stylarApexMask).mul(grainN);
-          let capCol = mix(rawCol, bloomFloretCol, outerBloom.mul(float(0.92)));
+          const grainN = fastNoise3D(positionLocal.mul(float(155.0))).mul(float(0.14)).add(float(1.0));
+          const valleyPaleae = float(1.0).sub(smoothstep(float(0.035), float(0.085), discLuma));
+          const crownShade = smoothstep(float(0.085), float(0.34), discLuma);
+          const acheneHull = mix(vec3(0.024, 0.022, 0.020), vec3(0.058, 0.054, 0.048), crownShade);
+          const ripeAcheneCol = mix(acheneHull, vec3(0.145, 0.098, 0.045), valleyPaleae).mul(grainN);
+          let capCol = mix(rawCol, budGreenCol, budImmature);
           capCol = mix(capCol, ripeAcheneCol, clamp(outerRipen.add(centerRipen), float(0.0), float(1.0)).mul(float(0.97)));
           const rootZoneMask = smoothstep(float(0.24), float(0.26), vBl)
             .mul(float(1.0).sub(smoothstep(float(0.48), float(0.50), vBl)));
@@ -3332,10 +3328,11 @@ export class PeriscopeStageController {
             .mul(float(0.88));
           capCol = mix(capCol, vec3(0.42, 0.39, 0.27), rootCollarMatch);
 
-          // Ray petals use clean 18-bone physical 3D shriveling (`13/18` rim wisps + `5/18` attached dry russet ribbons, ZERO alpha-clipped floating holes!)
-          const vRay = clamp(vBl.sub(float(0.76)).div(float(0.22)), float(0.0), float(1.0));
-          const dryRayCol = mix(vec3(0.22, 0.095, 0.014), vec3(0.075, 0.030, 0.006), smoothstep(float(0.15), float(0.85), vRay));
-          baseCol = mix(capCol, dryRayCol, lateSen.mul(rayMask).mul(float(0.90)));
+          // Progressive 3D ray corolla desiccation across top-right quadrant (`vBl in [0.516..0.984]`)
+          const vRay = clamp(vBl.sub(float(0.516)).div(float(0.468)), float(0.0), float(1.0));
+          const rayWilt = smoothstep(float(0.74), float(0.98), uRipeness);
+          const dryRayCol = mix(vec3(0.145, 0.072, 0.016), vec3(0.058, 0.024, 0.006), smoothstep(float(0.12), float(0.86), vRay));
+          baseCol = mix(capCol, dryRayCol, rayWilt.mul(rayMask).mul(float(0.97)));
         }
       } else if (isRapeseedWebPbr) {
         const vBl = float(1.0).sub(uvCoord.y);
