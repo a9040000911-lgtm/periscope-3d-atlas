@@ -953,7 +953,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=soil-d22f6253", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=sun-bud-4548668", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();

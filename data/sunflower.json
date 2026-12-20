@@ -5,7 +5,7 @@
   "archetype": "broadleaf_oilseed",
   "self_contained_pbr": true,
   "meshopt_compressed": true,
-  "model_url": "../assets/sunflower.p3d?v=sunmc194b53d71",
+  "model_url": "../assets/sunflower.p3d?v=sun-bud-4548668",
   "fps": 24,
   "total_frames": 150,
   "duration_sec": 6.25,

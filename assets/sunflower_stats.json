@@ -2,12 +2,12 @@
   "crop_id": "sunflower",
   "blender_version": "5.2.2 LTS",
   "object_count": 3,
-  "triangle_count": 59880,
-  "vertex_count": 36931,
+  "triangle_count": 57534,
+  "vertex_count": 44492,
   "bone_count": 96,
   "material_count": 2,
   "glb_path": "assets/sunflower.glb",
-  "glb_bytes": 4777960,
+  "glb_bytes": 4548668,
   "fps": 24,
   "frame_range": [
     0,
@@ -32,5 +32,5 @@
     "topology": 8.4,
     "growth": 8.4
   },
-  "glb_mb": 6.632
+  "glb_mb": 4.338
 }
