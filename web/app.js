@@ -953,7 +953,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=soy-early-f18-01", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=potato-97fc7b40c8", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -3197,7 +3197,7 @@ export class PeriscopeStageController {
         map: srcMat.map || null,
         normalMap: srcMat.normalMap || null,
         normalScale: isPotatoWebPbr
-          ? new THREE.Vector2(isPotatoFoliage ? 1.38 : 1.56, isPotatoFoliage ? 1.38 : 1.56)
+          ? new THREE.Vector2(isPotatoFoliage ? 1.38 : 1.0, isPotatoFoliage ? 1.38 : 1.0)
           : (isSunflowerWebPbr || isRapeseedWebPbr)
             ? new THREE.Vector2(1.45, 1.45)
             : (srcMat.normalScale ? srcMat.normalScale.clone() : new THREE.Vector2(1, 1)),
@@ -3661,8 +3661,11 @@ export class PeriscopeStageController {
                 .mul(smoothstep(float(0.03), float(0.07), vColRaw.z.sub(vColRaw.x)))
                 .mul(tuberMask)
             : float(0.0);
-          const tubWarm = pow(clamp(texRgb.mul(aoSub).mul(aoTubScalar), vec3(0.001), vec3(1.0)), vec3(0.98, 1.04, 1.18)).mul(vec3(1.07, 0.99, 0.85));
-          let rawOrgCol = mix(texRgb.mul(aoSub).mul(aoTubScalar), tubWarm, tuberMask);
+          // The periderm atlas already carries the calibrated pigment. Preserve
+          // the eye and cork color variation without warming it a second time.
+          const skinChroma = vColRaw.div(max(vColRaw.y, float(0.15)));
+          let rawOrgCol = texRgb.mul(aoSub).mul(aoTubScalar)
+            .mul(mix(vec3(1.0), skinChroma, tuberMask.mul(float(0.45))));
           rawOrgCol = rawOrgCol.mul(mix(vec3(1.0), vec3(0.19, 0.13, 0.075), momDep));
 
           const sprMask = rootStolMask.mul(smoothstep(float(0.670), float(0.692), uvCoord.x));

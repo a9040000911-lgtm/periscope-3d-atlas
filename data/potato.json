@@ -4,7 +4,7 @@
   "latin": "Solanum tuberosum 'Gala'",
   "archetype": "tuber_crop",
   "self_contained_pbr": true,
-  "model_url": "../assets/potato.p3d?v=p3d-22f82a1afc",
+  "model_url": "../assets/potato.p3d?v=potato-97fc7b40c8",
   "fps": 24,
   "total_frames": 150,
   "duration_sec": 6.25,
@@ -50,7 +50,7 @@
       },
       "summary": "Маточный клубень сорта «Гала» округло-овальной формы с матовой золотисто-жёлтой кожурой, мелкими чечевичками и очень мелкими неглубокими глазками готовится к пробуждению почек.",
       "threats": [],
-      "poster_url": "../assets/fallback/potato_phase_0.webp"
+      "poster_url": "../assets/fallback/potato_phase_0.webp?v=potato-97fc7b40c8"
     },
     {
       "id": "phase_1",
@@ -68,7 +68,7 @@
       },
       "summary": "Из верхних глазков маточного клубня трогаются четыре широкоцилиндрических ростка с характерным красно-фиолетовым основанием и кремовой верхушкой.",
       "threats": [],
-      "poster_url": "../assets/fallback/potato_phase_1.webp"
+      "poster_url": "../assets/fallback/potato_phase_1.webp?v=potato-97fc7b40c8"
     },
     {
       "id": "phase_2",
@@ -86,7 +86,7 @@
       },
       "summary": "Молодые побеги выносят над поверхностью почвы компактную розетку первых непарноперистых листьев, а на подземных узлах стеблей закладываются придаточные мочковатые корни.",
       "threats": [],
-      "poster_url": "../assets/fallback/potato_phase_2.webp"
+      "poster_url": "../assets/fallback/potato_phase_2.webp?v=potato-97fc7b40c8"
     },
     {
       "id": "phase_3",
@@ -104,7 +104,7 @@
       },
       "summary": "Четыре тонких трёхгранно-крылатых стебля разворачивают средне-зелёные непарноперистые листья с пузырчатой поверхностью долей и вторичными дольками, а от подземных узлов отходят белые столоны.",
       "threats": [],
-      "poster_url": "../assets/fallback/potato_phase_3.webp"
+      "poster_url": "../assets/fallback/potato_phase_3.webp?v=potato-97fc7b40c8"
     },
     {
       "id": "phase_4",
@@ -122,7 +122,7 @@
       },
       "summary": "Концы семи столонов начинают утолщаться в молодые дочерние клубни; на верхушках двух главных стеблей формируются компактные соцветия-завитки с зелёно-кремовыми бутонами.",
       "threats": [],
-      "poster_url": "../assets/fallback/potato_phase_4.webp"
+      "poster_url": "../assets/fallback/potato_phase_4.webp?v=potato-97fc7b40c8"
     },
     {
       "id": "phase_5",
@@ -140,7 +140,7 @@
       },
       "summary": "На апикальных цветоносах раскрываются чисто-белые пятилопастные колесовидные венчики с золотисто-оранжевым конусом пыльников; в почве синхронно растёт гнездо дочерних клубней.",
       "threats": [],
-      "poster_url": "../assets/fallback/potato_phase_5.webp"
+      "poster_url": "../assets/fallback/potato_phase_5.webp?v=potato-97fc7b40c8"
     },
     {
       "id": "phase_6",
@@ -158,7 +158,7 @@
       },
       "summary": "Цветки сорта «Гала» естественно опадают по сочленению цветоножки без завязывания ягод, переключая поток ассимилятов в интенсивный налив выровненных золотистых клубней.",
       "threats": [],
-      "poster_url": "../assets/fallback/potato_phase_6.webp"
+      "poster_url": "../assets/fallback/potato_phase_6.webp?v=potato-97fc7b40c8"
     },
     {
       "id": "phase_7",
@@ -176,114 +176,114 @@
       },
       "summary": "Ботва и ребристые стебли полностью усыхают и приобретают золотисто-соломенный оттенок; в почве сформировано компактное гнездо плотных матовых клубней сорта «Гала» с крепкой перидермой.",
       "threats": [],
-      "poster_url": "../assets/fallback/potato_phase_7.webp"
+      "poster_url": "../assets/fallback/potato_phase_7.webp?v=potato-97fc7b40c8"
     }
   ],
   "extent_profile": [
     {
       "t": 0,
       "halfW": 0.03286,
-      "midY": -0.13887
+      "midY": -0.13885
     },
     {
       "t": 0.3125,
       "halfW": 0.03309,
-      "midY": -0.13317
+      "midY": -0.13477
     },
     {
       "t": 0.625,
-      "halfW": 0.03703,
-      "midY": -0.11948
+      "halfW": 0.03359,
+      "midY": -0.12378
     },
     {
       "t": 0.9375,
-      "halfW": 0.06697,
-      "midY": -0.12334
+      "halfW": 0.03384,
+      "midY": -0.12336
     },
     {
       "t": 1.25,
-      "halfW": 0.08527,
-      "midY": -0.13865
+      "halfW": 0.04863,
+      "midY": -0.11533
     },
     {
       "t": 1.5625,
-      "halfW": 0.10645,
-      "midY": -0.14245
+      "halfW": 0.07207,
+      "midY": -0.09771
     },
     {
       "t": 1.875,
-      "halfW": 0.12174,
-      "midY": -0.13481
+      "halfW": 0.09687,
+      "midY": -0.09526
     },
     {
       "t": 2.1875,
-      "halfW": 0.13703,
-      "midY": -0.12414
+      "halfW": 0.12934,
+      "midY": -0.09025
     },
     {
       "t": 2.5,
-      "halfW": 0.16601,
-      "midY": -0.11079
+      "halfW": 0.1632,
+      "midY": -0.08343
     },
     {
       "t": 2.8125,
-      "halfW": 0.19524,
-      "midY": -0.08522
+      "halfW": 0.19184,
+      "midY": -0.06791
     },
     {
       "t": 3.125,
-      "halfW": 0.21258,
-      "midY": -0.05512
+      "halfW": 0.20854,
+      "midY": -0.04568
     },
     {
       "t": 3.4375,
-      "halfW": 0.23972,
-      "midY": -0.02223
+      "halfW": 0.23519,
+      "midY": -0.02127
     },
     {
       "t": 3.75,
-      "halfW": 0.26471,
-      "midY": 0.01408
+      "halfW": 0.25826,
+      "midY": 0.01166
     },
     {
       "t": 4.0625,
-      "halfW": 0.28107,
-      "midY": 0.0479
+      "halfW": 0.27348,
+      "midY": 0.04296
     },
     {
       "t": 4.375,
-      "halfW": 0.28589,
-      "midY": 0.08054
+      "halfW": 0.27873,
+      "midY": 0.07254
     },
     {
       "t": 4.6875,
-      "halfW": 0.29898,
-      "midY": 0.0997
+      "halfW": 0.28758,
+      "midY": 0.08885
     },
     {
       "t": 5,
-      "halfW": 0.32014,
-      "midY": 0.08673
+      "halfW": 0.30876,
+      "midY": 0.07541
     },
     {
       "t": 5.3125,
-      "halfW": 0.34898,
-      "midY": 0.06746
+      "halfW": 0.33974,
+      "midY": 0.05563
     },
     {
       "t": 5.625,
-      "halfW": 0.37987,
-      "midY": 0.04774
+      "halfW": 0.37374,
+      "midY": 0.03543
     },
     {
       "t": 5.9375,
-      "halfW": 0.40808,
-      "midY": 0.02502
+      "halfW": 0.40071,
+      "midY": 0.01228
     },
     {
       "t": 6.25,
-      "halfW": 0.42564,
-      "midY": 0.00605
+      "halfW": 0.41679,
+      "midY": -0.00708
     }
   ],
   "fallback_atlas": {
@@ -291,14 +291,14 @@
     "fov_deg": 36,
     "resolution": 900,
     "frames": [
-      "../assets/fallback/potato_phase_0.webp",
-      "../assets/fallback/potato_phase_1.webp",
-      "../assets/fallback/potato_phase_2.webp",
-      "../assets/fallback/potato_phase_3.webp",
-      "../assets/fallback/potato_phase_4.webp",
-      "../assets/fallback/potato_phase_5.webp",
-      "../assets/fallback/potato_phase_6.webp",
-      "../assets/fallback/potato_phase_7.webp"
+      "../assets/fallback/potato_phase_0.webp?v=potato-97fc7b40c8",
+      "../assets/fallback/potato_phase_1.webp?v=potato-97fc7b40c8",
+      "../assets/fallback/potato_phase_2.webp?v=potato-97fc7b40c8",
+      "../assets/fallback/potato_phase_3.webp?v=potato-97fc7b40c8",
+      "../assets/fallback/potato_phase_4.webp?v=potato-97fc7b40c8",
+      "../assets/fallback/potato_phase_5.webp?v=potato-97fc7b40c8",
+      "../assets/fallback/potato_phase_6.webp?v=potato-97fc7b40c8",
+      "../assets/fallback/potato_phase_7.webp?v=potato-97fc7b40c8"
     ]
   }
 }
