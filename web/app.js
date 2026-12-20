@@ -953,7 +953,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=sunmc194b53d71", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=soil-d22f6253", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -1745,6 +1745,7 @@ export class PeriscopeStageController {
     }
 
     this.updateFallbackPosterForPhase(clamped);
+    if (phase.poster_profile && !this.phaseCameraTable?.[clamped]) this.updateBackdropSoilHorizon();
 
     if (this.phaseButtonsEl) {
       let activeBtn = null;
@@ -2206,7 +2207,18 @@ export class PeriscopeStageController {
     }
     const { w, h, appW, appH, stageOffsetLeft, stageOffsetTop } = this.stageGeo;
     const { pos, target } = this.getActiveCameraArrays();
-    const originProj = projectWorldPointPureJS([0, 0, 0], pos, target, w, h);
+    // Use the same fit as the live camera while the model is still loading.
+    const idx = this.state.activePhaseIndex;
+    const profile = this.state.crop?.phases?.[idx]?.poster_profile;
+    let originProj;
+    if (profile && !this.phaseCameraTable?.[idx]) {
+      const { solvePoseForPointSubset, viewDir } = this.createPhaseFraming();
+      const pose = solvePoseForPointSubset(profile.points, profile.fill, idx === 0);
+      const eye = pose.center.map((v, i) => v + viewDir[i] * pose.dist);
+      originProj = projectWorldPointPureJS([0, 0, 0], eye, pose.center, w, h);
+    } else {
+      originProj = projectWorldPointPureJS([0, 0, 0], pos, target, w, h);
+    }
     if (!originProj.visible) return;
 
     const effAppW = Math.max(1, appW || w);
@@ -4683,13 +4695,7 @@ export class PeriscopeStageController {
     return new THREE.Box3().setFromObject(root);
   }
 
-  computePhaseCameraTable() {
-    this.phaseCameraTable = [];
-    if (!this.plantRoot || !this.mixer || !this.state.crop || !this.THREE) return;
-    const phases = this.state.crop.phases || [];
-    if (!phases.length) return;
-
-    const dur = Math.max(0.1, this.state.durationSec || 6.25);
+  createPhaseFraming() {
     const { w, h, topSafe, botSafe, isMobile, dotR, minRPhase, maxRPhase } = this.stageGeo;
     const viewDir = getNormalizedViewDir(this.state.crop.archetype);
     const rxRaw = viewDir[2];
@@ -4805,6 +4811,18 @@ export class PeriscopeStageController {
       };
     };
 
+    return { solvePoseForPointSubset, viewDir, R, U, tanHalfY, tanHalfX, shiftScreenY, dotClearPad, arcBandY };
+  }
+
+  computePhaseCameraTable() {
+    this.phaseCameraTable = [];
+    if (!this.plantRoot || !this.mixer || !this.state.crop || !this.THREE) return;
+    const phases = this.state.crop.phases || [];
+    if (!phases.length) return;
+
+    const dur = Math.max(0.1, this.state.durationSec || 6.25);
+    const { w, h, isMobile, minRPhase, maxRPhase } = this.stageGeo;
+    const { solvePoseForPointSubset, viewDir, R, U, tanHalfY, tanHalfX, shiftScreenY, dotClearPad, arcBandY } = this.createPhaseFraming();
     let hasSeedMesh = false;
     this.plantRoot.traverse((n) => {
       if (n.isMesh && /seed|grain|caryopsis/i.test(n.name || "")) hasSeedMesh = true;
