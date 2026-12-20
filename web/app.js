@@ -953,7 +953,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=soy-4c286e8a5c", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=potato-970cdafe17", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -3579,7 +3579,7 @@ export class PeriscopeStageController {
           const basalStemCollar = isStemZone
             .mul(float(1.0).sub(smoothstep(float(0.26), float(0.32), uvCoord.x)))
             .mul(float(1.0).sub(smoothstep(float(0.038), float(0.095), vBl)));
-          const stemGroundedCol = mix(rawLivingCol, vec3(0.22, 0.17, 0.10), basalStemCollar.mul(float(0.68)));
+          const stemGroundedCol = mix(rawLivingCol, vec3(0.25, 0.17, 0.145), basalStemCollar);
           const adaxialPotato = stemGroundedCol.mul(vec3(0.98, 1.03, 0.94));
           // Linear-space natural slightly paler chlorophyll underside (`ZERO` sRGB-in-linear milky-white wash!)
           const abaxialBase = stemGroundedCol.mul(vec3(1.06, 1.12, 1.01));
@@ -3599,7 +3599,7 @@ export class PeriscopeStageController {
 
           // Preserve crisp dark-umber 1st-4th order recessed veins (`texAoF` 0.54..0.84) & mottled necrotic parchment at BBCH 91-95!
           const veinRelief = smoothstep(float(0.56), float(0.86), texAoF);
-          const veinReflMod = mix(float(0.42), float(1.14), veinRelief);
+          const veinReflMod = mix(float(0.68), float(1.08), veinRelief);
           const tierNorm = clamp(rbDiff.add(float(0.09)).div(float(0.18)), float(0.0), float(1.0));
           const upperReach = smoothstep(float(0.88), float(0.995), uRipeness);
           const senBand = mix(mix(float(0.04), float(0.58), upperReach), float(1.0), tierNorm);
@@ -3632,7 +3632,7 @@ export class PeriscopeStageController {
             vec3(0.18, 0.105, 0.036),
             smoothstep(float(0.16), float(0.86), mulScore)
           );
-          leafDryBase = mix(leafDryBase, vec3(0.052, 0.026, 0.009), veinTrench.mul(float(0.86)));
+          leafDryBase = mix(leafDryBase, vec3(0.075, 0.043, 0.016), veinTrench.mul(float(0.55)));
           leafDryBase = mix(leafDryBase, vec3(0.32, 0.21, 0.075), midribSpine.mul(float(0.42)));
           const leafCol = mix(
             leafDryBase,

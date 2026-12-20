@@ -3,11 +3,11 @@
   "blender_version": "5.2.2 LTS",
   "object_count": 3,
   "triangle_count": 59904,
-  "vertex_count": 33694,
+  "vertex_count": 33774,
   "bone_count": 95,
   "material_count": 2,
   "glb_path": "assets/potato.p3d",
-  "glb_bytes": 7881760,
+  "glb_bytes": 7834772,
   "fps": 24,
   "frame_range": [
     0,
