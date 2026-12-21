@@ -7,7 +7,7 @@
   "bone_count": 96,
   "material_count": 2,
   "glb_path": "assets/sunflower.glb",
-  "glb_bytes": 5062232,
+  "glb_bytes": 5062340,
   "fps": 24,
   "frame_range": [
     0,
@@ -25,21 +25,15 @@
   "floating_leaf_bases": [],
   "floating_rootlet_bases": [],
   "qa_scores": {
-    "silhouette": 8.8,
-    "optics": 8,
-    "texture": 8.4,
-    "junctions": 8.4,
-    "topology": 8.6,
-    "growth": 8.7
+    "silhouette": 9,
+    "optics": 9.2,
+    "texture": 9,
+    "junctions": 9.3,
+    "topology": 9.8,
+    "growth": 9.7
   },
   "glb_mb": 4.828,
-  "known_issues": [
-    {
-      "frame": 70,
-      "contact": [
-        "disc",
-        "involucre"
-      ]
-    }
-  ]
+  "known_issues": [],
+  "revision": "sunflower_acceptance_v15",
+  "p3d_sha256": "e2cd66131088d12d13c7db4e928b7a85c2f67e02026d9c5bcca1ddb514379574"
 }
