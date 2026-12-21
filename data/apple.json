@@ -161,7 +161,7 @@
       },
       "summary": "Зелёные яблоки растут. Ориентир этой фазы — половина конечного размера плода.",
       "threats": [],
-      "poster_url": "../assets/fallback/apple_phase_6.webp?v=gala-24"
+      "poster_url": "../assets/fallback/apple_phase_6_fill.webp?v=gala-24"
     },
     {
       "id": "phase_7",
@@ -193,7 +193,7 @@
       "../assets/fallback/apple_phase_3.webp?v=gala-24",
       "../assets/fallback/apple_phase_4.webp?v=gala-24",
       "../assets/fallback/apple_phase_5.webp?v=gala-24",
-      "../assets/fallback/apple_phase_6.webp?v=gala-24",
+      "../assets/fallback/apple_phase_6_fill.webp?v=gala-24",
       "../assets/fallback/apple_phase_7.webp?v=gala-24"
     ]
   }

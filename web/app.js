@@ -4301,6 +4301,14 @@ export class PeriscopeStageController {
         }
       }));
     }
+    // The viewer selects the nearest phase. Fade inside BBCH 75 only
+    // (frames 108..135, between the 96, 120 and 150 keyframes).
+    let appleFill;
+    if (cropId === "apple") {
+      const { smoothstep, float } = this.TSL;
+      const frame = this.tslUniforms.uRipeness.mul(crop.total_frames);
+      appleFill = smoothstep(108, 117, frame).mul(float(1).sub(smoothstep(123, 135, frame)));
+    }
     if (unripeMap) {
       unripeMap.colorSpace = THREE.SRGBColorSpace;
       this.plantTextures.add(unripeMap);
@@ -4379,7 +4387,7 @@ export class PeriscopeStageController {
 
             if (cropId === "apple" && srcMat.name === "atlas" && srcMat.map && srcMat.normalMap) {
               if (upgradedMaterials.has(srcMat)) return upgradedMaterials.get(srcMat);
-              const { uv, texture, normalMap, vec2, vec4, float, smoothstep, mix } = this.TSL;
+              const { uv, texture, normalMap, vec2, vec3, vec4, float, smoothstep, mix } = this.TSL;
               const physical = srcMat.isMeshPhysicalMaterial;
               const atlas = physical ? new THREE.MeshPhysicalNodeMaterial() : new THREE.MeshStandardNodeMaterial();
               const source = physical ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
@@ -4393,9 +4401,21 @@ export class PeriscopeStageController {
               const soft = texture(srcMat.map, st).bias(1.35);
               const contrast = detail.mul(mix(0.38, 0.48, wood));
               atlas.forceSinglePass = true;
-              atlas.colorNode = vec4(color.rgb.add(color.rgb.sub(soft.rgb).mul(contrast)).clamp(0, 1), color.a);
+              const original = color.rgb.add(color.rgb.sub(soft.rgb).mul(contrast)).clamp(0, 1);
+              // Only leaf blades occupy the top 65% of the atlas. Keep the
+              // central vein and soften the yellow mottling on either side.
+              const blade = appleFill.mul(wood.oneMinus());
+              const cross = st.x.sub(0.5).mul(2);
+              const midrib = smoothstep(0.002, 0.024, cross.abs()).oneMinus();
+              const lamina = mix(vec3(0.035, 0.098, 0.014), color.rgb, 0.56)
+                .mul(vec3(0.55, 0.78, 0.68)).mul(midrib.mul(0.26).add(0.92));
+              atlas.colorNode = vec4(mix(original, lamina, blade), color.a);
               const strength = float(1).add(detail.mul(mix(0.55, 0.8, wood)));
-              atlas.normalNode = normalMap(texture(srcMat.normalMap, st).bias(bias), vec2(srcMat.normalScale).mul(strength));
+              const relief = texture(srcMat.normalMap, st).bias(bias);
+              // Bend the shading normal across the midrib without moving attachments.
+              const fold = cross.mul(0.14).add(cross.mul(15).atan().mul(0.035));
+              const folded = relief.xyz.add(vec3(fold.mul(blade), 0, 0));
+              atlas.normalNode = normalMap(folded, vec2(srcMat.normalScale).mul(mix(strength, 1.08, blade)));
               upgradedMaterials.set(srcMat, atlas);
               this.plantMaterials.add(atlas);
               this.disposableMaterials.add(atlas);
@@ -4403,13 +4423,26 @@ export class PeriscopeStageController {
             }
             const appleFruit = cropId === "apple" && srcMat.name === "gala";
             if (appleFruit && unripeMap && srcMat.map) {
-              const { texture, mix, smoothstep } = this.TSL;
+              const { texture, uv, vec3, vec4, mix, smoothstep } = this.TSL;
               const fruit = new THREE.MeshStandardNodeMaterial();
-              fruit.colorNode = mix(texture(unripeMap), texture(srcMat.map),
+              const green = texture(unripeMap);
+              const original = mix(green, texture(srcMat.map),
                 smoothstep(117 / 150, 1, this.tslUniforms.uRipeness));
+              // The blue channel separates pale lenticels from the green base.
+              const pores = smoothstep(0.061, 0.19, texture(unripeMap, uv()).bias(-1.25).b);
+              const skin = mix(vec3(0.19, 0.35, 0.034), green.rgb, 0.48)
+                .mul(vec3(0.67, 0.85, 0.65)).add(vec3(0.4, 0.31, 0.12).mul(pores));
+              // UV poles coincide with the dried calyx and the stem insert.
+              const pole = uv().y.min(uv().y.oneMinus());
+              const basin = smoothstep(0.012, 0.112, pole).mul(0.76).add(0.24);
+              fruit.colorNode = mix(original, vec4(skin.mul(basin), green.a), appleFill);
               fruit.normalMap = srcMat.normalMap;
               fruit.roughnessMap = srcMat.roughnessMap;
               fruit.roughness = 0.95;
+              if (srcMat.roughnessMap) {
+                const rough = texture(srcMat.roughnessMap).g;
+                fruit.roughnessNode = rough.mul(mix(0.95, pores.mul(0.16).add(0.73), appleFill));
+              }
               fruit.aoMap = srcMat.aoMap;
               this.plantMaterials.add(fruit);
               this.disposableMaterials.add(fruit);
