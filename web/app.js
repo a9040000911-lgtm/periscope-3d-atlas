@@ -953,7 +953,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=potato-970cdafe17", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=potato-5e77180582", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -3575,11 +3575,7 @@ export class PeriscopeStageController {
           const rawLivingCol = texRgb.mul(mix(vec3(1.0), vColAttr, float(0.24)));
           const isLamina = smoothstep(float(0.23), float(0.28), vBl);
           const isStemZone = float(1.0).sub(smoothstep(float(0.21), float(0.26), vBl));
-          // Smooth suberized basal stem collar (`vBl < 0.085` on stem strip) avoids abrupt beige-to-green cuff step
-          const basalStemCollar = isStemZone
-            .mul(float(1.0).sub(smoothstep(float(0.26), float(0.32), uvCoord.x)))
-            .mul(float(1.0).sub(smoothstep(float(0.038), float(0.095), vBl)));
-          const stemGroundedCol = mix(rawLivingCol, vec3(0.25, 0.17, 0.145), basalStemCollar);
+          const stemGroundedCol = rawLivingCol;
           const adaxialPotato = stemGroundedCol.mul(vec3(0.98, 1.03, 0.94));
           // Linear-space natural slightly paler chlorophyll underside (`ZERO` sRGB-in-linear milky-white wash!)
           const abaxialBase = stemGroundedCol.mul(vec3(1.06, 1.12, 1.01));

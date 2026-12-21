@@ -51,8 +51,8 @@
       "name": "Картофель",
       "latin": "Solanum tuberosum 'Gala'",
       "archetype": "tuber_crop",
-      "passport_url": "../data/potato.json?v=potato-970cdafe17",
-      "stats_url": "../assets/potato_stats.json?v=potato-970cdafe17",
+      "passport_url": "../data/potato.json?v=potato-5e77180582",
+      "stats_url": "../assets/potato_stats.json?v=potato-5e77180582",
       "ready": true
     },
     {
