@@ -4431,7 +4431,7 @@ export class PeriscopeStageController {
               // The blue channel separates pale lenticels from the green base.
               const pores = smoothstep(0.061, 0.19, texture(unripeMap, uv()).bias(-1.25).b);
               const skin = mix(vec3(0.19, 0.35, 0.034), green.rgb, 0.48)
-                .mul(vec3(0.67, 0.85, 0.65)).add(vec3(0.4, 0.31, 0.12).mul(pores));
+                .mul(vec3(0.47, 0.81, 0.36)).add(vec3(0.4, 0.31, 0.12).mul(pores));
               // UV poles coincide with the dried calyx and the stem insert.
               const pole = uv().y.min(uv().y.oneMinus());
               const basin = smoothstep(0.012, 0.112, pole).mul(0.76).add(0.24);
