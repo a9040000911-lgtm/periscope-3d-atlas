@@ -953,7 +953,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=seed-v2", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=seed-v3", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -4198,10 +4198,11 @@ export class PeriscopeStageController {
             }
             const plainBuf = await decryptProtectedP3dStream(encArrayBuf, modelUrl);
             const baseDir = modelUrl.slice(0, modelUrl.lastIndexOf("/") + 1);
-            const parsedGltf = await loader.parseAsync(plainBuf, baseDir);
-            // GLTFLoader.GLTFBinaryExtension already copied BIN via data.slice(), so zero 100% of plainBuf safely
-            new Uint8Array(plainBuf).fill(0);
-            return parsedGltf;
+            try {
+              return await loader.parseAsync(plainBuf, baseDir);
+            } finally {
+              new Uint8Array(plainBuf).fill(0);
+            }
           }
           return await loader.loadAsync(modelUrl, (xhr) => {
             const total = xhr.total || expectedGlbBytes;
@@ -4231,9 +4232,10 @@ export class PeriscopeStageController {
       loadGlbWithRetry(),
       crop.unripe_url ? loadLinearMap(crop.unripe_url) : null,
     ]);
-    // Reuse the original leaf and flower texels. Only bark is stored separately.
-    const patch = gltf.parser.json.asset.extras?.barkPatch;
-    if (cropId === "apple" && patch) {
+    // Apply the lossless crop-specific tiles to the original WebP atlas.
+    const extras = gltf.parser.json.asset.extras;
+    const patch = cropId === "apple" ? extras?.barkPatch : cropId === "rapeseed" ? extras?.seedPatch : null;
+    if (patch) {
       const atlas = await gltf.parser.getDependency("material", 0);
       const channels = [[atlas.normalMap], [atlas.roughnessMap, atlas.aoMap, atlas.metalnessMap], [atlas.map]];
       await Promise.all(patch.views.map(async (view, i) => {
@@ -4246,7 +4248,7 @@ export class PeriscopeStageController {
           canvas.height = base.height;
           const ctx = canvas.getContext("2d", {alpha:false});
           ctx.drawImage(base, 0, 0);
-          ctx.drawImage(tile, 0, patch.top);
+          ctx.drawImage(tile, patch.left ?? 0, patch.top);
           for (const texture of new Set(channels[i])) {
             if (!texture) continue;
             texture.image = canvas;
