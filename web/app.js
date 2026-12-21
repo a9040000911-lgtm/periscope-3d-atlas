@@ -610,6 +610,7 @@ export class PeriscopeStageController {
       this.topbarEl.dataset.hideTopbar = "true";
     }
 
+    this.backdropEl = q("field-backdrop", "field-backdrop") || this.appEl;
     this.stageContainer = q("stage-container", "stage-container");
     this.canvas = q("viewport-canvas", "viewport-canvas");
     this.fallbackImg = q("stage-fallback-img", "stage-fallback-img");
@@ -1777,7 +1778,7 @@ export class PeriscopeStageController {
       });
     }
 
-    this.updateFallbackPosterForPhase(clamped);
+    if (!this.useMobile || !this.canvas?.classList.contains("is-ready")) this.updateFallbackPosterForPhase(clamped);
     if (phase.poster_profile && !this.phaseCameraTable?.[clamped]) {
       this.computeStageGeometry();
       this.updateBackdropSoilHorizon();
@@ -1885,7 +1886,9 @@ export class PeriscopeStageController {
       const val = v0 + (v1 - v0) * alpha;
       const dec = Number(def.decimals ?? 0);
       const formatted = dec > 0 ? val.toFixed(dec) : String(Math.round(val));
-      if (this.metricValEls[k]) this.metricValEls[k].textContent = `${formatted}${def.unit || ""}`;
+      const el = this.metricValEls[k];
+      const text = formatted + (def.unit || "");
+      if (el && el.textContent !== text) el.textContent = text;
     }
   }
 
@@ -2236,8 +2239,8 @@ export class PeriscopeStageController {
       if (Math.abs(112 - this.lastSoilPctY) > 0.15) {
         this.lastSoilPctX = 50;
         this.lastSoilPctY = 112;
-        this.appEl.style.setProperty("--plant-center-x", "50.0%");
-        this.appEl.style.setProperty("--soil-line-y", "112.0%");
+        this.backdropEl.style.setProperty("--plant-center-x", "50.0%");
+        this.backdropEl.style.setProperty("--soil-line-y", "112.0%");
       }
       return;
     }
@@ -2272,8 +2275,8 @@ export class PeriscopeStageController {
       this.lastSoilPx = soilPx;
       this.lastSoilPctX = pctX;
       this.lastSoilPctY = pctY;
-      this.appEl.style.setProperty("--plant-center-x", `${pctX.toFixed(1)}%`);
-      this.appEl.style.setProperty("--soil-line-y", soilPx === null ? `${pctY.toFixed(1)}%` : `${soilPx}px`);
+      this.backdropEl.style.setProperty("--plant-center-x", `${pctX.toFixed(1)}%`);
+      this.backdropEl.style.setProperty("--soil-line-y", soilPx === null ? `${pctY.toFixed(1)}%` : `${soilPx}px`);
     }
   }
 
@@ -5050,6 +5053,7 @@ export class PeriscopeStageController {
   }
 
   computePhaseCameraTable() {
+    this.railCache = null;
     this.phaseCameraTable = [];
     if (!this.plantRoot || !this.mixer || !this.state.crop || !this.THREE) return;
     const phases = this.state.crop.phases || [];
@@ -5270,9 +5274,14 @@ export class PeriscopeStageController {
     const span = k => phases[k + 1].time_sec - phases[k].time_sec;
     const h = span(i);
     const t = Math.min(1, Math.max(0, (time - phases[i].time_sec) / h));
-    const poses = [];
+    const { currentUserZoom: zoom, currentPanX: x, currentPanY: y } = this.state;
+    const cache = this.railCache;
+    if (!cache || cache.table !== this.phaseCameraTable || cache.zoom !== zoom || cache.x !== x || cache.y !== y) {
+      this.railCache = { table: this.phaseCameraTable, zoom, x, y, poses: [] };
+    }
+    const poses = this.railCache.poses;
     for (let k = Math.max(0, i - 1); k <= Math.min(last, i + 2); k++) {
-      poses[k] = this.computeZoomedPoseFromFrame(this.phaseCameraTable[k], k, "overview",
+      poses[k] ??= this.computeZoomedPoseFromFrame(this.phaseCameraTable[k], k, "overview",
         this.state.currentUserZoom || 1, this.state.currentPanX || 0, this.state.currentPanY || 0);
     }
     const interpolate = value => {
@@ -5626,8 +5635,8 @@ export class PeriscopeStageController {
           if (this.mobileSlowFrames >= 16) {
             const ratio = this.renderer.getPixelRatio();
             if (ratio > 0.9) {
+              // The canvas target resizes its buffer. CSS bounds and camera framing are unchanged.
               this.renderer.setPixelRatio(Math.max(0.9, ratio - 0.2));
-              this.handleResize(true);
             }
             this.mobileSlowFrames = 0;
           }
@@ -5868,7 +5877,10 @@ export class PeriscopeStageController {
       this.mixer.update(0);
 
       this.updateMaturationMaterials(progress);
-      this.updateLiveMetrics(this.state.currentTime);
+      if (!this.useMobile || !this.state.autoPlaying || elapsedSec >= (this.nextMetricTime || 0)) {
+        this.updateLiveMetrics(this.state.currentTime);
+        this.nextMetricTime = elapsedSec + 0.1;
+      }
       this.updateReticleArcProgress(progress);
 
       if (this.options.debug && this.state.crop && this.readoutFrame) {
@@ -5977,7 +5989,11 @@ export class PeriscopeStageController {
       }
     }
 
-    this.updateBackdropSoilHorizon();
+    // The background already interpolates movement with CSS transitions.
+    if (!this.useMobile || !this.state.autoPlaying || elapsedSec >= (this.nextHorizonTime || 0)) {
+      this.updateBackdropSoilHorizon();
+      this.nextHorizonTime = elapsedSec + 1 / 20;
+    }
     if (this.state.crop?.crop_id === "apple") {
       const shadows = this.renderer.shadowMap.enabled;
       this.renderer.shadowMap.enabled = false;
