@@ -953,7 +953,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=sun-apex-7311cd04e3", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=seed-v2", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -4600,20 +4600,7 @@ export class PeriscopeStageController {
             geo.setAttribute(name, attr);
           }
         }
-        // Orient the seam toward the overview lens. Both valves keep their baked hinge motion.
-        const rotations = ["L", "R"].map(side => track("DEF_growth_seed_" + side + ".quaternion"));
-        const aligned = rotations.every(r => r?.values.length === 600);
-        const [viewX, , viewZ] = getNormalizedViewDir(this.state.crop.archetype);
-        const yaw = aligned ? Math.atan2(viewX, viewZ) : 0;
-        const turn = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
-        const q = new THREE.Quaternion();
-        if (aligned) {
-          for (const r of rotations) {
-            for (let k = 0; k < r.values.length; k += 4) {
-              q.fromArray(r.values, k).premultiply(turn).normalize().toArray(r.values, k);
-            }
-          }
-        }
+        // Keep the seed in its authored orientation throughout germination.
         // The coat splits underground and is shed before the BBCH 09 key.
         // Clone the shared glTF scale accessor before editing either valve.
         const coats = ["L", "R"].map(side => track("DEF_growth_seed_" + side + ".scale"));
@@ -4636,9 +4623,9 @@ export class PeriscopeStageController {
           const reach = hinge + opening * (radius + gap) + shed * 0.002;
           left.values[i + 1] -= shed * 0.003;
           right.values[i + 1] -= shed * 0.004;
-          left.values[i] = reach * Math.cos(yaw);
+          left.values[i] = reach;
           right.values[i] = -left.values[i];
-          left.values[i + 2] = -reach * Math.sin(yaw);
+          left.values[i + 2] = 0;
           right.values[i + 2] = -left.values[i + 2];
         }
       }
@@ -5014,7 +5001,7 @@ export class PeriscopeStageController {
       // Stage 1 (idx === 0: seed / grain / achene) uses a compact isotropic 20% screen fill so seeds look naturally small
       // inside the inner reticle circle rather than giant boulders, ramping cleanly into legible sprout emergence (idx === 1: 74%).
       const isTuberCrop = this.state.crop?.archetype === "tuber_crop";
-      const stageOverviewFill = this.state.crop.crop_id === "soy" ? (idx === 0 ? 0.40 : idx === 1 ? 0.72 : idx === 2 ? 0.80 : 0.87) : this.state.crop.crop_id === "apple" ? (isMobile ? 0.90 : 0.76) : idx === 0 ? (isTuberCrop ? 0.46 : 0.20) : idx === 1 ? 0.74 : 1.0;
+      const stageOverviewFill = this.state.crop.crop_id === "soy" ? (idx === 0 ? 0.40 : idx === 1 ? 0.72 : idx === 2 ? 0.80 : 0.87) : this.state.crop.crop_id === "apple" ? (isMobile ? 0.90 : 0.76) : idx === 0 ? (isTuberCrop ? 0.46 : this.state.crop.crop_id === "rapeseed" ? 0.42 : 0.20) : idx === 1 ? 0.74 : 1.0;
       const isSeedStage = idx === 0 && this.state.crop.crop_id !== "apple";
       const overviewSolved = solvePoseForPointSubset(sampledPts, stageOverviewFill, isSeedStage);
       const { cxC, cyC, czC, finalTgtCamY, dist, minX, maxX, center: worldCenter } = overviewSolved;
