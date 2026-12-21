@@ -4,7 +4,7 @@
   "latin": "Brassica napus",
   "archetype": "broadleaf_oilseed",
   "self_contained_pbr": true,
-  "model_url": "../assets/rapeseed.p3d?v=p3d-738dd7f737",
+  "model_url": "../assets/rapeseed.p3d?v=rig-afe64e07e364",
   "fps": 24,
   "total_frames": 150,
   "duration_sec": 6.25,

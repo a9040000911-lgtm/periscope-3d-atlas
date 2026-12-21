@@ -6,7 +6,7 @@
   "hide_subsoil": true,
   "self_contained_pbr": true,
   "meshopt_compressed": false,
-  "model_url": "../assets/apple.p3d?v=gala-24",
+  "model_url": "../assets/apple.p3d?v=rig-d77c3ca7e375",
   "unripe_url": "../assets/fallback/apple_green.webp",
   "fps": 24,
   "total_frames": 150,

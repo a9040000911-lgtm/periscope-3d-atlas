@@ -4,7 +4,7 @@
   "latin": "Solanum tuberosum 'Gala'",
   "archetype": "tuber_crop",
   "self_contained_pbr": true,
-  "model_url": "../assets/potato.p3d?v=potato-5e77180582",
+  "model_url": "../assets/potato.p3d?v=rig-8c18a3015ef2",
   "fps": 24,
   "total_frames": 150,
   "duration_sec": 6.25,

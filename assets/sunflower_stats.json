@@ -7,7 +7,7 @@
   "bone_count": 96,
   "material_count": 2,
   "glb_path": "assets/sunflower.glb",
-  "glb_bytes": 5183304,
+  "glb_bytes": 5183260,
   "fps": 24,
   "frame_range": [
     0,
@@ -35,5 +35,5 @@
   "glb_mb": 4.943,
   "known_issues": [],
   "revision": "sunflower_acceptance_v17",
-  "p3d_sha256": "7311cd04e3de0ddb4056c79621e28b0c3286da68a67f4e1261ca07d954054cd8"
+  "p3d_sha256": "524048e32acc1eb4f18bba4b0c4b28b46649f9d5235e2a25a332b86a877fad19"
 }

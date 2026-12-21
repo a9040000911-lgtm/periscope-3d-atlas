@@ -4,7 +4,7 @@
   "latin": "Glycine max",
   "archetype": "broadleaf_oilseed",
   "self_contained_pbr": true,
-  "model_url": "../assets/soy.p3d?v=soy-4c286e8a5c",
+  "model_url": "../assets/soy.p3d?v=rig-3817a086b3dc",
   "fps": 24,
   "total_frames": 150,
   "duration_sec": 6.25,

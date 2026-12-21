@@ -4,7 +4,7 @@
   "latin": "Beta vulgaris subsp. vulgaris",
   "archetype": "root_crop",
   "self_contained_pbr": true,
-  "model_url": "../assets/sugar_beet.p3d?v=p3d-22f82a1afc",
+  "model_url": "../assets/sugar_beet.p3d?v=rig-cd105e414439",
   "fps": 24,
   "total_frames": 150,
   "duration_sec": 6.25,

@@ -7,8 +7,8 @@
   "bone_count": 92,
   "material_count": 2,
   "glb_path": "assets/sugar_beet.p3d",
-  "glb_bytes": 7243860,
-  "glb_sha256": "A0DB3453CF7B1803D5BB56538A7D98B32711809FF77B51135245E03BE2F0BDF4",
+  "glb_bytes": 7243220,
+  "glb_sha256": "A3EC95DC10AE0CA9DF596CB87203FCBFF7B7D5B6DAE35C4AE9128265AB30EBDF",
   "fps": 24,
   "frame_range": [
     0,

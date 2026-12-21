@@ -6,8 +6,8 @@
       "name": "Озимая пшеница",
       "latin": "Triticum aestivum",
       "archetype": "cereal_grass",
-      "passport_url": "../data/winter_wheat.json?v=p3d-22f82a1afc",
-      "stats_url": "../assets/winter_wheat_stats.json?v=p3d-22f82a1afc",
+      "passport_url": "../data/winter_wheat.json?v=rig-5ecbd3277248",
+      "stats_url": "../assets/winter_wheat_stats.json?v=rig-5ecbd3277248",
       "ready": true
     },
     {
@@ -15,8 +15,8 @@
       "name": "Сахарная свекла",
       "latin": "Beta vulgaris subsp. vulgaris",
       "archetype": "root_crop",
-      "passport_url": "../data/sugar_beet.json?v=p3d-22f82a1afc",
-      "stats_url": "../assets/export_stats.json?v=p3d-22f82a1afc",
+      "passport_url": "../data/sugar_beet.json?v=rig-cd105e414439",
+      "stats_url": "../assets/export_stats.json?v=rig-cd105e414439",
       "ready": true
     },
     {
@@ -24,8 +24,8 @@
       "name": "Подсолнечник",
       "latin": "Helianthus annuus",
       "archetype": "broadleaf_oilseed",
-      "passport_url": "../data/sunflower.json?v=sun-apex-7311cd04e3",
-      "stats_url": "../assets/sunflower_stats.json?v=sun-apex-7311cd04e3",
+      "passport_url": "../data/sunflower.json?v=rig-524048e32acc",
+      "stats_url": "../assets/sunflower_stats.json?v=rig-524048e32acc",
       "ready": true
     },
     {
@@ -33,8 +33,8 @@
       "name": "Рапс",
       "latin": "Brassica napus",
       "archetype": "broadleaf_oilseed",
-      "passport_url": "../data/rapeseed.json?v=soil-d22f6253",
-      "stats_url": "../assets/rapeseed_stats.json?v=p3d-738dd7f737",
+      "passport_url": "../data/rapeseed.json?v=rig-afe64e07e364",
+      "stats_url": "../assets/rapeseed_stats.json?v=rig-afe64e07e364",
       "ready": true
     },
     {
@@ -42,8 +42,8 @@
       "name": "Соя",
       "latin": "Glycine max",
       "archetype": "broadleaf_oilseed",
-      "passport_url": "../data/soy.json?v=soy-4c286e8a5c",
-      "stats_url": "../assets/soy_stats.json?v=soy-4c286e8a5c",
+      "passport_url": "../data/soy.json?v=rig-3817a086b3dc",
+      "stats_url": "../assets/soy_stats.json?v=rig-3817a086b3dc",
       "ready": true
     },
     {
@@ -51,8 +51,8 @@
       "name": "Картофель",
       "latin": "Solanum tuberosum 'Gala'",
       "archetype": "tuber_crop",
-      "passport_url": "../data/potato.json?v=potato-5e77180582",
-      "stats_url": "../assets/potato_stats.json?v=potato-5e77180582",
+      "passport_url": "../data/potato.json?v=rig-8c18a3015ef2",
+      "stats_url": "../assets/potato_stats.json?v=rig-8c18a3015ef2",
       "ready": true
     },
     {
@@ -60,8 +60,8 @@
       "name": "Яблоня",
       "latin": "Malus domestica 'Gala'",
       "archetype": "fleshy_fruit",
-      "passport_url": "../data/apple.json?v=gala-24",
-      "stats_url": "../assets/apple_stats.json?v=gala-24",
+      "passport_url": "../data/apple.json?v=rig-d77c3ca7e375",
+      "stats_url": "../assets/apple_stats.json?v=rig-d77c3ca7e375",
       "ready": true
     }
   ]
