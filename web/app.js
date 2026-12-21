@@ -3611,7 +3611,31 @@ export class PeriscopeStageController {
           const rawLivingCol = texRgb.mul(mix(vec3(1.0), vColAttr, float(0.24)));
           const isLamina = smoothstep(float(0.23), float(0.28), vBl);
           const isStemZone = float(1.0).sub(smoothstep(float(0.21), float(0.26), vBl));
-          const stemGroundedCol = rawLivingCol;
+          // Main shoots occupy U .04-.26 in the lower atlas strip. Leave the
+          // sprout collar and the separate petiole and leaflet islands intact.
+          const shoot = isStemZone.mul(smoothstep(0.27, 0.32, uvCoord.x).oneMinus())
+            .mul(smoothstep(0.044, 0.064, vBl));
+          const fresh = shoot.mul(lateSen.oneMinus());
+          // Wrap the lengthwise grain around the UV seam. The rest position
+          // only modulates the broad pigment patches between individual shoots.
+          const angle = uvCoord.x.sub(0.04).mul(2 * Math.PI / 0.22);
+          const axis = vec3(cos(angle), sin(angle), vBl);
+          const pigment = TSL.mx_noise_float(TSL.positionGeometry.mul(vec3(160, 47, 160)));
+          const fibre = TSL.mx_noise_float(axis.mul(vec3(5, 5, 94)));
+          const grain = TSL.mx_noise_float(axis.mul(vec3(16, 16, 760)));
+          const stipple = smoothstep(0.44, 0.75, grain);
+          const lightSide = smoothstep(-0.7, 0.7, pigment.add(fibre.mul(0.42)));
+          const green = mix(vec3(0.026, 0.074, 0.012), vec3(0.126, 0.211, 0.035), lightSide);
+          const epidermis = mix(rawLivingCol, green, 0.42)
+            .mul(fibre.mul(0.24).add(grain.mul(0.105)).add(1))
+            .add(vec3(0.046, 0.041, 0.016).mul(stipple));
+          const stemGroundedCol = mix(rawLivingCol, epidermis, fresh);
+          if (srcMat.normalMap) {
+            const normalTexel = texture(srcMat.normalMap, uvCoord).xyz;
+            const slope = TSL.vec2(fibre.mul(0.064).add(grain.mul(0.025)), grain.mul(0.018));
+            const skinNormal = normalTexel.add(vec3(slope.mul(fresh), 0));
+            nodeMat.normalNode = TSL.normalMap(skinNormal, TSL.vec2(nodeMat.normalScale));
+          }
           const adaxialPotato = stemGroundedCol.mul(vec3(0.98, 1.03, 0.94));
           // Linear-space natural slightly paler chlorophyll underside (`ZERO` sRGB-in-linear milky-white wash!)
           const abaxialBase = stemGroundedCol.mul(vec3(1.06, 1.12, 1.01));
@@ -4722,17 +4746,33 @@ export class PeriscopeStageController {
       action.time = this.state.targetTime;
       return action;
     });
-    this.windActions = (cropId === "apple" ? [] : windClips).map((clip) => {
+    // The upper wind pivot sits at adult height, well above the young shoot.
+    // Keep it quiet until elongation. All joints retain their authored rotations.
+    let activeWind = cropId === "apple" ? [] : windClips;
+    if (cropId === "potato") {
+      activeWind = windClips.flatMap(clip => {
+        const groups = { base: [], upper: [], leaf: [] };
+        for (const track of clip.tracks) {
+          const part = track.name.includes("wind_leaf_") ? "leaf" :
+            track.name.includes("_upper.") ? "upper" : "base";
+          groups[part].push(track);
+        }
+        return Object.entries(groups).filter(([, tracks]) => tracks.length)
+          .map(([part, tracks]) => new THREE.AnimationClip(part, clip.duration, tracks));
+      });
+    }
+    this.windActions = activeWind.map((clip) => {
       const action = this.mixer.clipAction(clip);
       action.setLoop(THREE.LoopRepeat, Infinity);
       action.enabled = true;
-      action.setEffectiveWeight(0.85);
+      action.setEffectiveWeight(cropId === "potato" ? 0 : 0.85);
       action.play();
       action.paused = false;
       action.time = 0;
       return action;
     });
     this.actions = this.growthActions;
+    if (cropId === "potato") this.preparePotatoShoots();
     this.state.currentTime = this.state.targetTime;
     this.mixer.update(0);
 
@@ -5609,6 +5649,99 @@ export class PeriscopeStageController {
     return bestIdx;
   }
 
+  // At emergence the mature stem is compressed lengthwise by the growth rig.
+  // Relax its centreline in the sampled pose, translating entire leaf assemblies
+  // with their attachment rings. Both ends and the root collar stay fixed.
+  preparePotatoShoots() {
+    const { THREE, TSL } = this;
+    let mesh;
+    this.plantRoot.traverse(obj => {
+      if (obj.isSkinnedMesh && obj.material?.name === "Mat_Potato_Foliage") mesh = obj;
+    });
+    if (!mesh || !this.growthActions.length) return;
+    const { uv, skinIndex } = mesh.geometry.attributes;
+    const times = this.growthActions.map(action => action.time);
+    for (const action of this.growthActions) action.time = 36 / 24;
+    this.mixer.update(0);
+    this.plantRoot.updateMatrixWorld(true);
+    const stems = new Map(), leaves = new Map();
+    const offsets = new THREE.BufferAttribute(new Float32Array(uv.count * 3), 3);
+    const joints = mesh.skeleton.bones.map(bone => {
+      const stem = /^DEF_growth_stem_(\d+)_/.exec(bone.name);
+      const leaf = /^DEF_(?:wind|growth)_leaf_(\d+)/.exec(bone.name);
+      if (stem) {
+        if (!stems.has(+stem[1])) stems.set(+stem[1], new Map());
+        return { rings: stems.get(+stem[1]) };
+      }
+      if (leaf) {
+        const id = +leaf[1];
+        if (!leaves.has(id)) leaves.set(id, { indices: [], stem: id % 4 });
+        const group = leaves.get(id);
+        if (bone.name.startsWith("DEF_growth_")) group.anchor = mesh.worldToLocal(bone.getWorldPosition(new THREE.Vector3()));
+        return { group };
+      }
+    });
+    for (let i = 0; i < uv.count; i++) {
+      const joint = joints[skinIndex.getX(i)];
+      if (joint?.group) joint.group.indices.push(i);
+      if (!joint?.rings) continue;
+      const v = Math.round((1 - uv.getY(i)) * 100000);
+      if (v < 9080 || v > 21001) continue;
+      if (!joint.rings.has(v)) joint.rings.set(v, { centre: new THREE.Vector3(), indices: [] });
+      const ring = joint.rings.get(v);
+      ring.indices.push(i);
+      // Exclude the repeated vertex on the UV seam from the mean.
+      if (uv.getX(i) < 0.259) ring.centre.add(mesh.getVertexPosition(i, new THREE.Vector3()));
+    }
+    for (const [id, rings] of stems) {
+      const rows = [...rings.values()].filter(r => r.indices.length === 10);
+      if (rows.length < 5) continue;
+      for (const r of rows) r.centre.divideScalar(9);
+      rows.sort((a,b) => a.centre.y - b.centre.y);
+      const first = rows[0].centre, tip = rows[rows.length - 1].centre;
+      for (const r of rows) {
+        const t = (r.centre.y - first.y) / (tip.y - first.y);
+        const line = first.clone().lerp(tip, t * t * (3 - 2 * t));
+        r.shift = line.sub(r.centre).multiplyScalar(0.66 * THREE.MathUtils.smoothstep(t, 0, 0.22));
+        for (const i of r.indices) offsets.setXYZ(i, r.shift.x, 0, r.shift.z);
+      }
+      for (const leaf of leaves.values()) {
+        if (leaf.stem !== id || !leaf.anchor) continue;
+        const closest = rows.reduce((a,b) => Math.abs(a.centre.y - leaf.anchor.y) < Math.abs(b.centre.y - leaf.anchor.y) ? a : b);
+        for (const i of leaf.indices) offsets.setXYZ(i, closest.shift.x, 0, closest.shift.z);
+      }
+    }
+    this.growthActions.forEach((action, i) => { action.time = times[i]; });
+    this.mixer.update(0);
+    this.plantRoot.updateMatrixWorld(true);
+    mesh.geometry.setAttribute("shootOffset", offsets);
+    const frame = this.tslUniforms.uRipeness.mul(150);
+    const emergence = TSL.smoothstep(25, 36, frame).mul(TSL.smoothstep(36, 55, frame).oneMinus());
+    mesh.material.positionNode = TSL.positionLocal.add(TSL.attribute("shootOffset", "vec3").mul(emergence));
+  }
+
+  updatePotatoWind(progress) {
+    const { smoothstep } = this.THREE.MathUtils;
+    const exposed = smoothstep(progress, 0.12, 0.26);
+    const tall = smoothstep(progress, 0.29, 0.69);
+    const green = 1 - 0.65 * smoothstep(progress, 0.86, 1);
+    for (const action of this.windActions) {
+      const clip = action.getClip();
+      const leaf = clip.name === "leaf";
+      const upper = clip.name === "upper";
+      // Short gusts arrive at the leaflets first. A shared clock keeps the
+      // stem sections in phase, with less travel at their anchored bases.
+      const t = this.livingMotionTime - (leaf ? 0 : upper ? 0.07 : 0.12);
+      const gust = smoothstep(Math.sin(2.47 * t) + 0.57 * Math.sin(4.09 * t + 0.8), 0.12, 1.52);
+      const force = (0.18 + 0.82 * gust) * exposed * green;
+      const response = leaf ? 0.84 : upper ? 0.39 * tall : 0.40 - 0.10 * tall;
+      const flutter = leaf ? 0.09 * Math.sin(13.1 * t) + 0.05 * Math.sin(21.3 * t) : 0;
+      action.setEffectiveWeight(force * response * (1 + flutter));
+      const phase = t * (leaf ? 2.45 : 1.85) + 0.11 * Math.sin(3.1 * t);
+      action.time = this.THREE.MathUtils.euclideanModulo(phase, clip.duration);
+    }
+  }
+
   renderSingleFrame(dt, elapsedSec, wallDt = dt) {
     if (!this.renderer || !this.scene || !this.camera) return;
 
@@ -5670,7 +5803,9 @@ export class PeriscopeStageController {
       }
 
       progress = Math.max(0, Math.min(1, this.state.currentTime / Math.max(0.1, this.state.durationSec)));
-      if (this.windActions.length > 0 && progress > 0.02) {
+      if (this.state.crop.crop_id === "potato") {
+        this.updatePotatoWind(progress);
+      } else if (this.windActions.length > 0 && progress > 0.02) {
         const windAmp = (this.state.crop.crop_id === "soy" ? 0.85 * Math.min(1, Math.max(0, (progress - 0.13) / 0.21)) : 0.85) * Math.min(1.0, Math.max(0.0, (progress - 0.05) / 0.16));
         for (const wAct of this.windActions) {
           const wDur = Math.max(0.1, wAct.getClip().duration || 3.75);
