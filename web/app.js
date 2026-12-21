@@ -4849,7 +4849,12 @@ export class PeriscopeStageController {
       return;
     }
 
-    this.renderer.render(this.scene, this.camera);
+    this.drawPlantScene();
+    if (this.useMobile && this.renderTier === "webgl2") {
+      // compileAsync does not cover every first-draw driver operation.
+      await this.waitForFirstDraw(loadNonce);
+      if (this.destroyed || this.cropLoadNonce !== loadNonce || !this.renderer || this.renderTier === "fallback-2d") return;
+    }
     this.framesRendered += 1;
     this.watchdogFrames = 0;
     this.watchdogElapsedSec = 0;
@@ -5801,6 +5806,55 @@ export class PeriscopeStageController {
     }
   }
 
+  async waitForFirstDraw(nonce) {
+    const gl = this.renderer.backend?.gl;
+    if (!gl?.fenceSync || gl.isContextLost()) return;
+    const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    if (!fence) return;
+    try {
+      gl.flush();
+      const deadline = performance.now() + 1500;
+      while (!this.destroyed && nonce === this.cropLoadNonce && performance.now() < deadline) {
+        if (gl.clientWaitSync(fence, 0, 0) !== gl.TIMEOUT_EXPIRED) break;
+        await new Promise(resolve => setTimeout(resolve, 12));
+      }
+    } finally {
+      gl.deleteSync(fence);
+    }
+  }
+
+  drawPlantScene() {
+    // Reuse the full-resolution shadow map between mobile playback ticks.
+    const shadow = this.seedLights?.keyLight.shadow;
+    if (this.useMobile && shadow) {
+      const playing = this.state.autoPlaying && !this.isLoadingModel && !this.state.ultraAO;
+      shadow.autoUpdate = !playing;
+      const tick = playing ? Math.floor(this.prevFrameTs * 0.03) : null;
+      if (tick !== this.lastShadowTick) shadow.needsUpdate = true;
+      this.lastShadowTick = tick;
+    }
+    if (this.state.crop?.crop_id === "apple") {
+      const shadows = this.renderer.shadowMap.enabled;
+      this.renderer.shadowMap.enabled = false;
+      try {
+        this.appleRenderPipeline.render(this.scene, this.camera);
+      } finally {
+        this.renderer.shadowMap.enabled = shadows;
+      }
+    } else if (this.state.ultraAO && this.renderPipeline) {
+      try {
+        this.renderPipeline.render();
+      } catch {
+        this.state.ultraAO = false;
+        this.renderPipeline = null;
+        this.syncUltraAOState();
+        this.renderer.render(this.scene, this.camera);
+      }
+    } else {
+      this.renderer.render(this.scene, this.camera);
+    }
+  }
+
   renderSingleFrame(dt, elapsedSec, wallDt = dt) {
     if (!this.renderer || !this.scene || !this.camera) return;
 
@@ -5994,26 +6048,7 @@ export class PeriscopeStageController {
       this.updateBackdropSoilHorizon();
       this.nextHorizonTime = elapsedSec + 1 / 20;
     }
-    if (this.state.crop?.crop_id === "apple") {
-      const shadows = this.renderer.shadowMap.enabled;
-      this.renderer.shadowMap.enabled = false;
-      try {
-        this.appleRenderPipeline.render(this.scene, this.camera);
-      } finally {
-        this.renderer.shadowMap.enabled = shadows;
-      }
-    } else if (this.state.ultraAO && this.renderPipeline) {
-      try {
-        this.renderPipeline.render();
-      } catch {
-        this.state.ultraAO = false;
-        this.renderPipeline = null;
-        this.syncUltraAOState();
-        this.renderer.render(this.scene, this.camera);
-      }
-    } else {
-      this.renderer.render(this.scene, this.camera);
-    }
+    this.drawPlantScene();
     this.canvas.dataset.drawCalls = String(this.renderer.info.render.drawCalls);
     this.canvas.dataset.renderTier = this.renderTier;
     this.canvas.dataset.phase = String(this.state.activePhaseIndex);
@@ -6040,7 +6075,14 @@ export class PeriscopeStageController {
     this.phaseCameraTable = [];
     this.cameraAnim = null;
     this.growthAnim = null;
+    this.railCache = null;
+    this.mobileSlowFrames = 0;
     if (this.plantRoot && this.scene) {
+      const skeletons = new Set();
+      this.plantRoot.traverse(obj => {
+        if (obj.isSkinnedMesh && obj.skeleton) skeletons.add(obj.skeleton);
+      });
+      for (const skeleton of skeletons) skeleton.dispose();
       this.scene.remove(this.plantRoot);
     }
     this.plantRoot = null;
@@ -6068,7 +6110,12 @@ export class PeriscopeStageController {
     }
     this.plantMaterials.clear();
 
+    // Embedded GLB textures share decoded images. Close each owned bitmap once.
+    const bitmaps = new Set();
     for (const tex of this.plantTextures) {
+      if (!this.THREE?.Cache?.enabled && typeof ImageBitmap !== "undefined" && tex.image instanceof ImageBitmap) {
+        bitmaps.add(tex.image);
+      }
       this.disposableTextures.delete(tex);
       try {
         tex.dispose();
@@ -6076,6 +6123,7 @@ export class PeriscopeStageController {
         // ignore
       }
     }
+    for (const bitmap of bitmaps) bitmap.close();
     this.plantTextures.clear();
   }
 
