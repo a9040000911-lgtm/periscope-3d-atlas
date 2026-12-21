@@ -953,7 +953,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=seed-photo-1", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=soy-seed-e05b3490", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -2087,7 +2087,7 @@ export class PeriscopeStageController {
     const subPose = (presetKey !== "overview" && frame.presets?.[presetKey]) ? frame.presets[presetKey] : frame;
     const zoom = Math.max(0.75, Math.min(4.5, Number(zoomVal) || 1.0));
     const seedMacro = this.state.crop?.crop_id === "soy" && phaseIdx === 0;
-    const lensZoom = seedMacro && zoom > 2 ? 2 + 0.88 * Math.tanh((zoom - 2) / 0.88) : zoom;
+    const lensZoom = seedMacro && zoom > 2 ? 2 + 0.52 * Math.tanh((zoom - 2) / 0.52) : zoom;
     const effDist = Math.max(0.014, subPose.dist / lensZoom);
     if (!frame.basisU || !frame.basisR || !subPose.rawCenter) {
       return { center: [...subPose.center], dist: effDist };
@@ -2729,6 +2729,7 @@ export class PeriscopeStageController {
     const rimLight = new THREE.DirectionalLight(0xf3fee4, 1.18);
     rimLight.position.set(0.3, 1.8, -2.8);
     this.scene.add(rimLight);
+    this.seedLights = { keyLight, frontSoftLight, rimLight, amount: 0 };
 
     // Immediate calibrated PMREM studio softbox IBL so upright concave leaves never crush to black
     try {
@@ -3531,31 +3532,66 @@ export class PeriscopeStageController {
           const vColEarth = hasVertexColor
             ? mix(vec3(vAoScalar), attribute("color").xyz, rootSeedMask.mul(float(0.84)))
             : vec3(1.0, 1.0, 1.0);
-          const scarX = uvCoord.x.sub(float(0.42)).div(float(0.012));
-          const scarY = vBl.sub(float(0.11)).div(float(0.029));
-          const scarRadius = scarX.mul(scarX).add(scarY.mul(scarY));
-          const hilum = float(1).sub(smoothstep(float(0.68), float(1.08), scarRadius));
           const rootNeck = smoothstep(float(0.225), float(0.24), vBl).mul(rootSeedMask)
             .mul(smoothstep(float(-0.016), float(0.0), positionWorld.y));
           const organicColor = mix(texRgb.mul(vColEarth), vec3(0.205, 0.154, 0.074), rootNeck.mul(float(0.94)));
-          const originalColor = mix(organicColor, vec3(0.061, 0.026, 0.009), hilum.mul(float(0.94)));
-          // The fine seed coat is only visible before emergence.
-          const rawOrgCol = Fn(() => {
-            const result = originalColor.toVar();
-            If(uRipeness.lessThan(0.12), () => {
-              const cap = max(abs(scarY).sub(0.54), 0).div(0.46);
-              const radius = scarX.mul(scarX).add(cap.mul(cap));
-              const mark = float(1).sub(smoothstep(0.79, 1.04, radius));
-              const testa = float(1).sub(smoothstep(0.207, 0.22, vBl));
-              const grain = fastNoise3D(vec3(uvCoord.x.mul(235), vBl.mul(310), 4.7));
-              const rim = smoothstep(0.78, 1.04, radius).mul(float(1).sub(smoothstep(1.04, 1.65, radius)));
-              const crease = float(1).sub(smoothstep(0.06, 0.29, abs(scarX.add(grain.mul(0.05)))));
-              const coat = organicColor.mul(float(1).add(testa.mul(grain).mul(0.14)).add(rim.mul(0.28)));
-              const scar = mix(vec3(0.092, 0.041, 0.014), vec3(0.029, 0.012, 0.005), crease);
-              result.assign(mix(mix(coat, scar, mark.mul(0.96)), originalColor, smoothstep(0.09, 0.12, uRipeness)));
-            });
-            return result;
-          })();
+          // The atlas carries the same hilum footprint in color, normals and ORM.
+          const testa = float(1).sub(smoothstep(0.207, 0.22, vBl));
+          const surface = TSL.positionGeometry.mul(17400);
+          const resolved = float(1).sub(smoothstep(0.62, 1.75, TSL.fwidth(surface).length()));
+          const cells = TSL.mx_noise_vec3(surface).add(TSL.mx_noise_vec3(surface.mul(2.46)).mul(0.38));
+          const micro = cells.mul(resolved).mul(testa);
+          const relief = TSL.mx_noise_vec3(surface.mul(0.34));
+          const skin = smoothstep(0.16, 0.47, texRgb.r.add(relief.z.mul(0.087)));
+          const pit = smoothstep(0.36, 0.73, cells.y.add(relief.y.mul(0.29))).mul(resolved);
+          const creaseField = relief.x.add(micro.z.mul(0.12));
+          const wrinkle = float(1).sub(smoothstep(0.01, 0.10, abs(creaseField))).mul(smoothstep(-0.02, 0.44, relief.y));
+          const orm = texture(srcMat.roughnessMap, uvCoord);
+          const roll = float(1).sub(smoothstep(0.50, 0.66, orm.g)).mul(float(1).sub(skin));
+          const across = uvCoord.x.sub(0.42).div(0.025);
+          const along = vBl.sub(0.11).div(0.0307);
+          const ends = abs(along);
+          const foldAxis = across.add(along.mul(0.04)).add(ends.mul(0.16)).add(relief.y.mul(0.14));
+          const endFalloff = smoothstep(0.82, 1.06, ends).mul(float(1).sub(smoothstep(1.09, 1.56, ends)));
+          const fold = float(1).sub(smoothstep(0.018, 0.086, abs(foldAxis))).mul(endFalloff);
+          // Use object-space relief to avoid stretched grain at both UV poles.
+          const etched = TSL.normalMap(texture(srcMat.normalMap, uvCoord),
+            TSL.vec2(nodeMat.normalScale).mul(float(1).sub(testa.mul(mix(0.44, 1, skin)))));
+          const skinSlope = micro.mul(0.085).add(relief.mul(testa).mul(wrinkle.mul(0.16).add(0.046)));
+          nodeMat.normalNode = normalize(etched.add(TSL.modelNormalMatrix.mul(skinSlope)));
+          nodeMat.sheenNode = TSL.materialSheen.mul(float(1).sub(testa));
+          nodeMat.specularIntensityNode = mix(float(nodeMat.specularIntensity), mix(0.20, 0.91, skin), testa);
+          nodeMat.iorNode = mix(float(nodeMat.ior), float(1.46), testa);
+          const scatter = micro.x.mul(0.17).add(1).sub(pit.mul(0.26)).sub(wrinkle.mul(0.275)).sub(fold.mul(0.38));
+          const marbling = TSL.mx_noise_float(surface.mul(0.061)).mul(0.12).add(relief.z.mul(0.09)).add(1);
+          const skinBase = mix(texRgb, vec3(0.63, 0.267, 0.044), smoothstep(0.47, 0.58, texRgb.r));
+          const shellColor = skinBase.mul(vec3(1.12, 0.985, 0.16)).mul(scatter).mul(marbling);
+          const axis = across.add(along.mul(0.04)).add(along.mul(along).sub(0.35).mul(0.115));
+          const upperLip = smoothstep(-0.3, 0.68, axis);
+          const lipWidth = upperLip.mul(0.61).add(0.52).add(relief.x.mul(0.41)).add(ends.mul(0.72));
+          const rimTint = vec3(0.099, 0.037, 0.009).mul(lipWidth);
+          const centerline = axis.add(sin(along.mul(8.7)).mul(0.052)).add(relief.y.mul(0.069));
+          const core = float(1).sub(smoothstep(0.58, 0.81, ends.add(axis.mul(axis).mul(1.29))));
+          const fissure = float(1).sub(smoothstep(0.016, 0.105, abs(centerline))).mul(core);
+          const fiberCoord = axis.mul(21).add(along.mul(9)).add(sin(along.mul(8)).mul(1.86)).add(relief.x.mul(0.73));
+          const fiber = smoothstep(0.77, 1, sin(fiberCoord)).mul(smoothstep(-0.12, 0.46, relief.y)).mul(core).mul(resolved);
+          const scarColor = texRgb.mul(vec3(0.95, 0.92, 0.72)).add(rimTint.mul(roll))
+            .mul(float(1).sub(fissure.mul(0.77))).add(vec3(0.32, 0.182, 0.076).mul(fiber));
+          // Warm studio reflector. Evaluate in world space so the fine glints
+          // move across the coat with the camera, including at the UV seams.
+          const view = normalize(cameraPosition.sub(positionWorld));
+          const panel = normalize(vec3(-0.74, 0.94, -0.38));
+          const halfVec = normalize(view.add(panel));
+          const n = TSL.transformNormalByInverseViewMatrix(nodeMat.normalNode, TSL.cameraViewMatrix);
+          const cosine = clamp(dot(halfVec, n), 0, 1);
+          const lobe = pow(cosine, 29).mul(0.72).add(pow(cosine, 110).mul(1.14));
+          const edgeLight = pow(cosine, 12).mul(roll).mul(upperLip.mul(0.59).add(0.12));
+          const reflected = vec3(1.0, 0.83, 0.32).mul(lobe.mul(skin).add(edgeLight)).mul(smoothstep(0.0, 0.28, dot(panel, n)));
+          const lit = TSL.output.rgb;
+          const bounce = smoothstep(-0.57, 0.68, n.y).mul(0.28).add(0.71);
+          const calibrated = lit.mul(mix(vec3(0.92, 0.85, 0.68), vec3(0.93, 0.84, 0.24).mul(bounce), skin));
+          nodeMat.outputNode = vec4(mix(lit, calibrated.add(reflected), testa), TSL.output.a);
+          const rawOrgCol = mix(organicColor, mix(scarColor, shellColor, skin), testa);
           const dSut = min(abs(uvCoord.x.sub(float(0.50))), min(abs(uvCoord.x.sub(float(0.04))), abs(uvCoord.x.sub(float(0.96)))));
           const sutureMask = float(1.0).sub(smoothstep(float(0.010), float(0.029), dSut)).mul(podMask);
           const hairMod = mix(float(0.72), float(1.34), smoothstep(float(0.14), float(0.28), texRgb.y));
@@ -3746,6 +3782,12 @@ export class PeriscopeStageController {
       baseRough = srcMat.roughnessMap
         ? texture(srcMat.roughnessMap, uvCoord).g.mul(float(nodeMat.roughness))
         : float(nodeMat.roughness);
+      if (isSoyOrgan) {
+        const seedMask = smoothstep(0.78, 0.793, uvCoord.y);
+        const satin = smoothstep(0.15, 0.43, texRgb.r).mul(seedMask);
+        const roughGrain = TSL.mx_noise_float(TSL.positionGeometry.mul(8400)).mul(0.065);
+        baseRough = mix(baseRough, roughGrain.add(0.37), satin);
+      }
       if (isPotatoFoliage) {
         baseRough = select(frontFacing, baseRough.mul(float(0.94)), min(float(0.95), baseRough.mul(float(1.14))));
       }
@@ -4234,7 +4276,7 @@ export class PeriscopeStageController {
     ]);
     // Apply the lossless crop-specific tiles to the original WebP atlas.
     const extras = gltf.parser.json.asset.extras;
-    const patch = cropId === "apple" ? extras?.barkPatch : cropId === "rapeseed" ? extras?.seedPatch : null;
+    const patch = cropId === "apple" ? extras?.barkPatch : (cropId === "rapeseed" || cropId === "soy") ? extras?.seedPatch : null;
     if (patch) {
       const atlas = await gltf.parser.getDependency("material", 0);
       const channels = [[atlas.normalMap], [atlas.roughnessMap, atlas.aoMap, atlas.metalnessMap], [atlas.map]];
@@ -5228,8 +5270,26 @@ export class PeriscopeStageController {
     this.plantExtentProfile = profile;
   }
 
+  updateSoySeedLight(progress) {
+    const rig = this.seedLights;
+    if (!rig) return;
+    const p = this.state.crop?.crop_id === "soy" ? Math.min(1, Math.max(0, progress / 0.12)) : 1;
+    const amount = 1 - p * p * (3 - 2 * p);
+    if (!amount && !rig.amount) return;
+    rig.amount = amount;
+    const { keyLight, frontSoftLight, rimLight } = rig;
+    keyLight.intensity = 2.32 - 1.92 * amount;
+    frontSoftLight.position.set(-1.2 - 2.0 * amount, 2.0 + 1.1 * amount, 2.3 - 3.37 * amount);
+    frontSoftLight.intensity = 0.38 + 5.2 * amount;
+    frontSoftLight.color.setHex(0xf6fbf4).lerp(this.tmpColor.setHex(0xffe6c0), amount);
+    rimLight.intensity = 1.18 - 0.43 * amount;
+    this.fillLightRef.intensity = (this.state.ultraAO ? 0.68 : 0.90) * (1 - 0.67 * amount);
+    this.hemiLightRef.intensity = (this.state.ultraAO ? 0.78 : 0.88) * (1 - 0.68 * amount);
+  }
+
   updateMaturationMaterials(progress) {
     if (!this.tslUniforms || !this.activePalette || !this.tmpColor) return;
+    this.updateSoySeedLight(progress);
     if (this.state.crop?.archetype === "cereal_grass") {
       const p = Math.max(0, Math.min(1, progress));
       let rip = 0.0;
@@ -5344,6 +5404,7 @@ export class PeriscopeStageController {
   syncUltraAOState() {
     if (this.fillLightRef) this.fillLightRef.intensity = this.state.ultraAO ? 0.68 : 0.90;
     if (this.hemiLightRef) this.hemiLightRef.intensity = this.state.ultraAO ? 0.78 : 0.88;
+    if (this.seedLights?.amount) this.updateSoySeedLight(this.tslUniforms.uRipeness.value);
     if (this.toggleSsaoBtn) {
       this.toggleSsaoBtn.classList.toggle("is-active", this.state.ultraAO);
       this.toggleSsaoBtn.setAttribute("aria-pressed", this.state.ultraAO ? "true" : "false");

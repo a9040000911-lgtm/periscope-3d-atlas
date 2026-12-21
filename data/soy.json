@@ -4,7 +4,7 @@
   "latin": "Glycine max",
   "archetype": "broadleaf_oilseed",
   "self_contained_pbr": true,
-  "model_url": "../assets/soy.p3d?v=rig-3817a086b3dc",
+  "model_url": "../assets/soy.p3d?v=soy-seed-e05b3490",
   "fps": 24,
   "total_frames": 150,
   "duration_sec": 6.25,
@@ -50,7 +50,7 @@
       },
       "summary": "Округло-овальное сливочно-бежевое семя сои с выраженным тёмно-коричневым продолговатым рубчиком впитывает почвенную влагу и пробуждает зародышевый корешок.",
       "threats": [],
-      "poster_url": "../assets/fallback/soy_phase_0.webp?v=soy-early-f18-01"
+      "poster_url": "../assets/fallback/soy_phase_0.webp?v=soy-seed-e05b3490"
     },
     {
       "id": "phase_1",
@@ -291,7 +291,7 @@
     "fov_deg": 36,
     "resolution": 900,
     "frames": [
-      "../assets/fallback/soy_phase_0.webp?v=soy-early-f18-01",
+      "../assets/fallback/soy_phase_0.webp?v=soy-seed-e05b3490",
       "../assets/fallback/soy_phase_1.webp?v=soy-early-f18-01",
       "../assets/fallback/soy_phase_2.webp?v=soy-4c286e8a5c",
       "../assets/fallback/soy_phase_3.webp?v=soy-4c286e8a5c",
