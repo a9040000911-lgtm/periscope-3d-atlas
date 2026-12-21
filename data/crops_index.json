@@ -8,7 +8,9 @@
       "archetype": "cereal_grass",
       "passport_url": "../data/winter_wheat.json?v=rig-5ecbd3277248",
       "stats_url": "../assets/winter_wheat_stats.json?v=rig-5ecbd3277248",
-      "ready": true
+      "ready": true,
+      "mobile_url": "../assets/mobile/winter_wheat.p3d?v=b4030526a1f8",
+      "mobile_bytes": 4154656
     },
     {
       "id": "sugar_beet",
@@ -17,7 +19,9 @@
       "archetype": "root_crop",
       "passport_url": "../data/sugar_beet.json?v=rig-cd105e414439",
       "stats_url": "../assets/export_stats.json?v=rig-cd105e414439",
-      "ready": true
+      "ready": true,
+      "mobile_url": "../assets/mobile/sugar_beet.p3d?v=75ee9601140e",
+      "mobile_bytes": 4044820
     },
     {
       "id": "sunflower",
@@ -26,7 +30,9 @@
       "archetype": "broadleaf_oilseed",
       "passport_url": "../data/sunflower.json?v=rig-524048e32acc-2",
       "stats_url": "../assets/sunflower_stats.json?v=rig-524048e32acc",
-      "ready": true
+      "ready": true,
+      "mobile_url": "../assets/mobile/sunflower.p3d?v=a797b070f73c",
+      "mobile_bytes": 4548780
     },
     {
       "id": "rapeseed",
@@ -35,7 +41,9 @@
       "archetype": "broadleaf_oilseed",
       "passport_url": "../data/rapeseed.json?v=photo-eaca422b8654",
       "stats_url": "../assets/rapeseed_stats.json?v=photo-eaca422b8654",
-      "ready": true
+      "ready": true,
+      "mobile_url": "../assets/mobile/rapeseed.p3d?v=610f7f94cc42",
+      "mobile_bytes": 13202252
     },
     {
       "id": "soy",
@@ -44,7 +52,9 @@
       "archetype": "broadleaf_oilseed",
       "passport_url": "../data/soy.json?v=soy-seed-e05b3490",
       "stats_url": "../assets/soy_stats.json?v=soy-seed-e05b3490",
-      "ready": true
+      "ready": true,
+      "mobile_url": "../assets/mobile/soy.p3d?v=076da7003d70",
+      "mobile_bytes": 5689752
     },
     {
       "id": "potato",
@@ -53,7 +63,9 @@
       "archetype": "tuber_crop",
       "passport_url": "../data/potato.json?v=rig-8c18a3015ef2",
       "stats_url": "../assets/potato_stats.json?v=rig-8c18a3015ef2",
-      "ready": true
+      "ready": true,
+      "mobile_url": "../assets/mobile/potato.p3d?v=a8dd0fb4b4f9",
+      "mobile_bytes": 5206628
     },
     {
       "id": "apple",
@@ -62,7 +74,9 @@
       "archetype": "fleshy_fruit",
       "passport_url": "../data/apple.json?v=rig-d77c3ca7e375",
       "stats_url": "../assets/apple_stats.json?v=rig-d77c3ca7e375",
-      "ready": true
+      "ready": true,
+      "mobile_url": "../assets/mobile/apple.p3d?v=197f61e04ec0",
+      "mobile_bytes": 8952016
     }
   ]
 }

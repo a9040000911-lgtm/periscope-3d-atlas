@@ -540,6 +540,11 @@ export class PeriscopeStageController {
     const urlParams =
       typeof window !== "undefined" ? new URLSearchParams(window.location.search) : new URLSearchParams();
 
+    this.quality = urlParams.get("quality") === "full" ? "full" : urlParams.get("quality") === "mobile" ? "mobile" : "auto";
+    this.useMobile = this.quality === "mobile" || (this.quality === "auto" &&
+      (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768));
+    this.initialStage = Number.parseInt(urlParams.get("stage"), 10) || 0;
+    this.mobileSlowFrames = 0;
     const allowSwParam = urlParams.get("allowSoftwareGpu") === "1";
     const simSlowParam = Boolean(options.simulateSlowGpu || urlParams.get("simulateSlowGpu") === "1");
 
@@ -946,6 +951,7 @@ export class PeriscopeStageController {
   async resolveCropUrls(requestedId) {
     const safeId = /^[a-z0-9_]+$/i.test(requestedId) ? requestedId : "winter_wheat";
     let cropId = safeId;
+    let mobile = null;
     let passportUrl = resolvePeriscopeUrl(`data/${cropId}.json`, this.options.assetBaseUrl);
     let statsUrl = resolvePeriscopeUrl(
       cropId === "sugar_beet" ? "assets/export_stats.json" : `assets/${cropId}_stats.json`,
@@ -953,7 +959,7 @@ export class PeriscopeStageController {
     );
 
     try {
-      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=soy-seed-e05b3490", this.options.assetBaseUrl);
+      const idxUrl = resolvePeriscopeUrl("data/crops_index.json?v=mobile-156a", this.options.assetBaseUrl);
       const idxRes = await fetchWithRetry(idxUrl, { retries: 2, timeoutMs: 8000, signal: this.abortCtrl.signal });
       if (idxRes.ok) {
         const idxData = await idxRes.json();
@@ -964,6 +970,7 @@ export class PeriscopeStageController {
           readyCrops[0];
         if (chosen) {
           cropId = chosen.id;
+          if (this.useMobile && chosen.mobile_url) mobile = { url: chosen.mobile_url, bytes: chosen.mobile_bytes };
           if (chosen.passport_url) {
             passportUrl = resolvePeriscopeUrl(chosen.passport_url, this.options.assetBaseUrl);
           }
@@ -1016,11 +1023,11 @@ export class PeriscopeStageController {
     } catch {
       // Direct fallback to data/<crop>.json
     }
-    return { cropId, passportUrl, statsUrl };
+    return { cropId, passportUrl, statsUrl, mobile };
   }
 
   async loadCropPassport(requestedCropId) {
-    const { cropId, passportUrl, statsUrl } = await this.resolveCropUrls(requestedCropId);
+    const { cropId, passportUrl, statsUrl, mobile } = await this.resolveCropUrls(requestedCropId);
     this.options.cropId = cropId;
     this.currentStatsUrl = statsUrl;
 
@@ -1031,6 +1038,8 @@ export class PeriscopeStageController {
     const crop = await cropRes.json();
     if (this.destroyed) return;
 
+    this.appEl.classList.toggle("mobile-render", this.useMobile);
+    crop.mobile = mobile;
     this.state.crop = crop;
     this.state.durationSec = Number(crop.duration_sec || 6.25);
     this.plantExtentProfile = Array.isArray(crop.extent_profile) ? crop.extent_profile : [];
@@ -1101,8 +1110,10 @@ export class PeriscopeStageController {
     }
 
     this.renderPhaseButtons();
-    this.selectPhase(0, true, true);
-    this.updateLiveMetrics(0);
+    const stage = Math.max(0, Math.min(this.initialStage, crop.phases.length - 1));
+    this.initialStage = 0;
+    this.selectPhase(stage, true, true);
+    this.updateLiveMetrics(crop.phases[stage].time_sec);
     this.updateBackdropSoilHorizon();
     this.updateDynamicRingRadius(0, true);
     this.updateHotspotPositions();
@@ -1142,12 +1153,31 @@ export class PeriscopeStageController {
     if (!this.options.embedded && typeof window !== "undefined" && window.history?.replaceState) {
       const next = new URL(window.location.href);
       next.searchParams.set("crop", this.options.cropId);
+      next.searchParams.delete("stage");
       window.history.replaceState({}, "", next.toString());
     }
   }
 
   bindUIAndObservers() {
     const sig = this.abortCtrl.signal;
+    if (!this.options.embedded && (this.useMobile || this.quality === "full")) {
+      const group = this.appEl.querySelector(".camera-bar-group");
+      const select = document.createElement("select");
+      select.className = "pill-btn quality-picker";
+      select.setAttribute("aria-label", "Качество 3D");
+      select.title = "Качество 3D";
+      for (const [mode, label] of [["auto","Авто"],["mobile","Лёгкое"],["full","Оригинал"]]) {
+        select.add(new Option(label, mode, false, this.quality === mode));
+      }
+      group?.append(select);
+      select.addEventListener("change", () => {
+        const url = new URL(location.href);
+        url.searchParams.set("quality", select.value);
+        url.searchParams.set("stage", this.state.activePhaseIndex);
+        url.searchParams.set("crop", this.state.crop.crop_id);
+        location.replace(url);
+      }, { signal: sig });
+    }
 
     if (this.options.debug) {
       for (const el of this.appEl.querySelectorAll(".debug-only")) {
@@ -4203,7 +4233,7 @@ export class PeriscopeStageController {
         .then((r) => (r.ok ? r.json() : null))
         .then((stats) => {
           if (stats && !this.destroyed) {
-            expectedGlbBytes = Number(stats.glb_bytes || 0);
+            expectedGlbBytes = Number(crop.mobile?.bytes || stats.glb_bytes || 0);
             if (this.options.debug && this.statSize && this.statTris) {
               this.statSize.textContent = `GLB ${(expectedGlbBytes / 1024).toFixed(0)} КБ`;
               this.statTris.textContent = `${Number(stats.triangle_count || 0).toLocaleString("ru-RU")} треуг.`;
@@ -4213,7 +4243,7 @@ export class PeriscopeStageController {
         .catch(() => {});
     }
 
-    const modelUrl = resolvePeriscopeUrl(crop.model_url, this.options.assetBaseUrl);
+    let modelUrl = resolvePeriscopeUrl(crop.mobile?.url || crop.model_url, this.options.assetBaseUrl);
     const isEncryptedP3d = /\.p3d($|\?)/i.test(modelUrl);
     const loadGlbWithRetry = async () => {
       let lastErr = null;
@@ -4221,7 +4251,7 @@ export class PeriscopeStageController {
         if (this.destroyed) throw new Error("Destroyed");
         try {
           const loader = new this.GLTFLoader();
-          if (crop.meshopt_compressed) {
+          if (crop.meshopt_compressed || crop.mobile) {
             const { MeshoptDecoder } = await import("./vendor/meshoptimizer/meshopt_decoder.mjs");
             loader.setMeshoptDecoder(MeshoptDecoder);
           }
@@ -4265,7 +4295,9 @@ export class PeriscopeStageController {
             const plainBuf = await decryptProtectedP3dStream(encArrayBuf, modelUrl);
             const baseDir = modelUrl.slice(0, modelUrl.lastIndexOf("/") + 1);
             try {
-              return await loader.parseAsync(plainBuf, baseDir);
+              const model = await loader.parseAsync(plainBuf, baseDir);
+              if (this.cropLoadNonce === loadNonce) this.canvas.dataset.quality = crop.mobile ? "mobile" : "full";
+              return model;
             } finally {
               new Uint8Array(plainBuf).fill(0);
             }
@@ -4279,6 +4311,12 @@ export class PeriscopeStageController {
           });
         } catch (err) {
           lastErr = err;
+          if (this.destroyed || loadNonce !== this.cropLoadNonce) throw err;
+          if (crop.mobile) {
+            crop.mobile = null;
+            modelUrl = resolvePeriscopeUrl(crop.model_url, this.options.assetBaseUrl);
+            continue;
+          }
           if (attempt + 1 < 3) {
             await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
           }
@@ -5582,7 +5620,19 @@ export class PeriscopeStageController {
           !isAutomatedWebdriver &&
           now - this.modelLoadedAtMs > 5000);
       const maxFrameSampleSec = this.options.simulateSlowGpu ? 0.95 : 0.28;
-      const healthyDtLimit = this.options.simulateSlowGpu ? 0.045 : 0.165;
+      if (this.useMobile && this.renderer && !this.isLoadingModel && !document.hidden &&
+          (this.state.autoPlaying || this.growthAnim) && rawDt < 0.2) {
+          this.mobileSlowFrames = rawDt > 0.035 ? this.mobileSlowFrames + 1 : Math.max(0, this.mobileSlowFrames - 2);
+          if (this.mobileSlowFrames >= 16) {
+            const ratio = this.renderer.getPixelRatio();
+            if (ratio > 0.9) {
+              this.renderer.setPixelRatio(Math.max(0.9, ratio - 0.2));
+              this.handleResize(true);
+            }
+            this.mobileSlowFrames = 0;
+          }
+        }
+        const healthyDtLimit = this.options.simulateSlowGpu ? 0.045 : 0.165;
       const requiredSlowFrames = this.options.simulateSlowGpu ? 14 : 60;
       if (watchdogEligible && rawDt > 0.004 && rawDt < maxFrameSampleSec) {
         if (!this.options.simulateSlowGpu && rawDt <= healthyDtLimit) {

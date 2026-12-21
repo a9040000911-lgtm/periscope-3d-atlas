@@ -1590,3 +1590,8 @@ body.periscope-standalone-page {
 }
 
 .stage-fallback-img.apple-poster { height: 79%; top: 3%; }
+
+.periscope-app .quality-picker { background:var(--glass-surface); border:1px solid var(--hairline-strong); color:inherit; max-width:110px; cursor:pointer; }
+.quality-picker option { background:#18201f; color:#f1f5f0; }
+
+.mobile-render .stage-fallback-img, .mobile-render .viewport-canvas { transition: none; }
