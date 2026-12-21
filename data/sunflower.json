@@ -9,6 +9,11 @@
   "fps": 24,
   "total_frames": 150,
   "duration_sec": 6.25,
+  "camera_preset_labels": {
+    "overview": "Общий план",
+    "canopy": "Корзинка и листья",
+    "root": "Корни"
+  },
   "metric_defs": [
     {
       "key": "height_cm",
